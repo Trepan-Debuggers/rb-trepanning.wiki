@@ -1,0 +1,32 @@
+One problem often remarked on with _ruby-debug_ is that is that if you have _debugger_ as the last statement of a methon, the debugger call occurs in the next statement which occurs after the method returns. This problem is a result of line-event orientation that _ruby_debug_ has.
+
+_rbdbgr_ stops on events other than line events, and in particular _return_ events which is relevant here.
+
+So when you issue _finish_ or _step<_, the stopping point is a return event. When stopped inside a return event, one can inspect the return value and even set it.
+
+Here's a session: 
+
+<pre>
+rbdbgr /tmp/foo.rb
+-- (/tmp/foo.rb:1)
+def foo
+(rbdbgr): list
+  1  ->	def foo
+  2    	  5
+  3    	end
+  4    	puts foo
+(rbdbgr): set events return
+Trace events we may stop on:
+	return
+(rbdbgr): step
+<- (/tmp/foo.rb:3)
+end
+(rbdbgr): info return
+Return value: 5
+(rbdbgr): set return "I just changed the return value"
+Return value was: 5
+New value is: "I just changed the return value"
+(rbdbgr): c
+I just changed the return value
+$ 
+</pre>	
