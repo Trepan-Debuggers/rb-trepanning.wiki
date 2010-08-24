@@ -1,4 +1,4 @@
-<p>The below is a sample <code>rbdbgr</rbdbgr> session (which bugs and
+<p>The below is a sample <pre>rbdbgr</pre> session (which bugs and
 misfeatures included) to show what's available at this early
 stage.</p >
 <pre>
@@ -34,9 +34,9 @@ rbdbgr were automatically ignored.</p>
 _Program stop event: c-call_
 </pre>
 
-<p><code>step</code> steps the next event set via <code set events</code> 
-<code>step+</code> steps to a different line. <code>step</code> will
-step to the next <code>call</code> (or <code>c-call</code> if that is
+<p><pre>step</pre> steps the next event set via <pre set events</pre> 
+<pre>step+</pre> steps to a different line. <pre>step</pre> will
+step to the next <pre>call</pre> (or <pre>c-call</pre> if that is
 in the event set)</p>
 
 <pre>
@@ -51,7 +51,7 @@ _Program stop event: c-return_
 <p>There is extensive on-line help. (Alas some of it culled from
 <a href=""pydbgr</a> so it is more extensive than what's there. Below
 we just show the available commands and subcommands
-for <code>show</code></p >
+for <pre>show</pre></p >
 <pre>(rbdbgr): <b>help *</b>
 _  continue       down    frame    info    restart    show    up   
   disassemble    exit    help     kill    set        step    where_
@@ -84,11 +84,11 @@ _Trace events we may stop on:
 .. (./tmp/gcd.rb:18)
 </pre>
 <p>Above we've seen a number of 2-character icons for the event
-type. The first was <code>C&gt;</code> which is a <code>c-call</code>
-event. The next one was <code>C&lt;</code> for a <code>c-return
-event</code>. Above we have <code>..</code>  for a vm-instruction
+type. The first was <pre>C&gt;</pre> which is a <pre>c-call</pre>
+event. The next one was <pre>C&lt;</pre> for a <pre>c-return
+event</pre>. Above we have <pre>..</pre>  for a vm-instruction
 event and below we will see
-<code>-&gt;</code> for a <code>call</code> event.</p >
+<pre>-&gt;</pre> for a <pre>call</pre> event.</p >
 <pre>(rbdbgr): <b>s</b>
 -&gt; (./tmp/gcd.rb:4)
 (rbdbgr): <b>where 2</b>
@@ -99,8 +99,8 @@ event and below we will see
 3
 5
 </pre>
-<p>Note when I ran <code>help *</code> there was a <code>disassemble</code>
-command. I'll use that. And note that I am <em>just</em> disassembling
+<p>Note when I ran <pre>help *</pre> there was a <pre>disassemble</pre>
+command. I'll use that. And note that I am _just_ disassembling
 the function I'm currently in.</p >
 <pre>(rbdbgr): <b>disassemble</b>
 _
