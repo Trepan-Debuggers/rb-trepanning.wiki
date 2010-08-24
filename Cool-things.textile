@@ -72,8 +72,7 @@ More generally, if you have a variable that gets eval'd, there is a way to tell 
       #1 TOP Object#<top /tmp/ev.rb> file /tmp/ev.rb at line 10
 </pre>
 
-The instruction sequence name "<top /tmp/ev.rb>" is due to a patch to
-the Ruby 1.9. In an unpatched Ruby 1.9 the name would be the unhelpful and cryptic "<top (required)>". Adding the file name in the instruction sequence name also allows us to disambiguate between several source files compiled would would otherwise have the same name.
+The instruction sequence name "<top /tmp/ev.rb>" is due to a patch to the Ruby 1.9. In an unpatched Ruby 1.9 the name would be the unhelpful and cryptic "<top (required)>". Adding the file name in the instruction sequence name also allows us to disambiguate between several source files compiled would would otherwise have the same name.
 
 h2. VM hacking
 
