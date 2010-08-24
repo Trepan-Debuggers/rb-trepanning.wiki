@@ -30,25 +30,16 @@ h2. Make a patched Ruby
 
 h3. Check out latest revision of Ruby.
 
+??Note: In theory patching and building can be automated via a suitable rvm command. However due to the likelihood of failure we do many of the steps manually here.??
+
 <pre>
 <code>
-    $ cd $build_parent_dir   
-    $ svn info http://svn.ruby-lang.org/repos/ruby/trunk
-    Path: trunk
-    URL: http://svn.ruby-lang.org/repos/ruby/trunk
+    $ cd $build_parent_dir && svn co http://svn.ruby-lang.org/repos/ruby/trunk ruby-head
+    A    ruby-head/complex.c
+    A    ruby-head/goruby.c
+    A    ruby-head/regparse.c
+    A    ruby-head/README.EXT
     ...
-    Revision: 27441
-                   ^^^^^^
-    Last Changed Date: 2010 ...
-    $ rev=27441  # see above
-    $ rubyrev=ruby-1.9-$rev
-    $ cd $build_parent_dir && svn co http://svn.ruby-lang.org/repos/ruby/trunk $rubyrev
-    A    ruby-1.9-27441/complex.c
-    A    ruby-1.9-27441/goruby.c
-    A    ruby-1.9-27441/regparse.c
-    A    ruby-1.9-27441/README.EXT
-    ...
-    $ cd $rubyrev
 </code>
 </pre>
 
@@ -65,9 +56,8 @@ h3. Check out latest revision of Ruby.
                                           ^^^^^
 
     $ rev=27370				  
-    $ rubyrev=ruby-1.9-$rev
-    cd $build_parent_dir && svn co -r $rev http://svn.ruby-lang.org/repos/ruby/trunk $rubyrev
-    $ svn co http://svn.ruby-lang.org/repos/ruby/trunk $rubyrev
+    cd $build_parent_dir && svn co -r $rev http://svn.ruby-lang.org/repos/ruby/trunk ruby-head
+    $ svn co http://svn.ruby-lang.org/repos/ruby/trunk ruby-head
     A    ruby-1.9-27370/complex.c
     A    ruby-1.9-27370/goruby.c
     A    ruby-1.9-27370/regparse.c
@@ -80,7 +70,7 @@ h3. Patch Ruby
 
 <pre>
 <code>
-    $ ../365046/ruby-patchit.sh
+    $ ../375046/ruby-patchit.sh
     patching file include/ruby/ruby.h
     patching file insns.def
     patching file vm_core.h
@@ -101,7 +91,7 @@ It is possible that patching may fail. A failed patch message looks like this:
 
 If you get a patch failure like the above go back and follow the section where a specific SVN revision number of Ruby is used.
 
-h3. Build and Install Ruby patched 1.9
+h3. Build and Install Patched Ruby 1.9
 
 h4. If you have rvm installed...
 
@@ -118,7 +108,7 @@ Make sure _rvm_rubies_path_ is defined. If not set it.
 
 <pre>
 <code>
-    cd $build_parent_dir/$rubyrev
+    cd $build_parent_dir/ruby-head
     $ CFLAGS='-g3 -Wall' sh ./configure --prefix=$rvm_rubies_path/ruby-head && make main # see also "make help"
     $ make test # fails in test_io on cygwin
     $ make install-nodoc  # possibly 'sudo' is optional 
@@ -130,14 +120,14 @@ h4. If you don't have rvm installed...
 
 <pre>
 <code>
-    cd $build_parent_dir/$rubyrev
+    cd $build_parent_dir/ruby-head
     $ CFLAGS='-g3 -Wall' sh ./configure && make main # see also "make help"
     $ make test # fails in test_io on cygwin
     $ sudo make install-nodoc  # possibly 'sudo' is optional 
  </code>
 </pre>
 
-??Note: you may have to use "sudo rake install" below instead of "rake isntall"??
+??Note: you may have to use "sudo rake install" below instead of "rake install".??
 
 h2. Install some packages/gems 
 
@@ -184,7 +174,7 @@ h3. And just when you forgot about the actual debugger...
     $ cd $build_parent_dir
     $ git clone http://github.com/rocky/rbdbgr.git
     $ cd rbdbgr
-    $ gem install lcs-diff  # Used in testing. Add sudo if needed
+    $ gem install diff-lcs  # Used in testing. Add sudo if needed
     $ rake test && rake install # Add 'sudo' to install if needed.
 </code>
 </pre>
