@@ -143,7 +143,6 @@ h2. Debugger hacking
   $ ./bin/rbdbgr ./tmp/gcd.rb 3 5
   -- (/src/external-vcs/rbdbgr/tmp/gcd.rb:4)
   def gcd(a, b)
-  set debug stack on
   (rbdbgr): where
   --> #0 TOP Object#<top (required)> in file /src/external-vcs/rbdbgr/tmp/gcd.rb at line 4
   (rbdbgr): set debug stack on
