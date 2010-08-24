@@ -36,7 +36,7 @@ So the first half of the talk is what a debugger is and I am going to use the ne
 
 Many people don't know what a debugger is and the popular books on Ruby generally don't mention debuggers. When they do, they don't say much about them.
 
-Sometimes it may happen that you need to fix bugs in code that others have written, and that that code is neither modular, doesn't comes with tests, nor is well documented. This is typicall where you use a debugger.
+Sometimes it may happen that you need to fix bugs in code that others have written, and that that code is neither modular, doesn't comes with tests, nor is well documented. This is typically where you use a debugger.
 
 In some respects, a debugger isn't all that different from going into irb or script/console in rails. So I want to elaborate on that comment. I am going to do that with a Ruby on Rails program. And if you don't know Ruby on Rails, that's even better because it will give you a feeling of bewilderment that a system administrator often
 experiences.
@@ -122,7 +122,7 @@ So when tracking is turned on there is additional code gets run. And then that m
 
 Over time, due to suggestions of folks like you, I added more features and more workarounds. I got to a stage where I realized that if I rewrote some of the fundamental aspects of the debugger and of Ruby itself, some of the problems I encountering would be fixed more simply and better. So that is what I want to give examples of next. I am just going to give two examples.
 
-This [changing the runtime] was very reminiscent of a situation I had IBM Research. I worked at IBM research a while ago, and some similar to what I am encountering now went on there in architecture. For the RISC architecture, the fundamental question we were interested there is what should be done in a high-level language and what should be done in hardware as opposed to adding microcode to make mainframes all look the same or Intel architecures look all the same. So this was also in the back of my mind. I am trying to figure out what is too slow to be outside of the runtime system and what has to be in the runtime system.
+This [changing the runtime] was very reminiscent of a situation I had IBM Research. I worked at IBM research a while ago, and some similar to what I am encountering now went on there in architecture. For the RISC architecture, the fundamental question we were interested there is what should be done in a high-level language and what should be done in hardware as opposed to adding microcode to make mainframes all look the same or Intel architectures look all the same. So this was also in the back of my mind. I am trying to figure out what is too slow to be outside of the runtime system and what has to be in the runtime system.
 
 h1. Stopping Before a Return Statement
 [time 12:01]
@@ -190,6 +190,6 @@ What I see most people do, and it is really horrible, is they change the program
 </code>
 </pre>
 
-When you think about the style of programming that Piotr likes to do, with ihs functional style, this is really horrible. So one of the goals is that I want to support that kind of functional style.
+When you think about the style of programming that Piotr likes to do, with his functional style, this is really horrible. So one of the goals is that I want to support that kind of functional style.
 
 [time 14:48]
