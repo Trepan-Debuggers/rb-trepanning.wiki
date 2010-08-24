@@ -4,11 +4,11 @@ Well at some point I'll probably have to elaborate on that. But no doubt what yo
 
 Running if rbdbgr is installed:
 
-bc.  rbdbgr ruby-program [program args]
+bc.  rbdbgr ruby-program [program]
 
 If your program needs options of its own:
 
-bc.  rbdbgr -- ruby-program [program args]
+bc.  rbdbgr -- ruby-program [program args...]
 
 Running from inside irb:
 
