@@ -1,0 +1,20 @@
+Occasionally folks ask how they can help out. This is fantastic because I need help. 
+
+Here's a list of items that need to be done. If there's anything on this list that you are interested in, dig in. If you need help on one of these items, contact me.
+
+* threadframe patches need to be separated and sorted by degree of controversy. This has to be done by RubyKaigi 2010 (late August), but earlier is better.
+
+* better breakpoint support. 
+  ** Breakpoint by function name (and optional line number), 
+  ** instruction sequence name and pc offset
+  ** Module line number
+  ** symbolic breakpoints and breakpoint on program load
+
+* Much much more tests. Especially integration tests. Switch to RSpec for this?
+
+* Make it work on rubinius 
+* Make it work on JRuby
+* Signal Handling
+* DBGp protocol support
+* make it work on Rails3 (better)
+* Lots of existing bugs. C return from C return shows wrong value
