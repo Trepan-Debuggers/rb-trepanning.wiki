@@ -22,9 +22,7 @@ h2. Get a copy of rb-threadframe which has ruby patches
 </code>
 </pre>
 
-
 ??Note: Don't try to build _rb-threadframe_ just yet.??
-
 
 h2. Make a patched Ruby
 
@@ -116,6 +114,7 @@ h3. Build and Install Ruby patched 1.9
 h2. Install some packages/gems 
 
 h3. _columnize_, _rb-threadframe_
+
 <pre>
 <code>
     $ sudo gem install columnize  # From gemcutter/rubyforge
@@ -134,7 +133,7 @@ h3. _columnize_, _rb-threadframe_
 </code>
 </pre>
 
-h3. Check out and install more packages: _rb-trace_, _linecache-tf_
+h3. Check out and install more packages: _linecache-tf_, _rb-trace_
 
 <pre>
 <code>
@@ -169,7 +168,7 @@ h2. Try it!
     $ rbdbgr irb
     -- (/usr/local/bin/irb:9)
     require "irb"
-    (rbdbgr):     # try help. type quit or EOF to leave
+    (rbdbgr):     # try: 'help' or 'quit' or EOF to leave
 </code>
 </pre>
 
