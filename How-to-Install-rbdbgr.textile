@@ -45,7 +45,7 @@ Note this the Ruby 1.9.2 _branch_, not stable which doesn't work.
 
 <pre>
 <code>
-    $ cd $build_parent_dir && svn co http://svn.ruby-lang.org/repos/ruby/branches/ruby_1_9_2
+    $ cd $build_parent_dir && svn co http://svn.ruby-lang.org/repos/ruby/branches/ruby_1_9_2 ruby-head
     A    ruby-head/complex.c
     A    ruby-head/goruby.c
     A    ruby-head/regparse.c
