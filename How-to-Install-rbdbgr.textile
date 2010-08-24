@@ -13,7 +13,7 @@ First, here is a list of the software you'll need to have installed:
 
 Many people use "rvm":http://rvm.beginrescueend.com/ to allow multiple versions of Ruby and gems to coexist.
 
-h2. Get a copy of rb-threadframe which has ruby patches
+h2. 1. Get a copy of rb-threadframe which has ruby patches
 
 <pre>
 <code>
@@ -26,11 +26,19 @@ h2. Get a copy of rb-threadframe which has ruby patches
 
 ??Note: Don't try to build _rb-threadframe_ just yet.??
 
-h2. Make a patched Ruby
+h2. 2. Make a patched Ruby
 
-h3. Check out latest revision of Ruby.
+If you are feeling very lucky, have _rvm_ installed, and want to try several steps in one shot, then run:
+<pre>
+<code>
+    rvm install ruby-head --debug --patch $build_parent_dir/rb-threadframe/threadframe-ruby-1.9.patch
+</code>
+</pre>
 
-??Note: In theory patching and building can be automated via a suitable rvm command. However due to the likelihood of failure we do many of the steps manually here.??
+If this works you can skip to "Step 4: __Install Some Gems__":#4
+
+
+h3. 2a. Check out latest revision of Ruby.
 
 <pre>
 <code>
@@ -43,7 +51,7 @@ h3. Check out latest revision of Ruby.
 </code>
 </pre>
 
-h3. Patch Ruby
+h3(#2b). 2b. Patch Ruby
 
 <pre>
 <code>
@@ -90,11 +98,11 @@ __**ONLY if you get a patch failure like the above:**__
 </code>
 </pre>
 
-And then follow the instructions at the beginning of this section to patch this code.
+And then follow the instructions at the beginning of this section, "Section 2b: Patch Ruby":#2b.
 
-h3. Build and Install Patched Ruby 1.9
+h3. 3. Build and Install Patched Ruby 1.9
 
-h4. If you have rvm installed...
+h4. If you have _rvm_ installed...
 
 Make sure _rvm_rubies_path_ is defined. If not set it.
 
@@ -117,7 +125,7 @@ Make sure _rvm_rubies_path_ is defined. If not set it.
  </code>
 </pre>
 
-Skip to __Install Some Gems__
+Skip to Step 4: "__Install Some Gems__":#4
 
 h4. If you don't have rvm installed...
 
@@ -132,9 +140,9 @@ h4. If you don't have rvm installed...
 
 ??Note: you may have to use "sudo rake install" below instead of "rake install".??
 
-h2. Install Some Gems 
+h2(#4). 4. Install Some Gems 
 
-h3. _columnize_, _rb-threadframe_
+h3. 4a. _columnize_, _rb-threadframe_
 
 <pre>
 <code>
@@ -154,7 +162,7 @@ h3. _columnize_, _rb-threadframe_
 </code>
 </pre>
 
-h3. Check out and install more packages: _linecache-tf_, _rb-trace_
+h3. 4b. Check out and install more packages: _linecache-tf_, _rb-trace_
 
 <pre>
 <code>
@@ -170,7 +178,7 @@ h3. Check out and install more packages: _linecache-tf_, _rb-trace_
 </code>
 </pre>
 
-h3. And just when you forgot about the actual debugger... 
+h3. 4c. And just when you forgot about the actual debugger... 
 
 <pre>
 <code>
@@ -182,7 +190,7 @@ h3. And just when you forgot about the actual debugger...
 </code>
 </pre>
 
-h2. Try it!
+h2. 5. Try it!
 
 <pre>
 <code>
