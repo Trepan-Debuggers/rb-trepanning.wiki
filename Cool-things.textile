@@ -173,11 +173,16 @@ By making the debugger modular, Ruby's dynamic behvior comes to the rescue!
 Below I have show fixing a bug in the "set event" command:
 
 <pre>
-  $ ./bin/rbdbgr ./tmp/gcd.rb 3 5
+  $ rbdbgr ./tmp/gcd.rb 3 5
   -- (/src/external-vcs/rbdbgr/tmp/gcd.rb:4)
   def gcd(a, b)
   (rbdbgr): where
   --> #0 TOP Object#<top (required)> in file /src/external-vcs/rbdbgr/tmp/gcd.rb at line 4
+</pre>
+
+A little bit of a digression here. The above stack listing is a bit of a fake. Recall I issued rbdbgr from the outset. The debugger is in fact hiding the upper levels from causal perusal. However if you really want the down-and-dirty details, that's available:
+
+<pre>
   (rbdbgr): set debug stack on
    debugstack is on.
   (rbdbgr): where
@@ -186,22 +191,34 @@ Below I have show fixing a bug in the "set event" command:
     #2 BLOCK Object#block in debug_program in file /src/external-vcs/rbdbgr/lib/run.rb at line 39
     #3 CFUNC Proc#call() in file /src/external-vcs/rbdbgr/rbdbgr.rb at line 68
     ...
-  (rbdbgr): set event c_call, c_return
+</pre>
+
+Okay now to the little bug I had. The bug is that in the "set events" command the word "events" was treated as an event name like "c_call" rather than a word that needed to be skipped over.
+
+<pre>
+  (rbdbgr): set events c_call, c_return
   *** Event names unrecognized/ignored: events
 
 </pre>
 
-Magic happens here while I fix the code in file "set_subcmd/events.rb". Then reload that file and presto!:
+Magic happens now while I fix the code in file "set_subcmd/events.rb". I then reload that file, and presto!
 
 <pre>
   (rbdbgr): load '/src/external-vcs/rbdbgr/processor/command/set_subcmd/events.rb'
   (rbdbgr): set event c_call, c_return
   Trace events we may stop on:
 	c_call, c_return
-  (rbdbgr): irb
+
+</pre>
+
+Finally, there is complete access to the debugger innerds. The "-d" option on irb has a global variable $frame set to a RubyVM::ThreadFrame for the point where the debugged program has stopped.
+
+<pre>
+  (rbdbgr): irb -d
   You are in a rbdbgr session. You should have access to program scope.
-  'step', 'n', 'cont' commands have been added.
-  You should have access to debugger state via global variable $rbdbgr
+'step', 'n', 'q', 'cont' commands have been added.
+   You should have access to debugger state via global variable $rbdbgr
+   You should have access to the program frame via global variable $frame
   rbdbgr >> $rbdbgr.settings
   => {:cmdproc_opts=>{}, :core_opts=>{}, :restart_argv=>["/usr/local/bin/ruby", "/src/external-vcs/rbdbgr/bin/rbdbgr", "./tmp/gcd.rb", "3", "5"]}
   rbdbgr >> $rbdbgr.core.settings
