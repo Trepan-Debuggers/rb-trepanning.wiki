@@ -1,4 +1,4 @@
-.h2 internal prelude (via an implicit set substitute file)
+h2. internal prelude (via an implicit set substitute file)
 
 <pre>
   $ ./bin/rbdbgr tmp/rr.rb
@@ -22,7 +22,7 @@
   (rbdbgr): 
 </pre>
 
-.h2 set string substitute
+h2. set string substitute
 
 <pre>
   $ ./bin/rbdbgr tmp/ev.rb
@@ -56,5 +56,122 @@
     6        end
   (rbdbgr): where
   --> #0 METHOD Foo#bar() in string (eval)
-      #1 TOP Object#<top (required)> in file /src/external-vcs/rbdbgr/tmp/ev.rb     at line 10
+      #1 TOP Object#<top (required)> in file /src/external-vcs/rbdbgr/tmp/ev.rb at line 10
+</pre>
+
+h2. VM hacking
+
+<pre>
+  $ ./bin/rbdbgr ./tmp/gcd.rb 3 5
+  -- (/src/external-vcs/rbdbgr/tmp/gcd.rb:4)
+  def gcd(a, b)
+  (rbdbgr): list
+    4  ->	def gcd(a, b)
+    5    	  # Make: a <= b
+    6    	  if a > b
+    7    	    a, b = [b, a]
+    8    	  end
+    9    	
+   10    	  return nil if a <= 0
+   11    	
+   12    	  if a == 1 or b-a == 0
+   13    	    return a
+   14    	  end
+  (rbdbgr): c 6
+  xx (/src/external-vcs/rbdbgr/tmp/gcd.rb:6)
+  if a > b
+  (rbdbgr): set different off
+  different is off.
+  (rbdbgr): s
+  -- (/src/external-vcs/rbdbgr/tmp/gcd.rb:6)
+  if a > b
+  (rbdbgr): s
+  .. (/src/external-vcs/rbdbgr/tmp/gcd.rb:6)
+  if a > b
+(rbdbgr): disassemble
+  == disasm: <RubyVM::InstructionSequence:gcd@/src/external-vcs/rbdbgr/tmp/gcd.rb>
+  local table (size: 3, argc: 2 [opts: 0, rest: -1, post: 0, block: -1] s1)
+  [ 3] a<Arg>     [ 2] b<Arg>     
+      0000 trace            8                                            (   4)
+      0002 trace            1                                            (   6)
+      0004 getlocal         a
+      0006 getlocal         b
+  --> 0008 opt_gt           <ic>
+      0010 branchunless     22
+      0012 trace            1                                            (   7)
+      0014 getlocal         b
+      0016 getlocal         a
+      0018 setlocal         b
+      0020 setlocal         a
+      0022 trace            1                                            (  10)
+      0024 getlocal         a
+      0026 putobject        0
+      0028 opt_le           <ic>
+      0030 branchunless     38
+      0032 jump             34
+      0034 putnil           
+      0035 trace            16
+      0037 leave            
+      0038 trace            1                                            (  12)
+      0040 getlocal         a
+      0042 putobject        1
+      0044 opt_eq           <ic>
+      0046 branchif         60
+      0048 getlocal         b
+      0050 getlocal         a
+      0052 opt_minus        <ic>
+      0054 putobject        0
+      0056 opt_eq           <ic>
+  ...
+  (rbdbgr): info reg sp 1
+  VM sp(1) = 5
+  (rbdbgr): info reg sp 2
+  VM sp(2) = 3
+  (rbdbgr): info reg pc
+  VM pc = 8
+  (rbdbgr): c o52
+  xx (/src/external-vcs/rbdbgr/tmp/gcd.rb:12)
+  if a == 1 or b-a == 0
+  (rbdbgr): info reg pc
+  VM pc = 52
+  (rbdbgr): 
+</pre>
+
+h2. Debugger hacking
+
+<pre>
+  $ ./bin/rbdbgr ./tmp/gcd.rb 3 5
+  -- (/src/external-vcs/rbdbgr/tmp/gcd.rb:4)
+  def gcd(a, b)
+  set debug stack on
+  (rbdbgr): where
+  --> #0 TOP Object#<top (required)> in file /src/external-vcs/rbdbgr/tmp/gcd.rb at line 4
+  (rbdbgr): set debug stack on
+   debugstack is on.
+  (rbdbgr): where
+--> #0 TOP Object#<top (required)> in file /src/external-vcs/rbdbgr/tmp/gcd.rb at line 4
+    #1 CFUNC Module#load() in file /src/external-vcs/rbdbgr/lib/run.rb at line 39
+    #2 BLOCK Object#block in debug_program in file /src/external-vcs/rbdbgr/lib/run.rb at line 39
+    #3 CFUNC Proc#call() in file /src/external-vcs/rbdbgr/rbdbgr.rb at line 68
+    ...
+  (rbdbgr): set event c_call, c_return
+  *** Event names unrecognized/ignored: events
+
+  # Magic happens here while I fix the code
+  (rbdbgr): load '/src/external-vcs/rbdbgr/processor/command/set_subcmd/events.rb'
+  (rbdbgr): set event c_call, c_return
+  Trace events we may stop on:
+	c_call, c_return
+  (rbdbgr): irb
+  You are in a rbdbgr session. You should have access to program scope.
+  'step', 'n', 'cont' commands have been added.
+  You should have access to debugger state via global variable $rbdbgr
+  rbdbgr >> $rbdbgr.settings
+  => {:cmdproc_opts=>{}, :core_opts=>{}, :restart_argv=>["/usr/local/bin/ruby", "/src/external-vcs/rbdbgr/bin/rbdbgr", "./tmp/gcd.rb", "3", "5"]}
+  rbdbgr >> $rbdbgr.core.settings
+  => {:cmdproc_opts=>{}, :hook_name=>:event_processor, :step_count=>0, :async_events=>196736, :step_events=>927}
+  rbdbgr >> $rbdbgr.core.processor.settings
+  => {:autoeval=>true, :autoirb=>false, :autolist=>false, :basename=>false, :different=>true, :debugexcept=>true, :debugskip=>false, :debugstack=>true, :listsize=>10, :maxstring=>150, :prompt=>"(rbdbgr): ", :width=>80}
+  rbdbgr >> fr = $rbdbgr.core.processor.frame
+  => #<RubyVM::ThreadFrame:0x00000001e008e8>
 </pre>
