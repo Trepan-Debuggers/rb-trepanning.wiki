@@ -1,0 +1,122 @@
+I gave a talk at "EuRuKo 2010":http://euruko2010.org/ on rbdbgr and there is a "video":http://vimeo.com/12614364 of that. I don't give presentations well and it is hard to understand. So here is a somewhat heavily edited transcript:
+
+
+Hi - My name is Rocky Bernstein.  It is a really fantastic conference! 
+
+I am just doing this talk as an advertisement for code I have been working on for 9 months and it will probably be another 9 months before it is really complete.
+
+The code I am going to talk about is located at
+
+  * "http://github.com/rocky/rbdbgr":http://github.com/rocky/rbdbgr
+
+It requires support from:
+
+  * "http://github.com/rocky/rb-threadframe":http://github.com/rocky/rb-threadframe
+  * "http://github.com/rocky/rb-trace":http://github.com/rocky/rb-threadframe
+
+The other reason I am giving this talk is I need to build support to petition to get some of this code into Ruby 1.9 itself.
+
+And I would like to thank EuRuKo for giving me an opportunity to present this talk.
+
+I find that people who learn Ruby as their first programming language, I am an old guy, do not know what a debugger is, and if they do they are not aware that there are debuggers for Ruby. 
+
+[problem with microphone. My delight as a former sysadmin at the possibility of using redundant hardware, here: two microphones]
+
+So the first half of the talk is what a debugger is and I am going to use the new debugger to show off debugging. And most of it is going to be a live demo. I hope things don't crash.
+
+Many people don't know what a debugger is and the popular books on Ruby generally don't mention debuggers. When they do, they don't say much about them.
+
+Sometimes it may happen that you need to fix bugs in code that others have written, and that that code is neither modular, doesn't comes with tests, nor is well documented. This is typicall where you use a debugger.
+
+In some respects, a debugger isn't all that different from going into irb or script/console in rails. So I want to elaborate on that comment. I am going to do that with a Ruby on Rails program. And if you don't know Ruby on Rails, that's even better because it will give you a feeling of bewilderment that a system administrator often
+experiences.
+
+Suppose my boss says to me, "Here is a rails application that was written by a guy, we fired him, he doesn work here. Now you to go change this code".
+
+[add browser screen shot for http://localhost:3000/posts]
+
+There is my Rails 2 application. It was created right from one for the scaffold for post. And what you see here is all that I know.
+
+If you look at the log or console for that, the log says "Rendering posts/index". If you know a little bit about Ruby, the file for that would be "app/views/posts/index.rhtml.erb"
+
+So I guess I need to understand the "post" index action
+
+[slide for app/views/posts/index.rhtml.erb]
+
+This code right from the generator. I've worked with two Ruby on Rails programmers and in fact neither of them know what a debugger was
+before I worked with them and this is in fact what they would do.
+
+
+The would run script/console the see __@posts__ in the file, you might look at the controller and you find a model called __Posts__. So here we go. 
+
+[Microphone stand delivered. Technology is improves all the time!]
+
+I want to find out what's going on in this code so I write
+
+<pre>
+<code>
+  @posts = Post.find(:all)
+</code>
+</pre>
+
+And I want to see what "post.title" is so I type
+
+<pre>
+<code>
+  post = @posts[0]
+</code>
+</pre>
+
+Now I have the first element of that array:
+
+<pre>
+<code>
+  post.title # works
+</code>
+</pre>
+
+Now I get down to this code here this __link_to__ code. Can I run that? So far I've been pretty successful. No. 
+
+So this is what my comment is. You've seen I had to set up some context. I had to set up @posts, I had to set up post. And it looks like I need more context for link_to. 
+
+So now instead let's try it with the debugger I am working on.
+
+<pre>
+<code>
+   [Adds line of code:]
+   $rbdbgr ||= Debugger.new; $rbdbgr.debugger
+</code>
+</pre>
+
+Above is the boilerplate code for now. In the ruby-debug, the existing
+debugger, it's a little bit simpler. I need to require the rbdbgr gem inside development.rb for Rails 2. For Rails 3 configuration is a little bit different. But the gem [rbdbgr] has been required.
+
+And if you are familiar with Rails if you change the file and refresh, boom, automatically stuff happens. [Nope. I didn't save the file.] "This time for sure". A line from "The Adventures for Rocky and Bullwinkle]
+
+What has happened is that I am stopped inside the middle of the program and now when I type @posts, I see the same thing as I saw before. I see that variable "post" and lets look at
+"link_to". Boom. that works. If I want to know edit_posts is, that works.
+
+As I am typing commands here it is being read by a debugger but some people like irb much better, so you can also type "irb" and it is like "script/console" but those variables, _@posts_, and post are set up.
+
+So the only point here is this isn't really different than being in script/console but all the context is set up. Recall, I don't know
+that much about the program.
+
+And that's why you might use a debuggger. 
+
+[time 9:41]
+
+My first introduction to a Ruby debugger was the one that comes with Ruby, called debug.rb. Probably nobody has used it other than me. I started extending that and then I learned of a debugger by Kent
+Sibilev's, who I've never met, called ruby-debug.  It was much more complete and faster. So I abandoned my changes and I started contributing to that.
+
+There are many cool things that Kent Sibilev invented forruby-debug. I don't think he has written a debugger before that. And so it was very interesting for someone coming at this new and look at things a little bit differently.
+
+One novel and unusual workaround is this notion that you have to turn on and off debugger tracking. And the reason for that is because the run-time does not support what you would need in a debugger [by default].
+
+So when tracking is turned on there is additional code gets run. And then that means it slows things down and makes Piotr unhappy. [Piotr's talk was about speeding up a particular Ruby program.]
+
+Over time, due to suggestions of folks like you, I added more features and more workarounds. I got to a stage where I realized that if I rewrote some of the fundamental aspects of the debugger and of Ruby itself, some of the problems I encountering would be fixed more simply and better. So that is what I want to give examples of next. I am just going to give two examples.
+
+This [changing the runtime] was very reminiscent of a situation I had IBM Research. I worked at IBM research a while ago, and some similar to what I am encountering now went on there in architecture. For the RISC architecture, the fundamental question we were interested there is what should be done in a high-level language and what should be done in hardware as opposed to adding microcode to make mainframes all look the same or Intel architecures look all the same. So this was also in the back of my mind. I am trying to figure out what is too slow to be outside of the runtime system and what has to be in the runtime system.
+
+[time 12:01]
+__To be continued...__ 
