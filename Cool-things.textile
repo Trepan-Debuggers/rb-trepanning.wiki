@@ -5,6 +5,7 @@ See also
 <li>"Debug from irb":http://wiki.github.com/rocky/rbdbgr/debug-from-irb
 <li>"Tracing Events --- What Did I Miss?":http://wiki.github.com/rocky/rbdbgr/tracing-events-what-did-i-miss
 <li> "Nested Debugging":http://wiki.github.com/rocky/rbdbgr/nested-debugging
+<li>"Debugger Aliases and Macros":http://wiki.github.com/rocky/rbdbgr/aliases-and-debugger-macros-written-in-via-ruby-procs
 </ol>
 
 h2. Stopping on an exception _before_ it gets raised.
