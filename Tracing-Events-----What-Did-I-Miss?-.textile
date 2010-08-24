@@ -8,16 +8,16 @@ The _rbdbgr_ command "set trace print on" is similar to "set -x" of POSIX shells
    $ rbdbgr /tmp/square.rb
   -- (/tmp/square.rb:1)
   odd, square = 1, 1
-  (rbdbgr): set auto list on
+  (rbdbgr): set auto list on  # Show source listing automatically
   Running a 'list' command each time we enter the debugger is on.
-  (rbdbgr): set basename on
+  (rbdbgr): set basename on   # Just the basename of file names
   basename is on.
   (rbdbgr): set events line 
   Trace events we may stop on:
   	line
   (rbdbgr): set trace print on
   Print trace events is on.
-  (rbdbgr): step until i == 3
+  (rbdbgr): step until i == 3 # Note all the output below
   -- (square.rb:2)
   1.upto(5) do |i|
   -- (square.rb:3)
@@ -60,24 +60,24 @@ But getting back to a problem previously posed, what if you've just stepped too 
   square of 3 is 9
   -- (square.rb:4)
   odd += 2
-    1    	odd, square = 1, 1
-    2    	1.upto(5) do |i|
-    3    	  puts "square of #{i} is #{square}"
-    4  ->	  odd += 2
-    5    	  square += odd
-    6    	end
+    1      odd, square = 1, 1
+    2      1.upto(5) do |i|
+    3        puts "square of #{i} is #{square}"
+    4  ->    odd += 2
+    5        square += odd
+    6      end
     7    	  
   (rbdbgr): step until i==4
   -- (square.rb:3)
   puts "square of #{i} is #{square}"
-    1    	odd, square = 1, 1
-    2    	1.upto(5) do |i|
-    3  ->	  puts "square of #{i} is #{square}"
-    4    	  odd += 2
-    5    	  square += odd
-    6    	end
+    1      odd, square = 1, 1
+    2      1.upto(5) do |i|
+    3  ->    puts "square of #{i} is #{square}"
+    4        odd += 2
+    5        square += odd
+    6      end
     7    	  
-  (rbdbgr): show trace buffer 0
+  (rbdbgr): show trace buffer 0  # what did I miss? 
   c-call CFUNC to_s /tmp/square.rb at line 3:
       puts "square of #{i} is #{square}"
   c-return CFUNC to_s 
@@ -92,7 +92,7 @@ But getting back to a problem previously posed, what if you've just stepped too 
   c-return CFUNC puts 
   c-return CFUNC puts 
   ------------------------------------    -2   ------------------------------------
-  line BLOCK block in <top /tmp/square.rb>   /src/external-vcs/rbdbgr/tmp/square.rb at line 4
+  line BLOCK block in <top /tmp/square.rb> /tmp/square.rb at line 4
   	VM offset 26:
       odd += 2
   line BLOCK block in <top /tmp/square.rb> /tmp/square.rb at line 5
@@ -105,14 +105,14 @@ But getting back to a problem previously posed, what if you've just stepped too 
   (rbdbgr): 
 </pre>
 
-To make the output more interesting above, I've included the C calls and returns that occur via the puts. The separator lines with the minuses with -2, and -1 are there to relate what happened in between each stopping point which brought you to the debugger. "show trace buffer 0" starts printing from the first recorded entry. 
+To make the output more interesting above, I've included the C calls and returns that occur in "puts". The separator lines with the minuses with -2, and -1 are there to relate what happened in between each stopping point which brought you to the debugger. "show trace buffer 0" starts printing from the first recorded entry. 
 
-Before showing the buffer, I issued two debugger stepping commands: "next" produced all those c-call and c-return events with for "to_s", "puts" and "write". And after this I did a "step until" which had two line events 
+Before showing the buffer, I issued two debugger stepping commands: "next" produced all those c-call and c-return events with for "to_s", "puts" and "write". And after this, I issued "step until" which had two line events.
 
 But if you use a negative number in "show trace buffer", printing starts from what happened starting from that many stops in the debugger previously. For example:
 
 <pre>
-  (rbdbgr): show trace buffer -2
+  (rbdbgr): show trace buffer -2 # What happened bewteen last 2 stops?
   ------------------------------------    -2 ------------------------------------
   line BLOCK block in <top /tmp/square.rb> /tmp/square.rb at line 4
   	VM offset 26:
