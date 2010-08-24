@@ -3,8 +3,8 @@ h2. internal prelude (via an implicit set substitute file)
 In Ruby, "require_relative" is a method which is defined in a C string which is essentially passed to "eval". In the debugger though, we  put the lines of that string into a file, and then tell the debugger to use that whenever it wants to list the source for that method.
 
 <pre>
-  $ ./bin/rbdbgr tmp/rr.rb
-  -- (/src/external-vcs/rbdbgr/tmp/rr.rb:1)
+  $ rbdbgr /tmp/rr.rb
+  -- (/tmp/rr.rb:1)
   require_relative 'ev'
   (rbdbgr): s
   -> (<internal:prelude>:28 remapped /src/external-vcs/rbdbgr/data/prelude.rb:2)
@@ -29,8 +29,8 @@ h2. set string substitute
 More generally, if you have a variable that gets eval'd, there is a way to tell the debugger to create a file from that string and use this temporary file for reference for listing 
 
 <pre>
-  $ ./bin/rbdbgr tmp/ev.rb
-  -- (/src/external-vcs/rbdbgr/tmp/ev.rb:1)
+  $ rbdbgr /tmp/ev.rb
+  -- (/tmp/ev.rb:1)
   x = '
   (rbdbgr): list
     1  ->    x = '
@@ -44,11 +44,11 @@ More generally, if you have a variable that gets eval'd, there is a way to tell 
     9        f = Foo.new
    10        f.bar
   (rbdbgr): c 10
-  xx (/src/external-vcs/rbdbgr/tmp/ev.rb:10)
+  xx (/tmp/ev.rb:10)
   f.bar
   (rbdbgr): set substitute string (eval) x
   (rbdbgr): s
-  -- (/src/external-vcs/rbdbgr/tmp/ev.rb:10)
+  -- (/tmp/ev.rb:10)
   f.bar
   (rbdbgr): s
   .. (/tmp/(eval)-x-20091023-7525-tqcd7l.rb:3)
@@ -60,7 +60,7 @@ More generally, if you have a variable that gets eval'd, there is a way to tell 
     6        end
   (rbdbgr): where
   --> #0 METHOD Foo#bar() in string (eval)
-      #1 TOP Object#<top (required)> in file /src/external-vcs/rbdbgr/tmp/ev.rb at line 10
+      #1 TOP Object#<top (required)> in file /tmp/ev.rb at line 10
 </pre>
 
 h2. VM hacking
@@ -70,8 +70,8 @@ You can use the debugger to understand more at the VM-level what's going on. The
 When a breakpoint is set, we report _exactly_ where in the VM instruction sequence you are stopping at:
 
 <pre>
-  $ ./bin/rbdbgr ./tmp/gcd.rb 3 5
-  -- (/src/external-vcs/rbdbgr/tmp/gcd.rb:4)
+  $ rbdbgr /tmp/gcd.rb 3 5
+  -- (/tmp/gcd.rb:4)
   def gcd(a, b)
   (rbdbgr): list
     1    	#!/usr/bin/env ruby
@@ -85,21 +85,21 @@ When a breakpoint is set, we report _exactly_ where in the VM instruction sequen
     9    	
    10    	  return nil if a <= 0
   (rbdbgr): b 6
-  Breakpoint 1 set in file /src/external-vcs/rbdbgr/tmp/gcd.rb,
+  Breakpoint 1 set in file /tmp/gcd.rb,
 	VM offset 4 of instruction sequence gcd.
   (rbdbgr): c
-  xx (/src/external-vcs/rbdbgr/tmp/gcd.rb:6)
+  xx (/tmp/gcd.rb:6)
   if a > b
   (rbdbgr): set different off
   different is off.
   (rbdbgr): s
-  -- (/src/external-vcs/rbdbgr/tmp/gcd.rb:6)
+  -- (/tmp/gcd.rb:6)
   if a > b
   (rbdbgr): s
-  .. (/src/external-vcs/rbdbgr/tmp/gcd.rb:6)
+  .. (/tmp/gcd.rb:6)
   if a > b
 (rbdbgr): disassemble
-  == disasm: <RubyVM::InstructionSequence:gcd@/src/external-vcs/rbdbgr/tmp/gcd.rb>
+  == disasm: <RubyVM::InstructionSequence:gcd@/tmp/gcd.rb>
   local table (size: 3, argc: 2 [opts: 0, rest: -1, post: 0, block: -1] s1)
   [ 3] a<Arg>     [ 2] b<Arg>     
       0000 trace            8                                            (   4)
@@ -157,7 +157,7 @@ Finally, we allow you to specify a VM instruction to stop at:
 
 <pre>
   (rbdbgr): c o52
-  xx (/src/external-vcs/rbdbgr/tmp/gcd.rb:12)
+  xx (/tmp/gcd.rb:12)
   if a == 1 or b-a == 0
   (rbdbgr): info reg pc
   VM pc = 52
@@ -173,11 +173,11 @@ By making the debugger modular, Ruby's dynamic behvior comes to the rescue!
 Below I have show fixing a bug in the "set event" command:
 
 <pre>
-  $ rbdbgr ./tmp/gcd.rb 3 5
-  -- (/src/external-vcs/rbdbgr/tmp/gcd.rb:4)
+  $ rbdbgr /tmp/gcd.rb 3 5
+  -- (/tmp/gcd.rb:4)
   def gcd(a, b)
   (rbdbgr): where
-  --> #0 TOP Object#<top (required)> in file /src/external-vcs/rbdbgr/tmp/gcd.rb at line 4
+  --> #0 TOP Object#<top (required)> in file /tmp/gcd.rb at line 4
 </pre>
 
 A little bit of a digression here. The above stack listing is a bit of a fake. Recall I issued rbdbgr from the outset. The debugger is in fact hiding the upper levels from causal perusal. However if you really want the down-and-dirty details, that's available:
@@ -186,7 +186,7 @@ A little bit of a digression here. The above stack listing is a bit of a fake. R
   (rbdbgr): set debug stack on
    debugstack is on.
   (rbdbgr): where
---> #0 TOP Object#<top (required)> in file /src/external-vcs/rbdbgr/tmp/gcd.rb at line 4
+--> #0 TOP Object#<top (required)> in file /tmp/gcd.rb at line 4
     #1 CFUNC Module#load() in file /src/external-vcs/rbdbgr/lib/run.rb at line 39
     #2 BLOCK Object#block in debug_program in file /src/external-vcs/rbdbgr/lib/run.rb at line 39
     #3 CFUNC Proc#call() in file /src/external-vcs/rbdbgr/rbdbgr.rb at line 68
