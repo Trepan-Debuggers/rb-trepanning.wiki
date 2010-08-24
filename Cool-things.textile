@@ -27,7 +27,6 @@ In Ruby, "require_relative" is a method which is defined in a C string which is 
    30    	    e = c.rindex(/:\d+:in /)
    31    	    file = $`
    32    	    if /\A\((.*)\)/ =~ file # eval, etc.
-(rbdbgr): 
   (rbdbgr): 
 </pre>
 
