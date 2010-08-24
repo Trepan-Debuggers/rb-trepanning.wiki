@@ -32,7 +32,7 @@ Possibly a slight misfeature of the way Ruby 1.9 gives names to instruction sequ
 Down the line what I need to do is create a unique object-id-like name for the instruction sequence so that it can be referred to where needed.
 </em>
 
-<strong>step</strong> steps the next event set via __set__ __events__  __step+__ steps to a different line. __step<__ will step to the next __call__ (or __c-call__ if that is in the event set)
+<strong>step</strong> steps the next event set via the debugger commad__set__ __events__ .  __step+__ steps to a different line. __step<__ will step to the next __call__ (or __c-call__ if that is in the event set)
 
 <pre>
 (rbdbgr): step
