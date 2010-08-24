@@ -9,7 +9,7 @@ h2. Stopping on an exception _before_ it gets raised.
 
 Ruby provides for a "raise" event and _rbdbgr_ can stop on that kind of event. ("set events" determines which events to stop at). To force an exception to be raised in the program use the debugger "raise" command.
 
-rbdbgr will also show you the exception object that will passed back on a raise event. No, I don't have a way to clear the exception. For that, come back later.
+_rbdbgr_ will also show you the exception object that will passed back on a raise event. No, I don't have a way to clear the exception. For that, come back later.
 
 <pre>
   rbdbgr /tmp/ex1.rb 
@@ -255,7 +255,7 @@ Below I show fixing a bug in the "set event" command:
   --> #0 TOP Object#<top /tmp/ev.rb> in file /tmp/gcd.rb at line 4
 </pre>
 
-A little bit of a digression here. The above stack listing is a bit of a fake. Recall I issued rbdbgr from the outset. The debugger is in fact hiding the upper levels from causal perusal. However if you really want the down-and-dirty details, that's available:
+A little bit of a digression here. The above stack listing is a bit of a fake. Recall I issued _rbdbgr_ from the outset. The debugger is in fact hiding the upper levels from causal perusal. However if you really want the down-and-dirty details, that's available:
 
 <pre>
   (rbdbgr): set debug stack on
@@ -286,7 +286,7 @@ Magic happens now while I fix the code in file "set_subcmd/events.rb". I then re
 
 </pre>
 
-Finally, there is complete access to the debugger innerds. The "-d" option on irb has a global variable $rbdbgr_frame set to a RubyVM::ThreadFrame for the point where the debugged program has stopped.
+Finally, there is complete access to the debugger innerds. The "-d" option on irb has a global variable _$rbdbgr_frame_ set to a _RubyVM::ThreadFrame_ for the point where the debugged program has stopped.
 
 <pre>
   (rbdbgr): irb -d
