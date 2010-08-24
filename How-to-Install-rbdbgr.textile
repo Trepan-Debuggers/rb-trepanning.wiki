@@ -88,8 +88,7 @@ h3. Patch Ruby
 </code>
 </pre>
 
-It is possible that patch which occurs above
-A failed patch message looks like this:
+It is possible that patch fail. A failed patch message looks like this:
 
 <pre>
 <code>
