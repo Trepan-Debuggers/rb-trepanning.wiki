@@ -20,6 +20,7 @@ In Ruby, "require_relative" is a method which is defined in a C string which is 
    30    	    e = c.rindex(/:\d+:in /)
    31    	    file = $`
    32    	    if /\A\((.*)\)/ =~ file # eval, etc.
+(rbdbgr): 
   (rbdbgr): 
 </pre>
 
@@ -64,7 +65,7 @@ More generally, if you have a variable that gets eval'd, there is a way to tell 
 
 h2. VM hacking
 
-You can use the debugger to understand more at the VM-level what's going on. The need for this is probably not of interest to most Ruby programmers. However if you are interested in hacking the VM say to find a bug in code generation or to understand the performance issues the debugger may be able to help.
+You can use the debugger to understand more at the VM-level what's going on. The need for this is probably not of interest to most Ruby programmers. However if you are interested in hacking the VM say to find a bug in code generation,  understand the performance issues, or figure out how to improve generated code, the debugger may be able to help.
 
 When a breakpoint is set, we report _exactly_ where in the VM instruction sequence you are stopping at:
 
