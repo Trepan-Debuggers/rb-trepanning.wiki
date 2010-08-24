@@ -1,0 +1,37 @@
+When rbdbgr enters it reports where you are, same as ruby-debug. However different is the addition of a two-character event icon:
+
+In _ruby-debug_:
+
+bc. $ rdebug test.rb
+/tmp/test.rb:1   # This is a ruby-debug location line
+x = 'first line of program'
+(rdb:1) 
+
+In _rbdbgr_:
+
+bc. $ rbdbgr test.rb
+-- (/tmp/test.rb:1) # This is a rbdbgr location line
+^^ two-character icon here
+x = 'first line of program'
+(rbdbgr): 
+
+Above '==--==' indicates we are at a line event. Here is a list of all of the icons and what they mean:
+
+|*icon*|*event* *name*|
+|xx|brkpt|
+|C>|c-call|
+|<C|c-return|
+|==->==|call|
+|::|class|
+|[]|coverage|
+|:o|debugger-call|
+|==--==|line|
+|!!|raise|
+|<-|return|
+|sw|switch|
+|$V|trace-var|
+|?!|unknown|
+|VM|vm|
+|...|vm-insn|
+
+And -| is and end event.
