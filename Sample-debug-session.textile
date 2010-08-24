@@ -23,22 +23,15 @@ puts "The GCD of %d and %d is %d" % [a, b, gcd(a, b)]
 $ ./bin/rbdbgr tmp/gcd.rb 3 5
 -- (/src/external-vcs/rbdbgr/tmp/gcd.rb:4)
 def gcd(a, b)
-(rbdbgr): 
+(rbdbgr): info program
+Program stop event: line; PC offset 2 of instruction sequence <top (required)>
 </code>
 </pre>
 
-<pre>
-(rbdbgr): info program
-Program stop event: line; PC offset 2 of instruction sequence <top (required)>
-</pre>
-
 <em>Begin digression:
-Possibly a slight misfeature of the way Ruby 1.9 instruction sequences
-can be named. This instruction sequence has name "<top (required)>",
-which is very helpful. Furthermore this name is not required to be unique.
+Possibly a slight misfeature of the way Ruby 1.9 gives names to instruction sequences. This instruction sequence has name "<top (required)>", which is not very helpful. Furthermore, this name is not required to be unique.
 
-Down the line what I need to do is create a unique object-id-like name
-for the instruction sequence so that it can be referred to where
+Down the line what I need to do is create a unique object-id-like name for the instruction sequence so that it can be referred to where
 needed.
 </em>
 
