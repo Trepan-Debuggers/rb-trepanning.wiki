@@ -6,7 +6,7 @@ Debugger.start{  debugger; Columnize.columnize(%w(1 2 2)) }
 The _start_ method causes extra overhead in stack tracking to start inside the block and this is turned off when the block finishes. In _rbdbgr_ there is no _start_ or _stop_. To cause a block to be debugged use the _Debugger::debug_ singleton method. An initial call to _debugger_ is not needed, so the above becomes:
 
 <pre>
-Debugger.start{  debugger; Columnize.columnize(%w(1 2 2)) }
+Debugger.debug{ Columnize.columnize(%w(1 2 2) }
 </pre>
 
 An entire session:
