@@ -38,7 +38,7 @@ Many people don't know what a debugger is and the popular books on Ruby generall
 
 Sometimes it may happen that you need to fix bugs in code that others have written, and that that code is neither modular, doesn't comes with tests, nor is well documented. This is typically where you use a debugger.
 
-In some respects, a debugger isn't all that different from going into irb or script/console in rails. So I want to elaborate on that comment. I am going to do that with a Ruby on Rails program. And if you don't know Ruby on Rails, that's even better because it will give you a feeling of bewilderment that a system administrator often
+In some respects, a debugger isn't all that different from going into _irb_ or _script/console_ in Ruby on Rails. So I want to elaborate on that comment. I am going to do that with a Ruby on Rails program. And if you don't know Ruby on Rails, that's even better because it will give you a feeling of bewilderment that a system administrator often
 experiences.
 
 Suppose my boss says to me, "Here is a rails application that was written by a guy, we fired him, he doesn work here. Now you to go change this code".
@@ -51,7 +51,35 @@ If you look at the log or console for that, the log says "Rendering posts/index"
 
 So I guess I need to understand the "post" index action
 
-[slide for app/views/posts/index.rhtml.erb]
+[slide for app/views/posts/index.rhtml.erb:]
+<pre>
+<code>
+<h1>Listing posts</h1>
+
+<table>
+  <tr>
+    <th>Title</th>
+    <th>Body</th>
+  </tr>
+
+<% @posts.each do |post| %>
+  <tr>
+    <td><%=h post.title %></td>
+    <td><%=h post.body %></td>
+    <td><%= link_to 'Show', post %></td>
+    <td><%= link_to 'Edit', edit_post_path(post) %></td>
+    <td><%= link_to 'Destroy', post, :confirm => 'Are you sure?', :method => :d\
+elete %></td>
+  </tr>
+<% end %>
+</table>
+<br />
+
+<%= link_to 'New post', new_post_path %>
+</code>
+</pre>
+
+
 
 This code is created right from the [rails] generator. I've worked with two Ruby on Rails programmers and in fact neither of them know what a debugger was before I worked with them and this is in fact what they would do.
 
