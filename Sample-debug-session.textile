@@ -51,6 +51,9 @@ All command names:
   continue       enable    help     list       restart    step  
   disable        exit      info     next       set        up    
   disassemble    finish    irb      nocache    show       where 
+(rbdbgr): help d.*
+Command names matching /^d.*/:
+  disable    disassemble    down
 (rbdbgr): help show *
 List of subcommands for command 'show':
   auto    basename    debug    different    events    maxstring    width
@@ -148,7 +151,8 @@ And finally we show restarting execution and quitting.
 <pre>
 (rbdbgr): R
 Restart args:
-	["/usr/local/bin/ruby", "./bin/rbdbgr", "tmp/gcd.rb", "3", Restart (exec)? (N/y) 
+	["/usr/local/bin/ruby", "./bin/rbdbgr", "tmp/gcd.rb", "3", "5" ] 
+Restart (exec)? (N/y) 
 Restarting...
 -- (/tmp/gcd.rb:4)
 def gcd(a, b)
