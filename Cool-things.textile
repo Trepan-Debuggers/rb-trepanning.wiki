@@ -164,7 +164,7 @@ One can inspect VM stack locations and registers:
 
 </pre>
 
-Finally, we allow you to specify a VM instruction to stop at:
+Finally, we allow you to specify a VM instruction to stop at. Below we will "continue" to offset 52. Offset are represented by prefacing a number with 'o';
 
 <pre>
   (rbdbgr): c o52
@@ -181,7 +181,7 @@ One of the sad things about working on a debugger, is that the debugger writer i
 
 By making the debugger modular, Ruby's dynamic behvior comes to the rescue!
 
-Below I have show fixing a bug in the "set event" command:
+Below I show fixing a bug in the "set event" command:
 
 <pre>
   $ rbdbgr /tmp/gcd.rb 3 5
