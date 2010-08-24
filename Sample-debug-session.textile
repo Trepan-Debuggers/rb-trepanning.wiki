@@ -1,7 +1,6 @@
 The below is a sample __rbdbgr__ session (with bugs and misfeatures included) to show what's available at this early stage.
 
 <pre>
-<code>
 $ cat tmp/gcd.rb
 def gcd(a, b)
   # Make: a <= b
@@ -25,7 +24,6 @@ $ ./bin/rbdbgr tmp/gcd.rb 3 5
 def gcd(a, b)
 (rbdbgr): info program
 Program stop event: line; PC offset 2 of instruction sequence <top (required)>
-</code>
 </pre>
 
 <em>Begin digression:
@@ -34,7 +32,7 @@ Possibly a slight misfeature of the way Ruby 1.9 gives names to instruction sequ
 Down the line what I need to do is create a unique object-id-like name for the instruction sequence so that it can be referred to where needed.
 </em>
 
-<strong>step</strong> steps the next event set via __set__ __events__  __step+__ steps to a different line. __step__ will step to the next __call__ (or __c-call__ if that is in the event set)
+<strong>step</strong> steps the next event set via __set__ __events__  __step+__ steps to a different line. __step<__ will step to the next __call__ (or __c-call__ if that is in the event set)
 
 <pre>
 (rbdbgr): step
@@ -47,13 +45,12 @@ puts "The GCD of %d and %d is %d" % [a, b, gcd(a, b)]
 There is extensive on-line help. (Alas some of it culled from <a href="http://code.google.com/p/pydbgr/">pydbgr</a> so it is more extensive than what's there. Below we just show the available commands and subcommands for __show__
 
 <pre>
-<code>
 (rbdbgr): help *
 All command names:
-  break          down      frame    kill       restart    step 
-  continue       enable    help     list       set        up   
-  disable        exit      info     next       show       where
-  disassemble    finish    irb      nocache    source 
+  break          down      frame    kill       quit       source
+  continue       enable    help     list       restart    step  
+  disable        exit      info     next       set        up    
+  disassemble    finish    irb      nocache    show       where 
 (rbdbgr): help show *
 List of subcommands for command 'show':
   auto    basename    debug    different    events    maxstring    width
@@ -65,11 +62,7 @@ Trace events we may stop on:
 	call, line, raise, return
 </pre>
 
-Above we've seen a only one 2-character icons for the event type. The first was __--__ which is a __line__ event. Some others are __>__ for
-method call, __<__ for method return, __!!__ for an exception event,
-__..__ for a stop at a VM instruction, _::__ for a class creation
-event, _C>__ for c_call and __C<__ for a __c_return event__.  Above we
-have __..__ for a vm-instruction event and below we will see __->__ for a call__ event.
+Above we've seen a only one 2-character icons for the event type. The first was __--__ which is a __line__ event. Some others are __>__ for a method call, __<__ for a method return, __!!__ for an exception event, __..__ for a stop at a VM instruction, __::__ for a class creation event, __C>__ for a __c_call__ event, and __C<__ for a __c_return__ event.  Above we have __..__ for a __vm-instruction__ event and below we will see __->__ for a __call__ event.
 
 <pre>
 (rbdbgr): s
@@ -83,36 +76,83 @@ have __..__ for a vm-instruction event and below we will see __->__ for a call__
 5
 </pre>
 
-Note when I ran _help *_ there was a __disassemble__ command shown. I'll use that. And note that I am __just__ disassembling the function I'm currently in.
+Breakpoints are a bit new and experimental. The main difference in they way breakpoints are handled in 1.9 is that they are associated with a particular VM instruction offset. The upside of this is that there one can be very precise in specifying where to stop or where you are stopped. The downside is that the code you want to stop at needs to exist beforehand as Ruby VM instructions. Later on, I'll probably have to add a symbolic breakpoint which is more or less how it is done in ruby-debug.
+
+<pre>
+(rbdbgr): break 10
+Breakpoint 1 set at line 10
+	in file /src/external-vcs/rbdbgr/tmp/gcd.rb,
+	VM offset 24 of instruction sequence gcd.
+</pre>
+Again, note that we tell you where the breakpoint has been set. If you know the VM-instruction offset you can use that instead of instead of a line number by prefacing the number with an 'O'; For example instead of 'break 10' above, 'break O24'.
+
+Note that when I ran _help *_ , there was a __disassemble__ command shown. I'll use that. And note that I am __just__ disassembling the function I'm currently in.
 
 <pre>
 (rbdbgr): disassemble
-== disasm: <RubyVM::InstructionSequence:gcd@./tmp/gcd.rb>
+== disasm: <RubyVM::InstructionSequence:gcd@/src/external-vcs/rbdbgr/tmp/gcd.rb>
 local table (size: 3, argc: 2 [opts: 0, rest: -1, post: 0, block: -1] s1)
 [ 3] a<Arg>     [ 2] b<Arg>     
-    0000 trace            8                                               (   4)
---> 0002 trace            1                                               (   6)
-    0004 getlocal         a
-    0006 getlocal         b
-    0008 opt_gt           
-    0009 branchunless     21
-    0011 trace            1                                               (   7)
-    0013 getlocal         b
-    0015 getlocal         a
-    0017 setlocal         b
-    0019 setlocal         a
-    0021 trace            1                                               (  10)
+     0000 trace            8                                               (   4)
+ --> 0002 trace            1                                               (   6)
+     0004 getlocal         a
+     0006 getlocal         b
+     0008 opt_gt           <ic>
+     0010 branchunless     22
+     0012 trace            1                                               (   7)
+     0014 getlocal         b
+     0016 getlocal         a
+     0018 setlocal         b
+     0020 setlocal         a
+     0022 trace            1                                               (  10)
+B    0024 getlocal         a
+     0026 putobject        0
 ...
 </pre>
 
-Aabove the __-->__ indicates VM offset the VM program counter will run next. Please where breakpoints are set and whether they are enabled, disabled or temporary are noted in the disassembly output.
+Above the __-->__ indicates VM offset the VM program counter will run next. A 'B' marks where a breakpoint is set. At the assembly language level it is not known whether a breakpoint is temporary, perminant or enabled or what breakpoint number we have at that point.
+
+However in source listings via the _list_ command, breakpoint status is shown:
+
+<pre>
+(rbdbgr): list
+  4  ->	def gcd(a, b)
+  5    	  # Make: a <= b
+  6    	  if a > b
+  7    	    a, b = [b, a]
+  8    	  end
+  9    	
+ 10 B01	  return nil if a <= 0
+ 11    	
+ 12    	  if a == 1 or b-a == 0
+ 13    	    return a
+ 14    	  end
+(rbdbgr): disable 1
+(rbdbgr): list 4
+  1    	#!/usr/bin/env ruby
+  2    	
+  3    	# GCD. We assume positive numbers
+  4  ->	def gcd(a, b)
+  5    	  # Make: a <= b
+  6    	  if a > b
+  7    	    a, b = [b, a]
+  8    	  end
+  9    	
+ 10 b01	  return nil if a <= 0
+ 11    
+(rbdbgr)
+</pre>
+
+And finally we show restarting execution and quitting.
 
 <pre>
 (rbdbgr): R
-Restart (exec)? (N/y) y
-Re exec'ing with args:
-	["/usr/local/bin/ruby", "./bin/rbdbgr", "tmp/gcd.rb", "3", "5"]
-C> (./bin/rbdbgr:61) exit
-calling it quits
-$ 
+Restart args:
+	["/usr/local/bin/ruby", "./bin/rbdbgr", "tmp/gcd.rb", "3", Restart (exec)? (N/y) 
+Restarting...
+-- (/tmp/gcd.rb:4)
+def gcd(a, b)
+(rbdbgr): exit
+Really quit? (N/y) Y
+$
 </pre>
