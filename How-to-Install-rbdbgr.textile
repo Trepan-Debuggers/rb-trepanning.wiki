@@ -11,11 +11,13 @@ First, here is a list of the software you'll need to have installed:
 
 ??Note: I've tested this only on Ubuntu, OSX, and cygwin.??
 
+Many people use "rvm":http://rvm.beginrescueend.com/ to allow multiple versions of Ruby and gems to coexist.
+
 h2. Get a copy of rb-threadframe which has ruby patches
 
 <pre>
 <code>
-    $ build_parent_dir='/tmp'  # adjust as desired
+    $ build_parent_dir=${rvm_src_path:-/tmp}  # adjust as desired
     $ cd $build_parent_dir
     $ git clone http://github.com/rocky/rb-threadframe.git
     $ git clone git://gist.github.com/375046.git # a couple of shell scripts
@@ -88,7 +90,7 @@ h3. Patch Ruby
 </code>
 </pre>
 
-It is possible that patch fail. A failed patch message looks like this:
+It is possible that patching may fail. A failed patch message looks like this:
 
 <pre>
 <code>
@@ -101,6 +103,31 @@ If you get a patch failure like the above go back and follow the section where a
 
 h3. Build and Install Ruby patched 1.9
 
+h4. If you have rvm installed...
+
+Make sure _rvm_rubies_path_ is defined. If not set it.
+
+<pre>
+<code>
+   $ echo $rvm_rubies_path
+   /home/rocky/.rvm/rubies  # 
+   # if not set...
+   $ rvm_rubyies_path=~/.rvm/rubies
+</code>
+</pre>
+
+<pre>
+<code>
+    cd $build_parent_dir/$rubyrev
+    $ CFLAGS='-g3 -Wall' sh ./configure --prefix=$rvm_rubies_path/ruby-head && make main # see also "make help"
+    $ make test # fails in test_io on cygwin
+    $ make install-nodoc  # possibly 'sudo' is optional 
+    $ rvm use ruby-head
+ </code>
+</pre>
+
+h4. If you don't have rvm installed...
+
 <pre>
 <code>
     cd $build_parent_dir/$rubyrev
@@ -110,15 +137,17 @@ h3. Build and Install Ruby patched 1.9
  </code>
 </pre>
 
+??Note: you may have to use "sudo rake install" below instead of "rake isntall"??
+
 h2. Install some packages/gems 
 
 h3. _columnize_, _rb-threadframe_
 
 <pre>
 <code>
-    $ sudo gem install columnize  # From gemcutter/rubyforge
+    $ gem install columnize  # From gemcutter/rubyforge. May need sudo if no rvm
     $ cd $build_parent_dir/rb-threadframe
-    $ rake test && rake install  
+    $ rake test && rake install # Add 'sudo' to install if no rvm and needed
 </code>
 </pre>
 
@@ -139,12 +168,12 @@ h3. Check out and install more packages: _linecache-tf_, _rb-trace_
     $ cd $build_parent_dir
     $ svn co svn://rubyforge.org/var/svn/rocky-hacks/linecache/branches/ruby-1.9 linecache-tf
     $ cd linecache-tf
-    $ rake test && rake install
+    $ rake test && rake install # Add 'sudo' to install if no rvm and needed
 
     $ cd $build_parent_dir
     $ git clone http://github.com/rocky/rb-trace.git
     $ cd rb-trace
-    $ rake test && rake install
+    $ rake test && rake install # Add 'sudo' if no rvm and needed
 </code>
 </pre>
 
@@ -154,9 +183,9 @@ h3. And just when you forgot about the actual debugger...
 <code>
     $ cd $build_parent_dir
     $ git clone http://github.com/rocky/rbdbgr.git
-    cd rbdbgr
-    sudo gem install lcs-diff  # Used in testing
-    rake test && rake install
+    $ cd rbdbgr
+    $ gem install lcs-diff  # Used in testing. Add sudo if needed
+    $ rake test && rake install # Add 'sudo' to install if needed.
 </code>
 </pre>
 
