@@ -1,5 +1,7 @@
 h2. internal prelude (via an implicit set substitute file)
 
+In Ruby, "require_relative" is a method which is defined in a C string which is essentially passed to "eval". In the debugger though, we  put the lines of that string into a file, and then tell the debugger to use that whenever it wants to list the source for that method.
+
 <pre>
   $ ./bin/rbdbgr tmp/rr.rb
   -- (/src/external-vcs/rbdbgr/tmp/rr.rb:1)
@@ -23,6 +25,8 @@ h2. internal prelude (via an implicit set substitute file)
 </pre>
 
 h2. set string substitute
+
+More generally, if you have a variable that gets eval'd, there is a way to tell the debugger to create a file from that string and use this temporary file for reference for listing 
 
 <pre>
   $ ./bin/rbdbgr tmp/ev.rb
@@ -61,11 +65,18 @@ h2. set string substitute
 
 h2. VM hacking
 
+You can use the debugger to understand more at the VM-level what's going on. The need for this is probably not of interest to most Ruby programmers. However if you are interested in hacking the VM say to find a bug in code generation or to understand the performance issues the debugger may be able to help.
+
+When a breakpoint is set, we report _exactly_ where in the VM instruction sequence you are stopping at:
+
 <pre>
   $ ./bin/rbdbgr ./tmp/gcd.rb 3 5
   -- (/src/external-vcs/rbdbgr/tmp/gcd.rb:4)
   def gcd(a, b)
   (rbdbgr): list
+    1    	#!/usr/bin/env ruby
+    2    	
+    3    	# GCD. We assume positive numbers
     4  ->	def gcd(a, b)
     5    	  # Make: a <= b
     6    	  if a > b
@@ -73,10 +84,6 @@ h2. VM hacking
     8    	  end
     9    	
    10    	  return nil if a <= 0
-   11    	
-   12    	  if a == 1 or b-a == 0
-   13    	    return a
-   14    	  end
   (rbdbgr): b 6
   Breakpoint 1 set in file /src/external-vcs/rbdbgr/tmp/gcd.rb,
 	VM offset 4 of instruction sequence gcd.
@@ -126,6 +133,11 @@ B     0004 getlocal         a
       0054 putobject        0
       0056 opt_eq           <ic>
   ...
+</pre>
+
+One can inspect VM stack locations and registers:
+
+<pre>
   (rbdbgr): info reg sp 1
   VM sp(1) = 5
   (rbdbgr): info reg sp 2
@@ -138,6 +150,12 @@ B     0004 getlocal         a
   local_name(0)=b
   (rbdbgr): info reg pc
   VM pc = 8
+
+</pre>
+
+Finally, we allow you to specify a VM instruction to stop at:
+
+<pre>
   (rbdbgr): c o52
   xx (/src/external-vcs/rbdbgr/tmp/gcd.rb:12)
   if a == 1 or b-a == 0
@@ -147,6 +165,12 @@ B     0004 getlocal         a
 </pre>
 
 h2. Debugger hacking
+
+One of the sad things about working on a debugger, is that the debugger writer is often handicapped in his/her ability to use this nice tool that is being provided to everyone else.
+
+By making the debugger modular, Ruby's dynamic behvior comes to the rescue!
+
+Below I have show fixing a bug in the "set event" command:
 
 <pre>
   $ ./bin/rbdbgr ./tmp/gcd.rb 3 5
@@ -165,7 +189,11 @@ h2. Debugger hacking
   (rbdbgr): set event c_call, c_return
   *** Event names unrecognized/ignored: events
 
-  # Magic happens here while I fix the code
+</pre>
+
+Magic happens here while I fix the code in file "set_subcmd/events.rb". Then reload that file and presto!:
+
+<pre>
   (rbdbgr): load '/src/external-vcs/rbdbgr/processor/command/set_subcmd/events.rb'
   (rbdbgr): set event c_call, c_return
   Trace events we may stop on:
