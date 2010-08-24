@@ -1,3 +1,10 @@
+See also 
+<ol>
+<li>"Method returns: stopping, setting, and showing the return value":http://wiki.github.com/rocky/rbdbgr/method-returns-stopping-showing-and-setting-the-return-value
+<li>"Step until and Step to":http://wiki.github.com/rocky/rbdbgr/step-until-and-step-to
+<li>"Debug from irb":http://wiki.github.com/rocky/rbdbgr/debug-from-irb
+</ol>
+
 h2. internal prelude (via an implicit set substitute file)
 
 In Ruby, "require_relative" is a method which is defined in a C string which is essentially passed to "eval". In the debugger though, we  put the lines of that string into a file, and then tell the debugger to use that whenever it wants to list the source for that method.
