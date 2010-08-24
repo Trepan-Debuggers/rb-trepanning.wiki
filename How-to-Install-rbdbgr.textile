@@ -34,15 +34,18 @@ If you are feeling very lucky, have _rvm_ installed, and want to try several ste
     rvm install ruby-head --debug --patch $build_parent_dir/rb-threadframe/threadframe-ruby-1.9.patch
 </code>
 </pre>
+<em>FIXME: adjust for 1_9_2 branch</em>
 
 If this works you can skip to "Step 4: __Install Some Gems__":#4
 
 
-h3. 2a. Check out latest revision of Ruby.
+h3. 2a. Check out ruby_1_9_2 branch Ruby.
+
+Note this the Ruby 1.9.2 _branch_, not stable which doesn't work. 
 
 <pre>
 <code>
-    $ cd $build_parent_dir && svn co http://svn.ruby-lang.org/repos/ruby/trunk ruby-head
+    $ cd $build_parent_dir && svn co http://svn.ruby-lang.org/repos/ruby/branches/ruby_1_9_2
     A    ruby-head/complex.c
     A    ruby-head/goruby.c
     A    ruby-head/regparse.c
