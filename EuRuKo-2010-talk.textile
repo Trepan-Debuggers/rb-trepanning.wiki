@@ -28,7 +28,7 @@ And I would like to thank EuRuKo for giving me an opportunity to present this ta
 
 h1. Why would one use a Debugger?
 
-I find that people who learn Ruby as their first programming language, I am an old guy, do not know what a debugger is, and if they do they are not aware that there are debuggers for Ruby. 
+I find that people who learn Ruby as their first programming language - I am an old guy - do not know what a debugger is. And if they do, they are not aware that there are debuggers for Ruby. 
 
 [problem with microphone. My delight as a former sysadmin at the possibility of using redundant hardware, here: two microphones]
 
