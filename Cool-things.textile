@@ -77,7 +77,10 @@ h2. VM hacking
    12    	  if a == 1 or b-a == 0
    13    	    return a
    14    	  end
-  (rbdbgr): c 6
+  (rbdbgr): b 6
+  Breakpoint 1 set in file /src/external-vcs/rbdbgr/tmp/gcd.rb,
+	VM offset 4 of instruction sequence gcd.
+  (rbdbgr): c
   xx (/src/external-vcs/rbdbgr/tmp/gcd.rb:6)
   if a > b
   (rbdbgr): set different off
@@ -94,7 +97,7 @@ h2. VM hacking
   [ 3] a<Arg>     [ 2] b<Arg>     
       0000 trace            8                                            (   4)
       0002 trace            1                                            (   6)
-      0004 getlocal         a
+B     0004 getlocal         a
       0006 getlocal         b
   --> 0008 opt_gt           <ic>
       0010 branchunless     22
@@ -127,6 +130,12 @@ h2. VM hacking
   VM sp(1) = 5
   (rbdbgr): info reg sp 2
   VM sp(2) = 3
+  (rbdbgr): info reg lfp 0
+  VM lfp(0) = 3
+  local_name(0)=a
+  (rbdbgr): info reg lfp 1
+  VM lfp(1) = 5
+  local_name(0)=b
   (rbdbgr): info reg pc
   VM pc = 8
   (rbdbgr): c o52
