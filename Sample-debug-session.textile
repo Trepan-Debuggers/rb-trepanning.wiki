@@ -1,4 +1,4 @@
-The below is a sample __rbdbgr__ session (which bugs and misfeatures included) to show what's available at this early stage.
+The below is a sample __rbdbgr__ session (with bugs and misfeatures included) to show what's available at this early stage.
 
 <pre>
 <code>
