@@ -109,7 +109,7 @@ To make the output more interesting above, I've included the C calls and returns
 
 Before showing the buffer, I issued two debugger stepping commands: "next" produced all those c-call and c-return events with for "to_s", "puts" and "write". And after this I did a "step until" which had two line events 
 
-But if you use a negative number in "show trace buffer" that starts from what happened starting from that many stop previously. For example:
+But if you use a negative number in "show trace buffer", printing starts from what happened starting from that many stops in the debugger previously. For example:
 
 <pre>
   (rbdbgr): show trace buffer -2
