@@ -15,34 +15,30 @@ Running from inside irb:
 bc.  require 'rbdbgr'
  Debugger.debug { your code }
 
+The return value from _Debugger.debug_ is the last value from inside the block.
 
-To call from inside a Ruby program, there is one-time setup that  needs to be done first:
+You can do the same thing inside your Ruby program, but probably you don't want to give a block. Instead, you may want to have debugging start on the next statement in the code: 
 
-bc.   require 'rbdbgr'
-  mydbg = Debugger.new()
+bc.  require 'rbdbgr'
+ Debugger.debug # Don't stop here...  
+ work           # but stop here.
 
-or if you haven't mucked around with $0 and ARGV, you might try:
+or if you haven't mucked around with _$0_ and _ARGV_, you might try:
 
-bc.    mydbg = Debugger.new(:set_restart=>true))
+bc.  Debugger.debug(:set_restart=>true)
 
-which will tell the debugger how to "restart" the program.
+which informs the debugger on how to restart the program (via the _restart_ command) using the values of _ARGV_ and _$0_ at the time _Debugger.debug_ was called.
 
-If you want a synchronous stop in your program call to the debugger at the point of the call, set _opts[:immediate]_ to _true_. Example:
+The above is really shorthand for something like:
+
+bc.  mydbg = Debugger.new(:set_restart=>true)
+ mydbg.debugger
+
+_Debugger.debug_ returns a debugger object (_mydbg_ above) which can then be used over again. The debugger object holds debugger settings.
+
+If for some reason you want a synchronous stop in your program call to the debugger at the point of the call, set _opts[:immediate]_ to _true_. Example:
 
 
-bc.   #    ... work, work, work
-  mydbg.debugger(:immediate=>true)   # enter debugger here
-  #    ... work, work, work
-
-However to enter the debugger on the next event after the 
-_debugger()_ call:
-
-bc.   #    ... work, work, work
-  mydbg.debugger  # Don't stop here...
-  work            # but stop here.
-
-And finally, if you want to debug just a block:
-
-bc.   mydbg.debugger {
-    #   ... code you want to debug.
-  }
+bc.  #    ... work, work, work
+ mydbg.debugger(:immediate=>true)   # enter debugger here
+ #    ... work, work, work
