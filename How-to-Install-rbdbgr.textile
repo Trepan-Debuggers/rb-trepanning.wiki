@@ -1,0 +1,136 @@
+h1. How to build and install rbdbgr and support packages
+
+First, here is a list of the software you'll need to have installed:
+
+* _gcc_ (I've not tried any other compiler)
+* _git_ and access to github
+* _svn_ for Ruby 1.9 (although in theory there are git mirrors) and _linecache-tf_ (I am working to get it in git)
+* _patch_ (to install patches to Ruby)
+* GNU _make_
+* POSIX shell, e.g. _bash_. Some common Unix commands: _cp_ and _mv_.
+
+??Note: I've tested this only on Ubuntu, OSX, and cygwin.??
+
+h2. Get a copy of rb-threadframe which has ruby patches
+
+<pre>
+<code>
+    $ build_parent_dir='/tmp'  # adjust as desired
+    $ cd $build_parent_dir
+    $ git clone http://github.com/rocky/rb-threadframe.git
+    $ git clone git://gist.github.com/375046.git # a couple of shell scripts
+</code>
+</pre>
+
+
+??Note: Don't try to build _rb-threadframe_ just yet.??
+
+
+h2. Make a patched Ruby
+
+h3. Check out latest revision of Ruby.
+
+<pre>
+<code>
+    $ svn info http://svn.ruby-lang.org/repos/ruby/trunk
+    Path: trunk
+    URL: http://svn.ruby-lang.org/repos/ruby/trunk
+    ...
+    Revision: 27441
+    $ rev=2741  # see above
+    $ rubyrev=ruby-1.9-$rev
+    $ cd $build_parent_dir && svn co http://svn.ruby-lang.org/repos/ruby/trunk $rubyrev
+    $ cd $rubyrev
+</code>
+</pre>
+
+??Note: If this fails, go with the revision listed in _rb-threadframe/threadframe-ruby-1.9.patch_:??
+
+<pre>
+<code>
+    $ cd $build_parent_dir/rb-threadframe
+    $ head -3 ./threadframe-ruby-1.9.patch
+
+    Index: include/ruby/ruby.h
+    ===================================================================
+    --- include/ruby/ruby.h	(revision 27370)
+                                          ^^^^^
+
+    $ rev=27370				  
+    $ rubyrev=ruby-1.9-$rev
+    cd $build_parent_dir && svn co -r 27370 http://svn.ruby-lang.org/repos/ruby/trunk $rubyrev
+</code>
+</pre>
+
+
+h3. Patch Ruby
+
+<pre>
+<code>
+    $ ../365046/ruby-patchit.sh
+    $ CFLAGS='-g3 -Wall' ./configure && make main # see also "make help"
+    $ make check 
+    $ sudo make install-nodoc  # possibly 'sudo' is optional 
+</code>
+</pre>
+
+h2. Install some packages/gems (_columnize_, _rb-threadframe_, _rb-trace_, _linecache-tf_)
+
+<pre>
+<code>
+    $ sudo gem install columnize  # From gemcutter/rubyforge
+    $ cd $build_parent_dir/rb-threadframe
+    $ rake test && rake install  
+</code>
+</pre>
+
+??Note: on cygwin "rake install" doesn't work (yet). Instead try:??
+
+<pre>
+<code>
+    $ rake package
+    $ cd pkg
+    $ gem install *.gem
+</code>
+</pre>
+
+h2. Check out and install more packages
+
+<pre>
+<code>
+    $ cd $build_parent_dir
+    $ svn co svn://rubyforge.org/var/svn/rocky-hacks/linecache/branches/ruby-1.9 linecache-tf
+    $ cd linecache-tf
+    $ rake test && rake install
+
+    $ cd $build_parent_dir
+    $ git clone http://github.com/rocky/rb-trace.git
+    $ cd rb-trace
+    $ rake test && rake install
+</code>
+</pre>
+
+h2. And just when you forgot about the actual debugger... 
+
+<pre>
+<code>
+    $ cd $build_parent_dir
+    $ git clone http://github.com/rocky/rbdbgr.git
+    cd rbdbgr
+    sudo gem install lcs-diff  # Used in testing
+    rake test && rake install
+</code>
+</pre>
+
+h2. Try it!
+
+<pre>
+<code>
+    $ rbdbgr irb
+    -- (/usr/local/bin/irb:9)
+    require "irb"
+    (rbdbgr):     # quit or EOF to leave
+</code>
+</pre>
+
+Wasn't that easy?
