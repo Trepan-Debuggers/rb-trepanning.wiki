@@ -129,7 +129,7 @@ So now instead let's try it with the debugger I am working on.
 
 Above is the boilerplate code for now. In the ruby-debug, the existing debugger, it's a little bit simpler. I need to require the rbdbgr gem inside development.rb for Rails 2. For Rails 3 configuration is a little bit different. But the gem [rbdbgr] has been required.
 
-And if you are familiar with Rails if you change the file and refresh, boom, automatically stuff happens. [Nope. I didn't save the file.] "This time for sure". A line from "The Adventures for Rocky and Bullwinkle]
+And if you are familiar with Rails if you change the file and refresh, boom, automatically stuff happens. [Nope. I didn't save the file.] "This time for sure", a[n important life-lesson] line from "The Adventures for Rocky and Bullwinkle":http://www.youtube.com/watch?v=e7mmrF-4rUE&NR=1 .
 
 What has happened is that I am stopped inside the middle of the program and now when I type @posts, I see the same thing as I saw before. I see that variable __post__ and lets look at __link_to__. Boom. that works. If I want to know __edit_posts__ is, that works.
 
@@ -137,14 +137,14 @@ As I am typing commands here it is being read by a debugger but some people like
 
 So the only point here is this isn't really different than being in script/console but all the context is set up. Recall, I don't know that much about the program.
 
-And that's why you might use a debuggger. 
+And that's why you might use a debugger. 
 
 h1. Why a rewrite?
 [time 9:41]
 
-My first introduction to a Ruby debugger was the one that comes with Ruby, called debug.rb. Probably nobody has used it other than me. I started extending that and then I learned of a debugger by Kent Sibilev's, who I've never met, called ruby-debug.  It was much more complete and faster. So I abandoned my changes and I started contributing to that.
+My first introduction to a Ruby debugger was the one that comes with Ruby, called _debug.rb_. Probably nobody has used it other than me. I started extending that and then I learned of a debugger by Kent Sibilev's, who I've never met, called ruby-debug.  It was much more complete and faster. So I abandoned my changes and I started contributing to that.
 
-There are many cool things that Kent Sibilev invented for ruby-debug. I don't think he has written a debugger before that. And so it was very interesting for someone coming at this new and look at things a little bit differently.
+There are many cool things that Kent Sibilev invented for _ruby-debug_. I don't think he has written a debugger before that. And so it was very interesting for someone coming at this new and look at things a little bit differently.
 
 One novel and unusual workaround is this notion that you have to turn on and off debugger tracking. And the reason for that is because the run-time does not support what you would need in a debugger [by default].
 
