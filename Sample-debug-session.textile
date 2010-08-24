@@ -20,69 +20,69 @@ end
 a, b = ARGV[0..1].map {|arg| arg.to_i}  # line 18
 puts "The GCD of %d and %d is %d" % [a, b, gcd(a, b)]
 
-$ /bin/rbdbgr tmp/gcd.rb 3 5
-C> (./bin/rbdbgr:61)
+$ ./bin/rbdbgr tmp/gcd.rb 3 5
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:4)
+def gcd(a, b)
+(rbdbgr): 
 </code>
 </pre>
 
-A slight misfeature. I am inside stopped inside the debugger in a C frame before loading the program to be debugged. Other instructions in __rbdbgr__ were automatically ignored.
-
 <pre>
 (rbdbgr): info program
-Program stop event: c-call
+Program stop event: line; PC offset 2 of instruction sequence <top (required)>
 </pre>
 
-__step__ steps the next event set via __set__ __events__  __step+__ steps to a different line. __step__ will step to the next __call__ (or __c-call__ if that is in the event set)
+<em>Begin digression:
+Possibly a slight misfeature of the way Ruby 1.9 instruction sequences
+can be named. This instruction sequence has name "<top (required)>",
+which is very helpful. Furthermore this name is not required to be unique.
+
+Down the line what I need to do is create a unique object-id-like name
+for the instruction sequence so that it can be referred to where
+needed.
+</em>
+
+<strong>step</strong> steps the next event set via __set__ __events__  __step+__ steps to a different line. __step__ will step to the next __call__ (or __c-call__ if that is in the event set)
 
 <pre>
 (rbdbgr): step
-<C (./bin/rbdbgr:61)
-(rbdbgr): info program
-Program stop event: c-return
-(rbdbgr): step+
-.. (/src/external-vcs/rbdbgr/tmp/gcd.rb:18)
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:18)
+a, b = ARGV[0..1].map {|arg| arg.to_i}
+(rbdbgr): step
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:19)
+puts "The GCD of %d and %d is %d" % [a, b, gcd(a, b)]
 </pre>
 There is extensive on-line help. (Alas some of it culled from <a href="http://code.google.com/p/pydbgr/">pydbgr</a> so it is more extensive than what's there. Below we just show the available commands and subcommands for __show__
 
 <pre>
 <code>
 (rbdbgr): help *
-  continue       down    frame    info    restart    show    up   
-  disassemble    exit    help     kill    set        step    where_
+All command names:
+  break          down      frame    kill       restart    step 
+  continue       enable    help     list       set        up   
+  disable        exit      info     next       show       where
+  disassemble    finish    irb      nocache    source 
 (rbdbgr): help show *
 List of subcommands for command 'show':
-  autoeval  different  events  width
-(rbdbgr): info program
-Program stop event: vm-insn
-(rbdbgr): where
---> #0 CFUNC Array#map in file ./tmp/gcd.rb at line 18
-    #1 TOP Object#<top (required)> in file ./tmp/gcd.rb at line 18
-    #2 CFUNC Object#load(-1 args) in file ./bin/rbdbgr at line 61
-    #3 BLOCK Object#block in debug_program in file ./bin/rbdbgr at line 61
-    #4 CFUNC Proc#call(-1 args) in file ./rbdbgr.rb at line 56
-    #5 METHOD Debugger#debugger() in file ./rbdbgr.rb at line 56
-
-    ...  
-</code>
-</pre>
-
-I may add a setting to hide the top-level parts of the stack trace in debugger when appropriate. Also I will probably have a setting to go up from 0 which in fact will allow debugging part of the debugger.
-
-<pre>    ...
-    #10 TOP Object#<main> in file ./bin/rbdbgr
+  auto    basename    debug    different    events    maxstring    width
 (rbdbgr): show events
 Trace events we may stop on:
-	c_call, c_return, call, class, end, insn, line, raise, return
+	brkpt, call, class, end, insn, line, raise, return
 (rbdbgr): set events call return line raise
-.. (./tmp/gcd.rb:18)
+Trace events we may stop on:
+	call, line, raise, return
 </pre>
 
-Above we've seen a number of 2-character icons for the event type. The first was __C>__ which is a __c-call__ event. The next one was __C<__ for a __c-return event__.  Above we have __..__  for a vm-instruction event and below we will see __->__ for a call__ event.
+Above we've seen a only one 2-character icons for the event type. The first was __--__ which is a __line__ event. Some others are __>__ for
+method call, __<__ for method return, __!!__ for an exception event,
+__..__ for a stop at a VM instruction, _::__ for a class creation
+event, _C>__ for c_call and __C<__ for a __c_return event__.  Above we
+have __..__ for a vm-instruction event and below we will see __->__ for a call__ event.
 
 <pre>
 (rbdbgr): s
 -> (./tmp/gcd.rb:4)
-(rbdbgr): where 2
+(rbdbgr): where 
 --> #0 METHOD Object#gcd(a, b) in file ./tmp/gcd.rb at line 4
     #1 TOP Object#<top (required)> in file ./tmp/gcd.rb at line 19
 (rbdbgr): [a, b]
@@ -98,49 +98,24 @@ Note when I ran _help *_ there was a __disassemble__ command shown. I'll use tha
 == disasm: <RubyVM::InstructionSequence:gcd@./tmp/gcd.rb>
 local table (size: 3, argc: 2 [opts: 0, rest: -1, post: 0, block: -1] s1)
 [ 3] a<Arg>     [ 2] b<Arg>     
-0000 trace            8                                               (   4)
-0002 trace            1                                               (   6)
-0004 getlocal         a
-0006 getlocal         b
-0008 opt_gt           
-0009 branchunless     21
-0011 trace            1                                               (   7)
-0013 getlocal         b
-0015 getlocal         a
-0017 setlocal         b
-0019 setlocal         a
-0021 trace            1                                               (  10)
-0023 getlocal         a
-0025 putobject        0
-0027 opt_le           
-0028 branchunless     34
-0030 jump             32
-0032 putnil           
-0033 leave            
-0034 trace            1                                               (  12)
-0036 getlocal         a
-0038 putobject        1
-0040 opt_eq           <ic>
-0042 branchif         55
-0044 getlocal         b
-0046 getlocal         a
-0048 opt_minus        
-0049 putobject        0
-0051 opt_eq           <ic>
-0053 branchunless     62
-0055 trace            1                                               (  13)
-0057 jump             59
-0059 getlocal         a
-0061 leave            
-0062 putnil                                                           (  15)
-0063 getlocal         b
-0065 getlocal         a
-0067 opt_minus        
-0068 getlocal         a
-0070 send             :gcd, 2, nil, 8, <ic>
-0076 trace            16                                              (  16)
-0078 leave
+    0000 trace            8                                               (   4)
+--> 0002 trace            1                                               (   6)
+    0004 getlocal         a
+    0006 getlocal         b
+    0008 opt_gt           
+    0009 branchunless     21
+    0011 trace            1                                               (   7)
+    0013 getlocal         b
+    0015 getlocal         a
+    0017 setlocal         b
+    0019 setlocal         a
+    0021 trace            1                                               (  10)
+...
+</pre>
 
+Aabove the __-->__ indicates VM offset the VM program counter will run next. Please where breakpoints are set and whether they are enabled, disabled or temporary are noted in the disassembly output.
+
+<pre>
 (rbdbgr): R
 Restart (exec)? (N/y) y
 Re exec'ing with args:
