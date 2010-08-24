@@ -43,29 +43,6 @@ h3. Check out latest revision of Ruby.
 </code>
 </pre>
 
-Skip to __Patch Ruby__ but if patching fails in the next step, go with the revision listed in _rb-threadframe/threadframe-ruby-1.9.patch_:
-
-<pre>
-<code>
-    $ cd $build_parent_dir/rb-threadframe
-    $ head -3 ./threadframe-ruby-1.9.patch
-
-    Index: include/ruby/ruby.h
-    ===================================================================
-    --- include/ruby/ruby.h	(revision 27370)
-                                          ^^^^^
-
-    $ rev=27370				  
-    cd $build_parent_dir && svn co -r $rev http://svn.ruby-lang.org/repos/ruby/trunk ruby-head
-    $ svn co http://svn.ruby-lang.org/repos/ruby/trunk ruby-head
-    A    ruby-1.9-27370/complex.c
-    A    ruby-1.9-27370/goruby.c
-    A    ruby-1.9-27370/regparse.c
-    A    ruby-1.9-27370/README.EXT
-    ...
-</code>
-</pre>
-
 h3. Patch Ruby
 
 <pre>
@@ -90,7 +67,30 @@ It is possible that patching may fail. A failed patch message looks like this:
 </code>
 </pre>
 
-If you get a patch failure like the above go back and follow the section where a specific SVN revision number of Ruby is used.
+??ONLY if you get a patch failure like the above:?? 
+
+<pre>
+<code>
+    $ cd $build_parent_dir/rb-threadframe
+    $ head -3 ./threadframe-ruby-1.9.patch
+
+    Index: include/ruby/ruby.h
+    ===================================================================
+    --- include/ruby/ruby.h	(revision 27370)
+                                          ^^^^^
+
+    $ rev=27370				  
+    cd $build_parent_dir && svn co -r $rev http://svn.ruby-lang.org/repos/ruby/trunk ruby-head
+    $ svn co http://svn.ruby-lang.org/repos/ruby/trunk ruby-head
+    A    ruby-1.9-27370/complex.c
+    A    ruby-1.9-27370/goruby.c
+    A    ruby-1.9-27370/regparse.c
+    A    ruby-1.9-27370/README.EXT
+    ...
+</code>
+</pre>
+
+And then follow the instructions at the beginning of this section to patch this code.
 
 h3. Build and Install Patched Ruby 1.9
 
