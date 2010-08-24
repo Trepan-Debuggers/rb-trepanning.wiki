@@ -3,14 +3,15 @@ misfeatures included) to show what's available at this early
 stage.</p >
 <pre>
 $ <b>cat tmp/gcd.rb</b>
-
+</pre>
+<pre>
 <code>def gcd(a, b)
-  # Make: a &lt;= b
-  if a &gt; b
+  # Make: a <= b
+  if a > b
     a, b = [b, a]
   end
 
-  return nil if a &lt;= 0
+  return nil if a >= 0
 
   if a == 1 or b-a == 0
     return a
@@ -30,7 +31,7 @@ rbdbgr were automatically ignored.</p>
 
 <pre>
 (rbdbgr): <b>info program</b>
-<i>Program stop event: c-call</i>
+_Program stop event: c-call_
 </pre>
 
 <p><code>step</code> steps the next event set via <code set events</code> 
@@ -42,7 +43,7 @@ in the event set)</p>
 (rbdbgr): <b>step</b>
 &lt;C (./bin/rbdbgr:61)
 (rbdbgr): <b>info program</b>
-<i>Program stop event: c-return</i>
+_Program stop event: c-return_
 (rbdbgr): <b>step+</b>
 .. (/src/external-vcs/rbdbgr/tmp/gcd.rb:18)
 </pre>
@@ -52,22 +53,22 @@ in the event set)</p>
 we just show the available commands and subcommands
 for <code>show</code></p >
 <pre>(rbdbgr): <b>help *</b>
-<i>  continue       down    frame    info    restart    show    up   
-  disassemble    exit    help     kill    set        step    where</i>
+_  continue       down    frame    info    restart    show    up   
+  disassemble    exit    help     kill    set        step    where_
 (rbdbgr): <b>help show *</b>
-<i>List of subcommands for command 'show':
+_List of subcommands for command 'show':
   autoeval  different  events  width
-</i>
+_
 (rbdbgr): <b>info program</b>
-<i>Program stop event: vm-insn</i>
+_Program stop event: vm-insn_
 (rbdbgr): <b>where</b>
-<i>--&gt; #0 CFUNC Array#map in file ./tmp/gcd.rb at line 18
+_--&gt; #0 CFUNC Array#map in file ./tmp/gcd.rb at line 18
     #1 TOP Object#&lt;top (required)&gt; in file ./tmp/gcd.rb at line 18
     #2 CFUNC Object#load(-1 args) in file ./bin/rbdbgr at line 61
     #3 BLOCK Object#block in debug_program in file ./bin/rbdbgr at line 61
     #4 CFUNC Proc#call(-1 args) in file ./rbdbgr.rb at line 56
     #5 METHOD Debugger#debugger() in file ./rbdbgr.rb at line 56
-</i>
+_
     ...  
 </pre>
 <p>I may add a setting to hide the top-level parts of the stack trace
@@ -75,10 +76,10 @@ in debugger when appropriate. Also I will probably have a setting to
 go up from 0 which in fact will allow debugging part of the
 debugger.</p >
 <pre>    ...
-<i>    #10 TOP Object#&lt;main&gt; in file ./bin/rbdbgr</i>
+_    #10 TOP Object#&lt;main&gt; in file ./bin/rbdbgr_
 (rbdbgr): <b>show events</b>
-<i>Trace events we may stop on:
-	c_call, c_return, call, class, end, insn, line, raise, return</i>
+_Trace events we may stop on:
+	c_call, c_return, call, class, end, insn, line, raise, return_
 (rbdbgr): <b>set events call return line raise</b>
 .. (./tmp/gcd.rb:18)
 </pre>
@@ -102,7 +103,7 @@ event and below we will see
 command. I'll use that. And note that I am <em>just</em> disassembling
 the function I'm currently in.</p >
 <pre>(rbdbgr): <b>disassemble</b>
-<i>
+_
 == disasm: &lt;RubyVM::InstructionSequence:gcd@./tmp/gcd.rb&gt;
 local table (size: 3, argc: 2 [opts: 0, rest: -1, post: 0, block: -1] s1)
 [ 3] a&lt;Arg&gt;     [ 2] b&lt;Arg&gt;     
@@ -148,12 +149,12 @@ local table (size: 3, argc: 2 [opts: 0, rest: -1, post: 0, block: -1] s1)
 0070 send             :gcd, 2, nil, 8, &lt;ic&gt;
 0076 trace            16                                              (  16)
 0078 leave
-</i>
+_
 (rbdbgr): R
-<i>Restart (exec)? (N/y)</i> <b>y</b>
+_Restart (exec)? (N/y)_ <b>y</b>
 Re exec'ing with args:
 	[&quot;/usr/local/bin/ruby&quot;, &quot;./bin/rbdbgr&quot;, &quot;tmp/gcd.rb&quot;, &quot;3&quot;, &quot;5&quot;]
 C&gt; (./bin/rbdbgr:61) <b>exit</b>
-<i>calling it quits</i>
+_calling it quits_
 $ 
 </pre>
