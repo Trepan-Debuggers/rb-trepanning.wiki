@@ -99,7 +99,7 @@ In Ruby, "require_relative" is a method which is defined in a C string which is 
 
 h2. set string substitute
 
-More generally, if you have a variable that gets eval'd, there is a way to tell the debugger to create a file from that string and use this temporary file for reference for listing 
+More generally, if you have a variable that gets eval'd, there is a way to tell the debugger to create a file from that string and use this temporary file for reference for listing:
 
 <pre>
   $ rbdbgr /tmp/ev.rb
@@ -138,7 +138,32 @@ More generally, if you have a variable that gets eval'd, there is a way to tell 
       #1 TOP Object#<top /tmp/ev.rb> file /tmp/ev.rb at line 10
 </pre>
 
+<em>Note: there may ultimately be lots of strings called "(eval)" so distinguishing between them is a problem. Eventually we will address this.</em>. 
+
 The instruction sequence name "<top /tmp/ev.rb>" is due to a patch to Ruby 1.9. In an unpatched Ruby 1.9 the name would be the unhelpful and cryptic "<top (required)>". Adding the file name in the instruction sequence name also allows us to disambiguate between several source files compiled would would otherwise have the same name.
+
+In cases where the debugger the evaluated string is still on the call stack, the debugger will detect that and automatically do a string-to-file substition:
+
+<pre>
+ $ rbdbgr /tmp/ev.rb
+  -- (/tmp/ev.rb:1)
+  x = '
+  (rbdbgr): step to eval
+  CFUNC Kernel#eval("\nclass "...)
+  C> (/tmp/ev.rb:8)   
+  eval(x)
+  (rbdbgr): s+
+  -- (/tmp/eval-20100331-17221-12r49n9.rb:2)  # sees eval string on call stack here.
+  class Foo
+  (rbdbgr): list
+    1    	
+    2  	class Foo
+    3  	  def bar
+    4  	    5
+    5  	  end
+    6  	end
+  (rbdbgr): 
+</pre>
 
 h2. VM hacking
 
