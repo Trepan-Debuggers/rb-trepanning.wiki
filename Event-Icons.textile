@@ -34,4 +34,4 @@ Above '==--==' indicates we are at a line event. Here is a list of all of the ic
 |VM|vm|
 |...|vm-insn|
 
-And -| is and end event.
+And -| is an "end" event.
