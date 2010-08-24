@@ -47,7 +47,7 @@ My boss says to me, "Here is a rails application that was written by a guy, we f
 
 I run the code, there is my Rails 2 application. It was created right from one from the post scaffold in Rails. And what you see here is all that I know.
 
-If you look at the log or that, this is the console for that, the log says there is a "posts/index". If you know a little bit about Ruby, the file for that would be "app/views/posts/index.rhtml.erb". And I happen to have that here
+If you look at the log for that -- this is the console for that -- the log says there is a "posts/index". If you know a little bit about Ruby, the file for that would be "app/views/posts/index.rhtml.erb". And I happen to have that here
 
 <pre>
 <code>
