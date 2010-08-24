@@ -40,15 +40,15 @@ $ irb
 >> Debugger::debug_str("File.basename('a/b.c')")
 -- (/tmp/eval-20100322-21103-oujhj1.rb:1)
 File.basename('a/b.c')
-(rbdbgr): set different off
+(rbdbgr): set different off  # we want to step staying on the same line
 different is off.
-(rbdbgr): set events c_call, c_return
+(rbdbgr): set events c_call, c_return  # make sure we catch the right events
 Trace events we may stop on:
 	c_call, c_return
 (rbdbgr): s
 CFUNC Class#basename("a/b.c")
 C> (eval File.basename('...:1 via /tmp/eval-20100322-21103-oujhj1.rb:198)
-*** File "(eval)" not found.
+*** File "(eval)" not found.   # Bug which needs to be fixed
 (rbdbgr): s
 <C (eval File.basename('...:1 via /tmp/eval-20100322-21103-oujhj1.rb:198)
 R=> "b.c"
