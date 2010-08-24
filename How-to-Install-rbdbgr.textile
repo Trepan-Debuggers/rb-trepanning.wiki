@@ -43,7 +43,7 @@ h3. Check out latest revision of Ruby.
 </code>
 </pre>
 
-??Note: If patching fails in the next step, go with the revision listed in _rb-threadframe/threadframe-ruby-1.9.patch_:??
+Skip to __Patch Ruby__ but if patching fails in the next step, go with the revision listed in _rb-threadframe/threadframe-ruby-1.9.patch_:??
 
 <pre>
 <code>
@@ -117,6 +117,8 @@ Make sure _rvm_rubies_path_ is defined. If not set it.
  </code>
 </pre>
 
+Skip to __Install Some Gems__
+
 h4. If you don't have rvm installed...
 
 <pre>
@@ -130,7 +132,7 @@ h4. If you don't have rvm installed...
 
 ??Note: you may have to use "sudo rake install" below instead of "rake install".??
 
-h2. Install some packages/gems 
+h2. Install Some Gems 
 
 h3. _columnize_, _rb-threadframe_
 
