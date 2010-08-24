@@ -2,22 +2,15 @@
 $ irb
 >> require 'rbdbgr'
 => true
->> load '/tmp/foo.rb'
-=> true
->> Debugger.debug{ myfoo }
--> (/tmp/foo.rb:1)
-def myfoo
-(rbdbgr): list
-  1  ->	def myfoo
-  2    	  5
-  3    	end  
-  4    	
-(rbdbgr): s<
-<- (/tmp/foo.rb:3)
-end  
+>> Debugger.debug{Columnize.columnize(%w(1 2 3))}
+-> (/usr/local/lib/ruby/gems/1.9.1/gems/columnize-0.3.1/lib/columnize.rb:56)
+def columnize(list, displaywidth=80, colsep = '  ', 
+(rbdbgr): finish
+<- (/usr/local/lib/ruby/gems/1.9.1/gems/columnize-0.3.1/lib/columnize.rb:213)
+end
 (rbdbgr): info return
-Return value: 5
-(rbdbgr): s
-=> 5
->> 
+Return value: "1  2  3\n"
+(rbdbgr): c
+=> "1  2  3\n"
+>> Debugger.debug(:autolist => true) {Columnize.columnize(%w(1 2 3))}
 </pre>
