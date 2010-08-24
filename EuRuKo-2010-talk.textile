@@ -4,7 +4,7 @@ I gave a talk at "EuRuKo 2010":http://euruko2010.org/ on rbdbgr and there is a "
 
 Previously Piotr Szotkowski had given an excellent talk about improving the performance of a prime sieve program written in Ruby. I make mention of that various place in the talk.  Piotr also showed pictures of Dennis Ritchie, John McCarthy, and Matz mentioning that all had "Unix beards":http://www.s5h.net/wiki/Unix_beards. So before the video started I made some off-hand comments mentioning that I was the first person to talk with a beard (and was of a similar age and hairline).
 
-I'll also note that Matz' laptop is a thinkpad, same as mine and perhaps in his keynote talk you can find "gkrellm":http://en.wikipedia.org/wiki/GKrellM running on the side just as I run.  The other neat thing about Matz' keynote was that he put up a slide of things to do and debug followed by VM were top of the list.
+I'll also note that Matz' laptop is a ThinkPad, same as mine and perhaps in his keynote talk you can find "gkrellm":http://en.wikipedia.org/wiki/GKrellM running on the side just as I run.  The other neat thing about Matz' keynote was that he put up a slide of things to do and debug followed by VM were top of the list.
 
 h1. Talk Intro
 [time 0:00]
@@ -128,7 +128,7 @@ Above is the boilerplate code for now. In the ruby-debug, the existing debugger,
 
 And if you are familiar with Rails if you change the file and refresh, boom, automatically stuff happens. Nothing happens. [I didn't save the file.] "This time for sure":http://bullwinkle.toonzone.net/heyrock2.wav (If you know  "Rocky and Bullwinkle":http://en.wikipedia.org/wiki/Rocky_and_Bullwinkle, that is a line ).
 
-What has happened is that I am stopped inside the middle of the program and now when I type @posts, I see the same thing as I saw before. I see that variable __post__ and lets look at __link_to__. Boom. that works. If I want to know __edit_posts__ is, that works. ...
+What has happened is that I am stopped inside the middle of the program and now when I type @posts, I see the same thing as I saw before. I see that variable __post__ and let's look at __link_to__. Boom. that works. If I want to know __edit_posts__ is, that works. ...
 
 As I am typing commands here it is being read by a debugger but some people like irb much better, so you can also type __irb__ and it is like __script/console__ but those variables, __@posts__, and __post__ are set up.
 
@@ -139,7 +139,7 @@ And that's why you might use a debugger.
 h1. Why a rewrite?
 [time 9:41]
 
-My first introduction to a Ruby debugger was the one that comes with Ruby, called _debug.rb_. Probably nobody has used it other than me. I started extending that and then I learned of a debugger by Kent Sibilev's, who I've never met, called ruby-debug.  It was much more complete and faster. So I abandoned my changes and I started contributing to that.
+My first introduction to a Ruby debugger was the one that comes with Ruby, called _debug.rb_. Probably nobody has used it other than me. I started extending that and then I learned of a debugger by Kent Sibilev's, who I've never met, called "ruby-debug":http://rubyforge.org/projects/ruby-debug/ . [See also "ruby-debug in 30 seconds":http://pivotallabs.com/users/chad/blog/articles/366-ruby-debug-in-30-seconds-we-don-t-need-no-stinkin-gui, the "ruby-debug manual":http://bashdb.sourceforge.net/ruby-debug.html or this "screencast":http://railscasts.com/episodes/54-debugging-with-ruby-debug ]. It was much more complete and faster. So I abandoned my changes and I started contributing to that.
 
 There are many cool things that Kent Sibilev invented for _ruby-debug_. I don't think he has written a debugger before that. And so it was very interesting for someone coming at this new and look at things a little bit differently.
 
@@ -156,7 +156,7 @@ I am trying to figure out what is too slow to be outside of the runtime system a
 h1. Stopping Before a Return Statement
 [time 12:01]
 
-One deficiency of ruby-debug and the debugger that comes with ruby is their inability to stop before a __return__ statement. Let me show that. 
+One deficiency of ruby-debug and the debugger that comes with Ruby is their inability to stop before a __return__ statement. Let me show that. 
 
 I am going to first show the existing debugger called _ruby-debug_.
 
@@ -243,7 +243,7 @@ with this line there:
 
 The control-Z (^Z) happens to be because I am in Emacs. 
 
-But the important thing is inoccuous double-dash line here,
+But the important thing is the inoccuous double-dash line here,
 
 <pre>
 <code>
@@ -373,7 +373,7 @@ D=> "grzyb"
 </code>
 </pre>
 
-So the deal here is that not _ruby-debug_ can see the calls and returns of C functions, [even though] the underlying mechanism in Ruby does allow stopping in C calls and returns. ruby-debug and the debugger that comes with Ruby are written in such a way that they can only handle "line" events.
+So the deal here is that now the debugger can see the calls and returns of C functions, [even though] the underlying mechanism in Ruby does allow stopping in C calls and returns. ruby-debug and the debugger that comes with Ruby are written in such a way that they can only handle "line" events.
 
 h1. Stepping into an evaluated string
 [18:25]
