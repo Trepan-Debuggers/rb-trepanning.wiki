@@ -37,22 +37,22 @@ You can also see and set return values from C functions as well. For variety, in
 $ irb
 >> require 'rbdbgr'
 => true
->> Debugger::debug_str("File.basename('a/b.c')")
--- (/tmp/eval-20100322-21103-oujhj1.rb:1)
+>> Debugger.debug_str("File.basename('a/b.c')")
+-- (/tmp/eval-20100331-15170-5js2i5.rb:1)
 File.basename('a/b.c')
-(rbdbgr): set different off  # we want to step staying on the same line
-different is off.
 (rbdbgr): set events c_call, c_return  # make sure we catch the right events
 Trace events we may stop on:
 	c_call, c_return
-(rbdbgr): s
-CFUNC Class#basename("a/b.c")
-C> (eval File.basename('...:1 via /tmp/eval-20100322-21103-oujhj1.rb:198)
-*** File "(eval)" not found.   # Bug which needs to be fixed
-(rbdbgr): s
-<C (eval File.basename('...:1 via /tmp/eval-20100322-21103-oujhj1.rb:198)
-R=> "b.c"
-*** File "(eval)" not found.
+(rbdbgr): s- # we want to step staying on the same line
+CFUNC File#basename("a/b.c")
+C> (eval File.basename('...:1 via /tmp/eval-20100331-15170-5js2i5.rb:1)
+File.basename('a/b.c')
+  1    	File.basename('a/b.c')
+(rbdbgr): s- # we want to step staying on the same line   
+<C (eval File.basename('...:1 via /tmp/eval-20100331-15170-5js2i5.rb:1)
+r=> "b.c"
+File.basename('a/b.c')
+  1    	File.basename('a/b.c')
 (rbdbgr): set return 'Hello, world!'
 Return value was: "b.c"
 New value is: "Hello, world!"
@@ -61,4 +61,4 @@ New value is: "Hello, world!"
 >> 
 </pre>
 
-The "/tmp/eval-..." position messages are because the debugger wrote the string out as a temporary file in order to show what is happening as you debug. However the lines that "*** File... not found." is a bug I need to fix. 
+The "/tmp/eval-..." position messages are because the debugger wrote the string out as a temporary file in order to show what is happening as you debug.
