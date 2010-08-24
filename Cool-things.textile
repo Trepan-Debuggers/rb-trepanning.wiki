@@ -7,7 +7,7 @@ See also
 
 h2. Stopping on an exception _before_ it gets raised.
 
-Ruby provides for a "raise" event and "rbdbgr" can stop on that kind of event. ("set events" determines which events to stop at). To force an exception to be raised in the program use the debugger "raise" command.
+Ruby provides for a "raise" event and _rbdbgr_ can stop on that kind of event. ("set events" determines which events to stop at). To force an exception to be raised in the program use the debugger "raise" command.
 
 rbdbgr will also show you the exception object that will passed back on a raise event. No, I don't have a way to clear the exception. For that, come back later.
 
@@ -70,7 +70,7 @@ In fact if you step along at a low-enough level of granularity, you can even see
 
 Above, "trace on" shows events without stopping. "step until false" is just one way of making sure the debugger sees events. "finish" would also work. But "continue" causes the debugger to get out of the way and full-speed execution to continue until there is a previously-set VM breakpoint.
 
-ruby-debug can also stop at an exception event, but the exception has to be mentioned beforehand using the "catch" command. In rbdbgr all exceptions are handled by default. To disable, this use "set events" and omit the "raise" event.
+ruby-debug can also stop at an exception event, but the exception has to be mentioned beforehand using the "catch" command. In _rbdbgr_ all exceptions are handled by default. To disable, this use "set events" and omit the "raise" event.
 
 h2. internal prelude (via an implicit set substitute file)
 
