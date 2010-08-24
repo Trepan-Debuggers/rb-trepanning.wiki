@@ -1,0 +1,21 @@
+$ irb
+>> require 'rbdbgr'
+=> true
+>> load '/tmp/foo.rb'
+=> true
+>> Debugger.debug{ myfoo }
+-> (/tmp/foo.rb:1)
+def myfoo
+(rbdbgr): list
+  1  ->	def myfoo
+  2    	  5
+  3    	end  
+  4    	
+(rbdbgr): s<
+<- (/tmp/foo.rb:3)
+end  
+(rbdbgr): info return
+Return value: 5
+(rbdbgr): s
+=> 5
+>> 
