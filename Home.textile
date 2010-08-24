@@ -1,6 +1,6 @@
 A modular, testable debugger for Ruby 1.9, you say? 
 
-Well at some point I'll probably have to elaborate for that. But no doubt want you probably want here are some examples on how to use.
+Well at some point I'll probably have to elaborate for that. But no doubt what you probably want here are examples on how to use this.
 
 Running if rbdbgr is installed:
 
