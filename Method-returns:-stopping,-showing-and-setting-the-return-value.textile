@@ -2,7 +2,7 @@ One problem often remarked on with _ruby-debug_ is that is that if you have _deb
 
 _rbdbgr_ stops on events other than line events. In particular _c_return_ and _return_ events are the important events to stop at here.
 
-When you issue _finish_ or _step<_, the stopping point is a "return" or "c_return" event. The icons for this in output is "<" or "<C" respectively. Inside one of these events, one can inspect the return value. You can change it too!
+The next stopping event when you issue _finish_ or _step<_  is a "return" or "c_return" event. The icons for this in output is "<" or "<C" respectively. When the debugger is stopped at one of these events, the return value can be inspected. It can be changed it too!
 
 Here's a session: 
 
