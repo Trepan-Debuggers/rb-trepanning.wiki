@@ -4,9 +4,11 @@ Inside the debugger if you issue:
 
 bq.  set timer on 
 
-The debugger will tell you how long it took between debugger prompts. I quickly realized this would also help me track down other bottlenecks in the debugger.
+the debugger will tell you how long it took between debugger prompts. I quickly realized this would also help me track down other bottlenecks in the debugger.
 
-But wait, there's more! Suppose you want to time sections of your code. Since breakpoints are handled by the interpreter (in the patched Ruby implementation), "set timer" can tell you just how long code you wrote takes to run. Just make sure you use breakpoints and the "continue" command.
+But wait, there's more! 
+
+Suppose you want to time sections of your code. Since breakpoints are handled by the interpreter (in the patched Ruby implementation), "set timer" can tell you just how long code you wrote takes to run. Just make sure you use breakpoints and the "continue" command.
 
 <em>I should give a fully worked out example.</em>
 
