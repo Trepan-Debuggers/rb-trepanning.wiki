@@ -118,9 +118,10 @@ Make sure _rvm_rubies_path_ is defined. If not set it.
 <pre>
 <code>
     cd $build_parent_dir/ruby-head
+    # I like to build without C optimization initially. Consider adding -O3
     $ CFLAGS='-g3 -Wall' sh ./configure --prefix=$rvm_rubies_path/ruby-head && make main # see also "make help"
     $ make test # fails in test_io on cygwin
-    $ make install-nodoc  # possibly 'sudo' is optional 
+    $ make install-nodoc  # Don't bother with RDOC or RI
     $ rvm use ruby-head
  </code>
 </pre>
@@ -132,6 +133,7 @@ h4. If you don't have rvm installed...
 <pre>
 <code>
     cd $build_parent_dir/ruby-head
+    # I like to build without C optimization initially. Consider adding -O3
     $ CFLAGS='-g3 -Wall' sh ./configure && make main # see also "make help"
     $ make test # fails in test_io on cygwin
     $ sudo make install-nodoc  # possibly 'sudo' is optional 
