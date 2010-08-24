@@ -12,5 +12,4 @@ end
 Return value: "1  2  3\n"
 (rbdbgr): c
 => "1  2  3\n"
->> Debugger.debug(:autolist => true) {Columnize.columnize(%w(1 2 3))}
 </pre>
