@@ -5,7 +5,7 @@ First, here is a list of the software you'll need to have installed:
 * _gcc_ (I've not tried any other compiler)
 * _git_ and access to github
 * _svn_ for Ruby 1.9 (although in theory there are git mirrors) and _linecache-tf_ (I am working to get it in git)
-* _patch_ (to install patches to Ruby)
+* _autoconf_ (to create the _configure_ shell script) and _patch_ (to install patches to Ruby)
 * GNU _make_
 * POSIX shell, e.g. _bash_. Some common Unix commands: _cp_ and _mv_.
 
@@ -105,7 +105,7 @@ h3. Build and Install Ruby patched 1.9
 <pre>
 <code>
     cd $build_parent_dir/$rubyrev
-    $ CFLAGS='-g3 -Wall' ./configure && make main # see also "make help"
+    $ CFLAGS='-g3 -Wall' sh ./configure && make main # see also "make help"
     $ make test # fails in test_io on cygwin
     $ sudo make install-nodoc  # possibly 'sudo' is optional 
  </code>
