@@ -74,7 +74,7 @@ I may add a setting to hide the top-level parts of the stack trace in debugger w
 <pre>    ...
     #10 TOP Object#<main> in file ./bin/rbdbgr_
 (rbdbgr): show events
-_Trace events we may stop on:
+Trace events we may stop on:
 	c_call, c_return, call, class, end, insn, line, raise, return_
 (rbdbgr): set events call return line raise
 .. (./tmp/gcd.rb:18)
@@ -82,7 +82,8 @@ _Trace events we may stop on:
 
 Above we've seen a number of 2-character icons for the event type. The first was __C>__ which is a __c-call__ event. The next one was __C<__ for a __c-return event__.  bove we have __..__  for a vm-instruction event and below we will see __->__ for a call__ event.
 
-<pre>(rbdbgr): s
+<pre>
+(rbdbgr): s
 -> (./tmp/gcd.rb:4)
 (rbdbgr): where 2
 --> #0 METHOD Object#gcd(a, b) in file ./tmp/gcd.rb at line 4
