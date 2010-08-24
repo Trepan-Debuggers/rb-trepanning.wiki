@@ -43,7 +43,7 @@ h3. Check out latest revision of Ruby.
 </code>
 </pre>
 
-Skip to __Patch Ruby__ but if patching fails in the next step, go with the revision listed in _rb-threadframe/threadframe-ruby-1.9.patch_:??
+Skip to __Patch Ruby__ but if patching fails in the next step, go with the revision listed in _rb-threadframe/threadframe-ruby-1.9.patch_:
 
 <pre>
 <code>
