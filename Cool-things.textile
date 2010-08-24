@@ -71,7 +71,7 @@ More generally, if you have a variable that gets eval'd, there is a way to tell 
       #1 TOP Object#<top /tmp/ev.rb> file /tmp/ev.rb at line 10
 </pre>
 
-The instruction sequence name "<top /tmp/ev.rb>" is due to a patch to the Ruby 1.9. In an unpatched Ruby 1.9 the name would be the unhelpful and cryptic "<top (required)>". Adding the file name in the instruction sequence name also allows us to disambiguate between several source files compiled would would otherwise have the same name.
+The instruction sequence name "<top /tmp/ev.rb>" is due to a patch to Ruby 1.9. In an unpatched Ruby 1.9 the name would be the unhelpful and cryptic "<top (required)>". Adding the file name in the instruction sequence name also allows us to disambiguate between several source files compiled would would otherwise have the same name.
 
 h2. VM hacking
 
@@ -100,12 +100,10 @@ When a breakpoint is set, we report _exactly_ where in the VM instruction sequen
   (rbdbgr): c
   xx (/tmp/gcd.rb:6)
   if a > b
-  (rbdbgr): set different off
-  different is off.
-  (rbdbgr): s
+  (rbdbgr): s+
   -- (/tmp/gcd.rb:6)
   if a > b
-  (rbdbgr): s
+  (rbdbgr): s+
   .. (/tmp/gcd.rb:6)
   if a > b
 (rbdbgr): disassemble
@@ -221,14 +219,15 @@ Magic happens now while I fix the code in file "set_subcmd/events.rb". I then re
 
 </pre>
 
-Finally, there is complete access to the debugger innerds. The "-d" option on irb has a global variable $frame set to a RubyVM::ThreadFrame for the point where the debugged program has stopped.
+Finally, there is complete access to the debugger innerds. The "-d" option on irb has a global variable $rbdbgr_frame set to a RubyVM::ThreadFrame for the point where the debugged program has stopped.
 
 <pre>
   (rbdbgr): irb -d
   You are in a rbdbgr session. You should have access to program scope.
-'step', 'n', 'q', 'cont' commands have been added.
-   You should have access to debugger state via global variable $rbdbgr
-   You should have access to the program frame via global variable $frame
+  'dbgr', 'step', 'n', 'q', 'cont' commands have been added.
+  You should have access to debugger state via global variable $rbdbgr
+  You should have access to the program frame via global variable $rbdbgr_frame
+  You should have access to the command processor via global variable $rbdbgr_cmdproc
   rbdbgr >> $rbdbgr.settings
   => {:cmdproc_opts=>{}, :core_opts=>{}, :restart_argv=>["/usr/local/bin/ruby", "/src/external-vcs/rbdbgr/bin/rbdbgr", "./tmp/gcd.rb", "3", "5"]}
   rbdbgr >> $rbdbgr.core.settings
