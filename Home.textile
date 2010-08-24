@@ -6,6 +6,10 @@ Running if rbdbgr is installed:
 
 bc.  rbdbgr ruby-program [program args]
 
+If your program needs options of its own:
+
+bc.  rbdbgr -- ruby-program [program args]
+
 Running from inside irb:
 
 bc.  require 'rbdbgr'
