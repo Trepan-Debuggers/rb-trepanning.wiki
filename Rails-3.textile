@@ -1,0 +1,19 @@
+I tried to use _rbdbgr_ with Rails 3. Here's what I had to do. Use mongrel.
+
+Using Webrick does't work because Webrick sets up several threads and I haven't added thread locking into the debugger. So when the debugger is stopped Webrick switches to another thread. 
+
+For unicorn, you may need to set the timeout to a large number so it doesn't kill rails while you are sitting inside the debugger thinking.
+
+I needed to add this to $RAILS_ROOT/Gem:
+
+bc.  gem 'rbdbgr'
+ gem 'columnize'  
+
+I don't understand why _columnize_ but not the other gems that _rdbbgr_ uses like _trace_.
+
+
+Add to _environments/development.rb_: 
+
+bc.  $rbdbgr = Debugger.new(:set_restart => true)
+
+Now when you want stop, add to the source $rbdbgr.debugger.
