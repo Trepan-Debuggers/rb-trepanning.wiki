@@ -378,7 +378,7 @@ So the deal here is that not _ruby-debug_ can see the calls and returns of C fun
 h1. Stepping into an evaluated string
 [18:25]
 
-One more example which is motivated by code I've wrote myself but also code that is in Rails. The idea is debugging inside an eval string.   First this is with Ruby 1.8 debugger on the file eval.rb:
+One more example which is motivated by code I've used myself but also code that is in Rails. The idea is debugging inside an eval string.   First, this is with Ruby 1.8 debugger on the file _eval.rb_:
 
 <pre>
 <code>
@@ -391,7 +391,7 @@ eval(x)
 </code>
 </pre>
 
-I have a string there (x = ...) and I'm going to evaluate it. The problem is that when I go to evaluate it and I want to see what's in the string in ruby-debug that doesn't work. So let me show it.
+I have a string there [x = <<EOF ...] and I'm going to evaluate it. The problem is that when I go to evaluate it and I want to see what's in the string in _ruby-debug_ that doesn't work. So let me show it.
 
 <pre>
 <code>
@@ -464,7 +464,97 @@ a = 2
 
 and there we are. The astute and (and those that know emacs) may notice that the debugger created a temporary file /tmp/eval-20100429-12737-1qk0iqp.rb) and both debuggers have a mechanism for remapping filenames or line ranges.
 
+h1. Stepping into an evaluated function
 [21:08]
-That actually is the easier case to handle. The harder case....
 
-__to be continued...__
+That actually is the easier case to handle. The harder case is what happens in rails where the methods are strings that are defined and those then are run. Here is an example:
+
+<pre>
+<code>
+$ cat eval-fn.rb 
+$x = <<EOF
+def five
+  5
+end
+EOF
+eval($x)
+five
+
+rbdbgr eval-fn.rb
+-- (eval-fn.rb:1)
+$x = <<EOF
+</code>
+</pre>
+As before [I "step over" a statement]:
+
+<pre>
+<code>
+(rbdbgr): n
+-- (eval-fn.rb:6)
+eval($x)
+</code>
+</pre>
+$x has a string in it and I eval it, 
+
+<pre>
+<code>
+(rbdbgr): n
+-- (eval-fn.rb:7)
+five
+(rbdbgr): s
+METHOD Object#five()
+-> ((eval):1 via eval-fn.rb:7)
+five
+</code>
+</pre>
+
+and if I "list":
+<pre>
+<code>
+five
+(rbdbgr): list
+  2    	def five
+  3    	  5
+  4    	end
+  5    	EOF
+  6    	eval($x)
+  7    	five
+  8    	
+(rbdbgr): 
+</code>
+</pre>
+
+What you see in here ["(eval): 1 via eval-fn.rb:7)"] is that I am a little bit more honest [should be "helpful"] than what ruby-debug shows you. In ruby-debug just shows you. ruby-debug shows you eval line one. Here I am saying it is eval'd but it is eval'd _via_ that line [7 which is shown in the list]. And the way the debugger gets that is that it looks at the call stack and picks up the last place that it knew about.
+
+There is a command called "set substitute string" which does the instruction-sequence to string contents to filename remapping. 
+
+<pre>
+<code>
+ (rbdbgr): set substitute string . $x
+</code>
+</pre>
+
+"." means remap the instruction sequence that I am currently at. And I've rigged this example to make $x a global variable so I can get at it.
+
+I now if I do a step.
+
+<pre>
+<code>
+-- (/tmp/(eval)-$x-20100730-23462-1vhez0k.rb:2)
+5
+(rbdbgr): list
+  1    	def five
+  2    	  5
+  3    	end
+</code>
+</pre>
+
+Same thing as before. A temporary file was created and remapping done.
+
+There are alot of things I haven't mentioned. "http://wiki.github.com/rbdbgr/cool-things:http"://wiki.github.com/rbdbgr/cool-things has what is different between the new version (rbdbgr) and the old one (ruby-debug).
+
+And there instructions on how to install: "http://wiki.github.com/rocky/rbdbgr/how-to-install-rbdbgr":http://wiki.github.com/rocky/rbdbgr/how-to-install-rbdbgr
+
+What's more important to me is getting feedback from you all. dziękuję
+[23:46]
+
