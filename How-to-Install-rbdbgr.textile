@@ -32,6 +32,7 @@ h3. Check out latest revision of Ruby.
 
 <pre>
 <code>
+    $ cd $build_parent_dir   
     $ svn info http://svn.ruby-lang.org/repos/ruby/trunk
     Path: trunk
     URL: http://svn.ruby-lang.org/repos/ruby/trunk
@@ -39,14 +40,19 @@ h3. Check out latest revision of Ruby.
     Revision: 27441
                    ^^^^^^
     Last Changed Date: 2010 ...
-    $ rev=2741  # see above
+    $ rev=27441  # see above
     $ rubyrev=ruby-1.9-$rev
     $ cd $build_parent_dir && svn co http://svn.ruby-lang.org/repos/ruby/trunk $rubyrev
+    A    ruby-1.9-27441/complex.c
+    A    ruby-1.9-27441/goruby.c
+    A    ruby-1.9-27441/regparse.c
+    A    ruby-1.9-27441/README.EXT
+    ...
     $ cd $rubyrev
 </code>
 </pre>
 
-??Note: If this fails, go with the revision listed in _rb-threadframe/threadframe-ruby-1.9.patch_:??
+??Note: If patching fails in the next step, go with the revision listed in _rb-threadframe/threadframe-ruby-1.9.patch_:??
 
 <pre>
 <code>
@@ -60,24 +66,56 @@ h3. Check out latest revision of Ruby.
 
     $ rev=27370				  
     $ rubyrev=ruby-1.9-$rev
-    cd $build_parent_dir && svn co -r 27370 http://svn.ruby-lang.org/repos/ruby/trunk $rubyrev
+    cd $build_parent_dir && svn co -r $rev http://svn.ruby-lang.org/repos/ruby/trunk $rubyrev
+    $ svn co http://svn.ruby-lang.org/repos/ruby/trunk $rubyrev
+    A    ruby-1.9-27370/complex.c
+    A    ruby-1.9-27370/goruby.c
+    A    ruby-1.9-27370/regparse.c
+    A    ruby-1.9-27370/README.EXT
+    ...
 </code>
 </pre>
-
 
 h3. Patch Ruby
 
 <pre>
 <code>
     $ ../365046/ruby-patchit.sh
-    $ CFLAGS='-g3 -Wall' ./configure && make main # see also "make help"
-    $ make check # fails in test_io on cygwin
-    $ sudo make install-nodoc  # possibly 'sudo' is optional 
+    patching file include/ruby/ruby.h
+    patching file insns.def
+    patching file vm_core.h
+    ...
+    Hunk #2 succeeded at 3755 (offset 5 lines).  # you may see lines like this
+    ...
 </code>
 </pre>
 
-h2. Install some packages/gems (_columnize_, _rb-threadframe_, _rb-trace_, _linecache-tf_)
+It is possible that patch which occurs above
+A failed patch message looks like this:
 
+<pre>
+<code>
+  Hunk #1 FAILED at 1341.
+  1 out of 1 hunk FAILED -- saving rejects to file xxx.rej
+</code>
+</pre>
+
+If you get a patch failure like the above go back and follow the section where a specific SVN revision number of Ruby is used.
+
+h3. Build and Install Ruby patched 1.9
+
+<pre>
+<code>
+    cd $build_parent_dir/$rubyrev
+    $ CFLAGS='-g3 -Wall' ./configure && make main # see also "make help"
+    $ make check # fails in test_io on cygwin
+    $ sudo make install-nodoc  # possibly 'sudo' is optional 
+ </code>
+</pre>
+
+h2. Install some packages/gems 
+
+h3. _columnize_, _rb-threadframe_
 <pre>
 <code>
     $ sudo gem install columnize  # From gemcutter/rubyforge
@@ -96,7 +134,7 @@ h2. Install some packages/gems (_columnize_, _rb-threadframe_, _rb-trace_, _line
 </code>
 </pre>
 
-h2. Check out and install more packages
+h3. Check out and install more packages: _rb-trace_, _linecache-tf_
 
 <pre>
 <code>
@@ -112,7 +150,7 @@ h2. Check out and install more packages
 </code>
 </pre>
 
-h2. And just when you forgot about the actual debugger... 
+h3. And just when you forgot about the actual debugger... 
 
 <pre>
 <code>
