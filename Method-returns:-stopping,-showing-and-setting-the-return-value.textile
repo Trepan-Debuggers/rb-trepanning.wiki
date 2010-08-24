@@ -1,8 +1,8 @@
-One problem often remarked on with _ruby-debug_ is that is that if you have _debugger_ as the last statement of a methon, the debugger call occurs in the next statement which occurs after the method returns. This problem is a result of line-event orientation that _ruby-debug_ has.
+One problem often remarked on with _ruby-debug_ is that is that if you have _debugger_ as the last statement of a method, the debugger call occurs in the next statement which occurs after the method returns. This problem is a result of line-event orientation that _ruby-debug_ has.
 
-_rbdbgr_ stops on events other than line events, and in particular _return_ events which is relevant here.
+_rbdbgr_ stops on events other than line events. In particular _c_return_ and _return_ events are the important events to stop at here.
 
-So when you issue _finish_ or _step<_, the stopping point is a return event. When stopped inside a return event, one can inspect the return value and even set it.
+When you issue _finish_ or _step<_, the stopping point is a "return" or "c_return" event. The icons for this in output is "<" or "<C" respectively. Inside one of these events, one can inspect the return value. You can change it too!
 
 Here's a session: 
 
@@ -30,3 +30,35 @@ New value is: "I just changed the return value"
 I just changed the return value
 $ 
 </pre>	
+
+You can also see and set return values from C functions as well. For variety, in the session below I'll show this from an irb rather than starting from a file. 
+
+<pre>
+$ irb
+>> require 'rbdbgr'
+=> true
+>> Debugger::debug_str("File.basename('a/b.c')")
+-- (/tmp/eval-20100322-21103-oujhj1.rb:1)
+File.basename('a/b.c')
+(rbdbgr): set different off
+different is off.
+(rbdbgr): set events c_call, c_return
+Trace events we may stop on:
+	c_call, c_return
+(rbdbgr): s
+CFUNC Class#basename("a/b.c")
+C> (eval File.basename('...:1 via /tmp/eval-20100322-21103-oujhj1.rb:198)
+*** File "(eval)" not found.
+(rbdbgr): s
+<C (eval File.basename('...:1 via /tmp/eval-20100322-21103-oujhj1.rb:198)
+R=> "b.c"
+*** File "(eval)" not found.
+(rbdbgr): set return 'Hello, world!'
+Return value was: "b.c"
+New value is: "Hello, world!"
+(rbdbgr): c
+=> "Hello, world!"
+>> 
+</pre>
+
+The "/tmp/eval-..." position messages are because the debugger wrote the string out as a temporary file in order to show what is happening as you debug. However the lines that "*** File... not found." is a bug I need to fix. 
