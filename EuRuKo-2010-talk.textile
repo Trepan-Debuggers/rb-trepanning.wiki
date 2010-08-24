@@ -1,5 +1,13 @@
-I gave a talk at "EuRuKo 2010":http://euruko2010.org/ on rbdbgr and there is a "video":http://vimeo.com/12614364 of that. I don't give presentations well and it is hard to understand. So here is a somewhat heavily edited transcript:
+h2. Preamble
 
+I gave a talk at "EuRuKo 2010":http://euruko2010.org/ on rbdbgr and there is a "video":http://vimeo.com/12614364 of that. I don't give presentations well and it is hard to understand. Below here is a somewhat heavily edited transcript.
+
+Previously Piotr Szotkowski had given a talk where he showed pictures of Dennis Ritchie, John McCarthy, and Matz mentioning that all had "Unix beards":http://www.s5h.net/wiki/Unix_beards. So before the video started I made some off-hand comments mentioning that I was the first person to talk with a beard (and was of a similar age and hairline).
+
+I'll also note that Matz' laptop is a thinkpad, same as mine and you can find "gkrellm":http://en.wikipedia.org/wiki/GKrellM running on the side just as I run. 
+
+h1. Talk Intro
+[time 0:00]
 
 Hi - My name is Rocky Bernstein.  It is a really fantastic conference! 
 
@@ -17,6 +25,8 @@ It requires support from:
 The other reason I am giving this talk is I need to build support to petition to get some of this code into Ruby 1.9 itself.
 
 And I would like to thank EuRuKo for giving me an opportunity to present this talk.
+
+h1. Why would one use a Debugger?
 
 I find that people who learn Ruby as their first programming language, I am an old guy, do not know what a debugger is, and if they do they are not aware that there are debuggers for Ruby. 
 
@@ -43,11 +53,10 @@ So I guess I need to understand the "post" index action
 
 [slide for app/views/posts/index.rhtml.erb]
 
-This code right from the generator. I've worked with two Ruby on Rails programmers and in fact neither of them know what a debugger was
-before I worked with them and this is in fact what they would do.
+This code is created right from the [rails] generator. I've worked with two Ruby on Rails programmers and in fact neither of them know what a debugger was before I worked with them and this is in fact what they would do.
 
 
-The would run script/console the see __@posts__ in the file, you might look at the controller and you find a model called __Posts__. So here we go. 
+The would run __script/console__ the see __@posts__ in the file, you might look at the controller and you find a model called __Posts__. So here we go. 
 
 [Microphone stand delivered. Technology is improves all the time!]
 
@@ -77,7 +86,7 @@ Now I have the first element of that array:
 
 Now I get down to this code here this __link_to__ code. Can I run that? So far I've been pretty successful. No. 
 
-So this is what my comment is. You've seen I had to set up some context. I had to set up @posts, I had to set up post. And it looks like I need more context for link_to. 
+So this is what my comment is. You've seen I had to set up some context. I had to set up __@posts__, I had to set up post. And it looks like I need more context for __link_to__. 
 
 So now instead let's try it with the debugger I am working on.
 
@@ -88,27 +97,24 @@ So now instead let's try it with the debugger I am working on.
 </code>
 </pre>
 
-Above is the boilerplate code for now. In the ruby-debug, the existing
-debugger, it's a little bit simpler. I need to require the rbdbgr gem inside development.rb for Rails 2. For Rails 3 configuration is a little bit different. But the gem [rbdbgr] has been required.
+Above is the boilerplate code for now. In the ruby-debug, the existing debugger, it's a little bit simpler. I need to require the rbdbgr gem inside development.rb for Rails 2. For Rails 3 configuration is a little bit different. But the gem [rbdbgr] has been required.
 
 And if you are familiar with Rails if you change the file and refresh, boom, automatically stuff happens. [Nope. I didn't save the file.] "This time for sure". A line from "The Adventures for Rocky and Bullwinkle]
 
-What has happened is that I am stopped inside the middle of the program and now when I type @posts, I see the same thing as I saw before. I see that variable "post" and lets look at
-"link_to". Boom. that works. If I want to know edit_posts is, that works.
+What has happened is that I am stopped inside the middle of the program and now when I type @posts, I see the same thing as I saw before. I see that variable __post__ and lets look at __link_to__. Boom. that works. If I want to know __edit_posts__ is, that works.
 
-As I am typing commands here it is being read by a debugger but some people like irb much better, so you can also type "irb" and it is like "script/console" but those variables, _@posts_, and post are set up.
+As I am typing commands here it is being read by a debugger but some people like irb much better, so you can also type __irb__ and it is like __script/console__ but those variables, __@posts__, and __post__ are set up.
 
-So the only point here is this isn't really different than being in script/console but all the context is set up. Recall, I don't know
-that much about the program.
+So the only point here is this isn't really different than being in script/console but all the context is set up. Recall, I don't know that much about the program.
 
 And that's why you might use a debuggger. 
 
+h1. Why a rewrite?
 [time 9:41]
 
-My first introduction to a Ruby debugger was the one that comes with Ruby, called debug.rb. Probably nobody has used it other than me. I started extending that and then I learned of a debugger by Kent
-Sibilev's, who I've never met, called ruby-debug.  It was much more complete and faster. So I abandoned my changes and I started contributing to that.
+My first introduction to a Ruby debugger was the one that comes with Ruby, called debug.rb. Probably nobody has used it other than me. I started extending that and then I learned of a debugger by Kent Sibilev's, who I've never met, called ruby-debug.  It was much more complete and faster. So I abandoned my changes and I started contributing to that.
 
-There are many cool things that Kent Sibilev invented forruby-debug. I don't think he has written a debugger before that. And so it was very interesting for someone coming at this new and look at things a little bit differently.
+There are many cool things that Kent Sibilev invented for ruby-debug. I don't think he has written a debugger before that. And so it was very interesting for someone coming at this new and look at things a little bit differently.
 
 One novel and unusual workaround is this notion that you have to turn on and off debugger tracking. And the reason for that is because the run-time does not support what you would need in a debugger [by default].
 
@@ -118,5 +124,72 @@ Over time, due to suggestions of folks like you, I added more features and more 
 
 This [changing the runtime] was very reminiscent of a situation I had IBM Research. I worked at IBM research a while ago, and some similar to what I am encountering now went on there in architecture. For the RISC architecture, the fundamental question we were interested there is what should be done in a high-level language and what should be done in hardware as opposed to adding microcode to make mainframes all look the same or Intel architecures look all the same. So this was also in the back of my mind. I am trying to figure out what is too slow to be outside of the runtime system and what has to be in the runtime system.
 
+h1. Stopping Before a Return Statement
 [time 12:01]
-__To be continued...__ 
+
+One deficiency of ruby-debug and the debugger that comes with ruby is their inability to stop before a __return__ statement. Let me show that. 
+
+I am going to first show the existing debugger called ruby-debug.
+
+<pre>
+<code>
+  def five ; 5 end
+  def stop_before_return
+    five # Can't stop after call but before return in ruby-debug
+  end
+  x = stop_before_return
+  y = File.basename(__FILE__)
+  z = 0
+</code>
+</pre>
+
+([The debugger command "frame"] is a hacky way to refresh the display in the "Emacs interface":http://github.com/rocky/emacs-dbgr I am using.)
+
+I want to stop right after this method [__five__] is called but before the __end__ happens. I am showing this in the old debugger. One way to [try] to do that is to set a temporary breakpoint using a command called "continue". And I go to line 3 with it. So now I am stopped right before the call of [method] five: 
+
+<pre>
+<code>
+   ...	
+   def stop_before_return
+-->  five # Can't stop after call but before return in ruby-debug
+   end
+   x = stop_before_return
+   ...
+</code>
+</pre>
+
+Anybody who has used __gdb__ or __ruby-debug__ may know that command to "step over" a function is called "next". So we will do that. 
+
+And now you will see I have stepped over the return. 
+
+<pre>
+<code>
+   ...	
+   def stop_before_return
+    five # Can't stop after call but before return in ruby-debug
+   end
+   x = stop_before_return
+--> y = File.basename(__FILE__)
+   ...
+...
+</code>
+</pre>
+
+I was in method "stop_before_return", and then I did a "step over" and there was no subsequent statement and so down I am. [I meant to run "step into" or "step". This is worse because then I automatically skip over two  two levels of method calls.]
+
+What I see most people do, and it is really horrible, is they change the program like this:
+
+<pre>
+<code>
+  ...
+  def stop_before_return
+    x = five # Can't stop after call but before return in ruby-debug
+    return x
+  end
+  ...
+</code>
+</pre>
+
+When you think about the style of programming that Piotr likes to do, with ihs functional style, this is really horrible. So one of the goals is that I want to support that kind of functional style.
+
+[time 14:48]
