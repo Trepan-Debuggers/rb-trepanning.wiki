@@ -106,7 +106,7 @@ h3. Build and Install Ruby patched 1.9
 <code>
     cd $build_parent_dir/$rubyrev
     $ CFLAGS='-g3 -Wall' ./configure && make main # see also "make help"
-    $ make check # fails in test_io on cygwin
+    $ make test # fails in test_io on cygwin
     $ sudo make install-nodoc  # possibly 'sudo' is optional 
  </code>
 </pre>
