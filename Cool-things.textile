@@ -6,21 +6,21 @@ In Ruby, "require_relative" is a method which is defined in a C string which is 
   $ rbdbgr /tmp/rr.rb
   -- (/tmp/rr.rb:1)
   require_relative 'ev'
-  (rbdbgr): s
+  (rbdbgr): step
   -> (<internal:prelude>:28 remapped /src/external-vcs/rbdbgr/data/prelude.rb:2)
   def require_relative(relative_feature)
   (rbdbgr): list
+   23    	  end
+   24    	end
+   25    	
+   26    	module Kernel
+   27    	  module_function
    28  ->	  def require_relative(relative_feature)
    29    	    c = caller.first
    30    	    e = c.rindex(/:\d+:in /)
    31    	    file = $`
    32    	    if /\A\((.*)\)/ =~ file # eval, etc.
-   33    	      raise LoadError, "require_relative is called in #{$1}"
-   34    	    end
-   35    	    absolute_feature = File.expand_path(File.join(File.dirname(file), relative_feature))
-   36    	    require absolute_feature
-   37    	  end
-   38    	end
+(rbdbgr): 
   (rbdbgr): 
 </pre>
 
