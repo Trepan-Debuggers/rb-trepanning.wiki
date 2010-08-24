@@ -45,8 +45,7 @@ Program stop event: c-return
 (rbdbgr): step+
 .. (/src/external-vcs/rbdbgr/tmp/gcd.rb:18)
 </pre>
-
-<p>There is extensive on-line help. (Alas some of it culled from <a href="http://code.google.com/p/pydbgr/">pydbgr</a> so it is more extensive than what's there. Below we just show the available commands and subcommands for __show__
+There is extensive on-line help. (Alas some of it culled from <a href="http://code.google.com/p/pydbgr/">pydbgr</a> so it is more extensive than what's there. Below we just show the available commands and subcommands for __show__
 <pre>
 (rbdbgr): help *
   continue       down    frame    info    restart    show    up   
