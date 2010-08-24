@@ -1,0 +1,159 @@
+<p>The below is a sample <code>rbdbgr</rbdbgr> session (which bugs and
+misfeatures included) to show what's available at this early
+stage.</p >
+<pre>
+$ <b>cat tmp/gcd.rb</b>
+
+<code>def gcd(a, b)
+  # Make: a &lt;= b
+  if a &gt; b
+    a, b = [b, a]
+  end
+
+  return nil if a &lt;= 0
+
+  if a == 1 or b-a == 0
+    return a
+  end
+  return gcd(b-a, a)
+end
+
+a, b = ARGV[0..1].map {|arg| arg.to_i}  # line 18
+puts &quot;The GCD of %d and %d is %d&quot; % [a, b, gcd(a, b)]
+</code>
+$ <b>./bin/rbdbgr tmp/gcd.rb 3 5</b>
+C&gt; (./bin/rbdbgr:61)
+</pre>
+<p>A slight misfeature. I am inside stopped inside the debugger in a C
+frame before loading the program to be debugged. Other instructions in
+rbdbgr were automatically ignored.</p>
+
+<pre>
+(rbdbgr): <b>info program</b>
+<i>Program stop event: c-call</i>
+</pre>
+
+<p><code>step</code> steps the next event set via <code set events</code> 
+<code>step+</code> steps to a different line. <code>step</code> will
+step to the next <code>call</code> (or <code>c-call</code> if that is
+in the event set)</p>
+
+<pre>
+(rbdbgr): <b>step</b>
+&lt;C (./bin/rbdbgr:61)
+(rbdbgr): <b>info program</b>
+<i>Program stop event: c-return</i>
+(rbdbgr): <b>step+</b>
+.. (/src/external-vcs/rbdbgr/tmp/gcd.rb:18)
+</pre>
+
+<p>There is extensive on-line help. (Alas some of it culled from
+<a href=""pydbgr</a> so it is more extensive than what's there. Below
+we just show the available commands and subcommands
+for <code>show</code></p >
+<pre>(rbdbgr): <b>help *</b>
+<i>  continue       down    frame    info    restart    show    up   
+  disassemble    exit    help     kill    set        step    where</i>
+(rbdbgr): <b>help show *</b>
+<i>List of subcommands for command 'show':
+  autoeval  different  events  width
+</i>
+(rbdbgr): <b>info program</b>
+<i>Program stop event: vm-insn</i>
+(rbdbgr): <b>where</b>
+<i>--&gt; #0 CFUNC Array#map in file ./tmp/gcd.rb at line 18
+    #1 TOP Object#&lt;top (required)&gt; in file ./tmp/gcd.rb at line 18
+    #2 CFUNC Object#load(-1 args) in file ./bin/rbdbgr at line 61
+    #3 BLOCK Object#block in debug_program in file ./bin/rbdbgr at line 61
+    #4 CFUNC Proc#call(-1 args) in file ./rbdbgr.rb at line 56
+    #5 METHOD Debugger#debugger() in file ./rbdbgr.rb at line 56
+</i>
+    ...  
+</pre>
+<p>I may add a setting to hide the top-level parts of the stack trace
+in debugger when appropriate. Also I will probably have a setting to
+go up from 0 which in fact will allow debugging part of the
+debugger.</p >
+<pre>    ...
+<i>    #10 TOP Object#&lt;main&gt; in file ./bin/rbdbgr</i>
+(rbdbgr): <b>show events</b>
+<i>Trace events we may stop on:
+	c_call, c_return, call, class, end, insn, line, raise, return</i>
+(rbdbgr): <b>set events call return line raise</b>
+.. (./tmp/gcd.rb:18)
+</pre>
+<p>Above we've seen a number of 2-character icons for the event
+type. The first was <code>C&gt;</code> which is a <code>c-call</code>
+event. The next one was <code>C&lt;</code> for a <code>c-return
+event</code>. Above we have <code>..</code>  for a vm-instruction
+event and below we will see
+<code>-&gt;</code> for a <code>call</code> event.</p >
+<pre>(rbdbgr): <b>s</b>
+-&gt; (./tmp/gcd.rb:4)
+(rbdbgr): <b>where 2</b>
+--&gt; #0 METHOD Object#gcd(a, b) in file ./tmp/gcd.rb at line 4
+    #1 TOP Object#&lt;top (required)&gt; in file ./tmp/gcd.rb at line 19
+(rbdbgr): <b>[a, b]</b>
+[a, b]
+3
+5
+</pre>
+<p>Note when I ran <code>help *</code> there was a <code>disassemble</code>
+command. I'll use that. And note that I am <em>just</em> disassembling
+the function I'm currently in.</p >
+<pre>(rbdbgr): <b>disassemble</b>
+<i>
+== disasm: &lt;RubyVM::InstructionSequence:gcd@./tmp/gcd.rb&gt;
+local table (size: 3, argc: 2 [opts: 0, rest: -1, post: 0, block: -1] s1)
+[ 3] a&lt;Arg&gt;     [ 2] b&lt;Arg&gt;     
+0000 trace            8                                               (   4)
+0002 trace            1                                               (   6)
+0004 getlocal         a
+0006 getlocal         b
+0008 opt_gt           
+0009 branchunless     21
+0011 trace            1                                               (   7)
+0013 getlocal         b
+0015 getlocal         a
+0017 setlocal         b
+0019 setlocal         a
+0021 trace            1                                               (  10)
+0023 getlocal         a
+0025 putobject        0
+0027 opt_le           
+0028 branchunless     34
+0030 jump             32
+0032 putnil           
+0033 leave            
+0034 trace            1                                               (  12)
+0036 getlocal         a
+0038 putobject        1
+0040 opt_eq           &lt;ic&gt;
+0042 branchif         55
+0044 getlocal         b
+0046 getlocal         a
+0048 opt_minus        
+0049 putobject        0
+0051 opt_eq           &lt;ic&gt;
+0053 branchunless     62
+0055 trace            1                                               (  13)
+0057 jump             59
+0059 getlocal         a
+0061 leave            
+0062 putnil                                                           (  15)
+0063 getlocal         b
+0065 getlocal         a
+0067 opt_minus        
+0068 getlocal         a
+0070 send             :gcd, 2, nil, 8, &lt;ic&gt;
+0076 trace            16                                              (  16)
+0078 leave
+</i>
+(rbdbgr): R
+<i>Restart (exec)? (N/y)</i> <b>y</b>
+Re exec'ing with args:
+	[&quot;/usr/local/bin/ruby&quot;, &quot;./bin/rbdbgr&quot;, &quot;tmp/gcd.rb&quot;, &quot;3&quot;, &quot;5&quot;]
+C&gt; (./bin/rbdbgr:61) <b>exit</b>
+<i>calling it quits</i>
+$ 
+</pre>
