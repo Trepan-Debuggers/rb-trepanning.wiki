@@ -67,7 +67,7 @@ It is possible that patching may fail. A failed patch message looks like this:
 </code>
 </pre>
 
-??ONLY if you get a patch failure like the above:?? 
+__**ONLY if you get a patch failure like the above:**__
 
 <pre>
 <code>
