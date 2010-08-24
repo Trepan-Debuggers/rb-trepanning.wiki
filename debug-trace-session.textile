@@ -1,7 +1,7 @@
 The below is a sample __rbdbgr__ session showing event tracing
 
 <pre>
-./bin/rbdbgr tmp/gcd.rb 3 5
+rbdbgr tmp/gcd.rb 3 5
 -- (/src/external-vcs/rbdbgr/tmp/gcd.rb:4)
 def gcd(a, b)
 (rbdbgr): set events call return line
