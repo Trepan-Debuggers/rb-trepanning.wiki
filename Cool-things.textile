@@ -61,14 +61,19 @@ More generally, if you have a variable that gets eval'd, there is a way to tell 
   .. (/tmp/(eval)-x-20091023-7525-tqcd7l.rb:3)
   def bar
   (rbdbgr): list
-    3          def bar
-    4             5
-    5          end
-    6        end
+    1    	
+    2    	class Foo
+    3    	  def bar
+    4    	     5
+    5    	  end
+    6    	end
   (rbdbgr): where
   --> #0 METHOD Foo#bar() in string (eval)
-      #1 TOP Object#<top (required)> in file /tmp/ev.rb at line 10
+      #1 TOP Object#<top /tmp/ev.rb> file /tmp/ev.rb at line 10
 </pre>
+
+The instruction sequence name "<top /tmp/ev.rb>" is due to a patch to
+the Ruby 1.9. In an unpatched Ruby 1.9 the name would be the unhelpful and cryptic "<top (required)>". Adding the file name in the instruction sequence name also allows us to disambiguate between several source files compiled would would otherwise have the same name.
 
 h2. VM hacking
 
@@ -184,7 +189,7 @@ Below I have show fixing a bug in the "set event" command:
   -- (/tmp/gcd.rb:4)
   def gcd(a, b)
   (rbdbgr): where
-  --> #0 TOP Object#<top (required)> in file /tmp/gcd.rb at line 4
+  --> #0 TOP Object#<top /tmp/ev.rb> in file /tmp/gcd.rb at line 4
 </pre>
 
 A little bit of a digression here. The above stack listing is a bit of a fake. Recall I issued rbdbgr from the outset. The debugger is in fact hiding the upper levels from causal perusal. However if you really want the down-and-dirty details, that's available:
@@ -193,7 +198,7 @@ A little bit of a digression here. The above stack listing is a bit of a fake. R
   (rbdbgr): set debug stack on
    debugstack is on.
   (rbdbgr): where
---> #0 TOP Object#<top (required)> in file /tmp/gcd.rb at line 4
+--> #0 TOP Object#<top /tmp/ev.rb> in file /tmp/gcd.rb at line 4
     #1 CFUNC Module#load() in file /src/external-vcs/rbdbgr/lib/run.rb at line 39
     #2 BLOCK Object#block in debug_program in file /src/external-vcs/rbdbgr/lib/run.rb at line 39
     #3 CFUNC Proc#call() in file /src/external-vcs/rbdbgr/rbdbgr.rb at line 68
