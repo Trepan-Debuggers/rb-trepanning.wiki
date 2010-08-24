@@ -70,6 +70,7 @@ h3. Patch Ruby
 
 <pre>
 <code>
+    cd $build_parent_dir/ruby-head
     $ ../375046/ruby-patchit.sh
     patching file include/ruby/ruby.h
     patching file insns.def
