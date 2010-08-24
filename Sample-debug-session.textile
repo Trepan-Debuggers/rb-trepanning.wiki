@@ -93,10 +93,10 @@ Above we've seen a number of 2-character icons for the event type. The first was
 5
 </pre>
 
-Note when I ran _help *_ there was a __disassemble__ command. I'll use that. And note that I am __just__ disassembling the function I'm currently in.
+Note when I ran _help *_ there was a __disassemble__ command shown. I'll use that. And note that I am __just__ disassembling the function I'm currently in.
 
-<pre>(rbdbgr): disassemble
-_
+<pre>
+(rbdbgr): disassemble
 == disasm: <RubyVM::InstructionSequence:gcd@./tmp/gcd.rb>
 local table (size: 3, argc: 2 [opts: 0, rest: -1, post: 0, block: -1] s1)
 [ 3] a<Arg>     [ 2] b<Arg>     
