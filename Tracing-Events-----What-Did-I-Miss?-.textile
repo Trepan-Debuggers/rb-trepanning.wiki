@@ -46,7 +46,7 @@ The _rbdbgr_ command "set trace print on" is similar to "set -x" of POSIX shells
   (rbdbgr): 
 </pre>
 
-But getting back to a problem previously posed, what if you've just stepped too far because you've asked for the wrong kind of stepping and want to see what you missed? For this, one can save the results in a buffer and see the event history on demand using "set buffer on". Here is an example:
+But getting back to a problem previously posed, what if you've just stepped too far because you've asked for the wrong kind of stepping and want to see what you missed? For this, one can save the results in a buffer and see the event history on demand using "set trace buffer on". Here is an example:
 
 <pre>
   (rbdbgr): set events c_call c_return line
