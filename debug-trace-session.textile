@@ -1,0 +1,60 @@
+The below is a sample __rbdbgr__ session showing event tracing
+
+<pre>
+./bin/rbdbgr tmp/gcd.rb 3 5
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:4)
+def gcd(a, b)
+(rbdbgr): set events call return line
+Trace events we may stop on:
+	call, line, return
+(rbdbgr): set trace
+trace is on.
+(rbdbgr): finish
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:18)
+a, b = ARGV[0..1].map {|arg| arg.to_i}
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:18)
+a, b = ARGV[0..1].map {|arg| arg.to_i}
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:18)
+a, b = ARGV[0..1].map {|arg| arg.to_i}
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:19)
+puts "The GCD of %d and %d is %d" % [a, b, gcd(a, b)]
+-> (/src/external-vcs/rbdbgr/tmp/gcd.rb:4)
+def gcd(a, b)
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:6)
+if a > b
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:10)
+return nil if a <= 0
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:12)
+if a == 1 or b-a == 0
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:15)
+return gcd(b-a, a)
+-> (/src/external-vcs/rbdbgr/tmp/gcd.rb:4)
+def gcd(a, b)
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:6)
+if a > b
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:10)
+return nil if a <= 0
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:12)
+if a == 1 or b-a == 0
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:15)
+return gcd(b-a, a)
+-> (/src/external-vcs/rbdbgr/tmp/gcd.rb:4)
+def gcd(a, b)
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:6)
+if a > b
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:10)
+return nil if a <= 0
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:12)
+if a == 1 or b-a == 0
+-- (/src/external-vcs/rbdbgr/tmp/gcd.rb:13)
+return a
+<- (/src/external-vcs/rbdbgr/tmp/gcd.rb:13)
+return a
+<- (/src/external-vcs/rbdbgr/tmp/gcd.rb:16)
+end
+<- (/src/external-vcs/rbdbgr/tmp/gcd.rb:16)
+end
+The GCD of 3 and 5 is 1
+11:02:44 rocky@sanchez:/src/external-vcs/rbdbgr [2,0 b] 0
+$ 
+</pre>
