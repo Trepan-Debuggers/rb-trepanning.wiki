@@ -1,7 +1,7 @@
-The below is a sample _rbdbgr_ session (which bugs and misfeatures included) to show what's available at this early stage.
+The below is a sample __rbdbgr__ session (which bugs and misfeatures included) to show what's available at this early stage.
 
 <pre>
-$ <b>cat tmp/gcd.rb</b>
+$ cat tmp/gcd.rb
 </pre>
 <pre>
 <code>
@@ -24,82 +24,82 @@ puts "The GCD of %d and %d is %d" % [a, b, gcd(a, b)]
 </code>
 </pre>
 <pre>
-$ <b>./bin/rbdbgr tmp/gcd.rb 3 5</b>
+$ /bin/rbdbgr tmp/gcd.rb 3 5
 C> (./bin/rbdbgr:61)
 </pre>
 
 A slight misfeature. I am inside stopped inside the debugger in a C frame before loading the program to be debugged. Other instructions in rbdbgr were automatically ignored.
 
 <pre>
-(rbdbgr): <b>info program</b>
-_Program stop event: c-call_
+(rbdbgr): info program
+Program stop event: c-call
 </pre>
 
-<p>_step_ steps the next event set via <pre set events_ 
-_step+_ steps to a different line. _step_ will
-step to the next _call_ (or _c-call_ if that is
+__step__ steps the next event set via __set__ __events__ 
+__step+__ steps to a different line. __step__ will
+step to the next __call__ (or __c-call__ if that is
 in the event set)</p>
 
 <pre>
-(rbdbgr): <b>step</b>
+(rbdbgr): step
 <C (./bin/rbdbgr:61)
-(rbdbgr): <b>info program</b>
-_Program stop event: c-return_
-(rbdbgr): <b>step+</b>
+(rbdbgr): info program
+__Program stop event: c-return__
+(rbdbgr): step+
 .. (/src/external-vcs/rbdbgr/tmp/gcd.rb:18)
 </pre>
 
 <p>There is extensive on-line help. (Alas some of it culled from
 <a href=""pydbgr</a> so it is more extensive than what's there. Below
 we just show the available commands and subcommands
-for _show_</p >
-<pre>(rbdbgr): <b>help *</b>
-_  continue       down    frame    info    restart    show    up   
+for __show__
+<pre>(rbdbgr): help *
+  continue       down    frame    info    restart    show    up   
   disassemble    exit    help     kill    set        step    where_
-(rbdbgr): <b>help show *</b>
-_List of subcommands for command 'show':
+(rbdbgr): help show *
+List of subcommands for command 'show':
   autoeval  different  events  width
-_
-(rbdbgr): <b>info program</b>
-_Program stop event: vm-insn_
-(rbdbgr): <b>where</b>
-_--> #0 CFUNC Array#map in file ./tmp/gcd.rb at line 18
+
+(rbdbgr): info program
+Program stop event: vm-insn
+(rbdbgr): where
+--> #0 CFUNC Array#map in file ./tmp/gcd.rb at line 18
     #1 TOP Object#<top (required)> in file ./tmp/gcd.rb at line 18
     #2 CFUNC Object#load(-1 args) in file ./bin/rbdbgr at line 61
     #3 BLOCK Object#block in debug_program in file ./bin/rbdbgr at line 61
     #4 CFUNC Proc#call(-1 args) in file ./rbdbgr.rb at line 56
     #5 METHOD Debugger#debugger() in file ./rbdbgr.rb at line 56
-_
+
     ...  
 </pre>
 
 I may add a setting to hide the top-level parts of the stack trace in debugger when appropriate. Also I will probably have a setting togo up from 0 which in fact will allow debugging part of the debugger.
 
 <pre>    ...
-_    #10 TOP Object#<main> in file ./bin/rbdbgr_
-(rbdbgr): <b>show events</b>
+    #10 TOP Object#<main> in file ./bin/rbdbgr_
+(rbdbgr): show events
 _Trace events we may stop on:
 	c_call, c_return, call, class, end, insn, line, raise, return_
-(rbdbgr): <b>set events call return line raise</b>
+(rbdbgr): set events call return line raise
 .. (./tmp/gcd.rb:18)
 </pre>
 
-Above we've seen a number of 2-character icons for the event type. The first was _C>_ which is a _c-call_ event. The next one was _C<_ for a _c-return event_.  bove we have _.._  for a vm-instruction event and below we will see _->_ for a call_ event.</p >
+Above we've seen a number of 2-character icons for the event type. The first was __C>__ which is a __c-call__ event. The next one was __C<__ for a __c-return event__.  bove we have __..__  for a vm-instruction event and below we will see __->__ for a call__ event.
 
-<pre>(rbdbgr): <b>s</b>
+<pre>(rbdbgr): s
 -> (./tmp/gcd.rb:4)
-(rbdbgr): <b>where 2</b>
+(rbdbgr): where 2
 --> #0 METHOD Object#gcd(a, b) in file ./tmp/gcd.rb at line 4
     #1 TOP Object#<top (required)> in file ./tmp/gcd.rb at line 19
-(rbdbgr): <b>[a, b]</b>
+(rbdbgr): [a, b]
 [a, b]
 3
 5
 </pre>
 
-Note when I ran _help *_ there was a _disassemble_ command. I'll use that. And note that I am _just_ disassembling the function I'm currently in.
+Note when I ran _help *_ there was a __disassemble__ command. I'll use that. And note that I am __just__ disassembling the function I'm currently in.
 
-<pre>(rbdbgr): <b>disassemble</b>
+<pre>(rbdbgr): disassemble
 _
 == disasm: <RubyVM::InstructionSequence:gcd@./tmp/gcd.rb>
 local table (size: 3, argc: 2 [opts: 0, rest: -1, post: 0, block: -1] s1)
@@ -146,12 +146,12 @@ local table (size: 3, argc: 2 [opts: 0, rest: -1, post: 0, block: -1] s1)
 0070 send             :gcd, 2, nil, 8, <ic>
 0076 trace            16                                              (  16)
 0078 leave
-_
+
 (rbdbgr): R
-_Restart (exec)? (N/y)_ <b>y</b>
+Restart (exec)? (N/y) y
 Re exec'ing with args:
 	["/usr/local/bin/ruby", "./bin/rbdbgr", "tmp/gcd.rb", "3", "5"]
-C> (./bin/rbdbgr:61) <b>exit</b>
-_calling it quits_
+C> (./bin/rbdbgr:61) exit
+calling it quits
 $ 
 </pre>
