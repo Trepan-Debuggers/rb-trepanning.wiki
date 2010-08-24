@@ -375,6 +375,96 @@ D=> "grzyb"
 
 So the deal here is that not _ruby-debug_ can see the calls and returns of C functions, [even though] the underlying mechanism in Ruby does allow stopping in C calls and returns. ruby-debug and the debugger that comes with Ruby are written in such a way that they can only handle "line" events.
 
+h1. Stepping into an evaluated string
 [18:25]
+
+One more example which is motivated by code I've wrote myself but also code that is in Rails. The idea is debugging inside an eval string.   First this is with Ruby 1.8 debugger on the file eval.rb:
+
+<pre>
+<code>
+x = <<EOF
+a = 2
+b = 3
+y = 4     # line 4
+EOF
+eval(x)
+</code>
+</pre>
+
+I have a string there (x = ...) and I'm going to evaluate it. The problem is that when I go to evaluate it and I want to see what's in the string in ruby-debug that doesn't work. So let me show it.
+
+<pre>
+<code>
+ $ rdebug eval.rb
+ (eval.rb:1)
+ x = <<EOF 
+ (rdb:1) 
+</pre>
+</code>
+
+So I "step" and then I do another "step":
+
+<pre>
+<code>
+ (rdb:1) step
+ (eval.rb):6
+ (rdb:1) step
+ (eval):1
+
+ (rdb:1) 
+</code>
+</pre>
+
+and it says "eval" and it says "1", i.e. "(eval):1". And if I do another step I it says "(eval):2". A common debugger command is list to show the source code:
+
+<pre>
+<code>
+ (eval):1
+
+ (rdb:1) step
+ (eval):2
+
+ (rdb:1) list
+ [-3,6] in (eval)
+ *** No sourcefile available for (eval)
+</code>
+</pre>
+and it is saying "I don't really have a clue where you really are." So now let's try with the new debugger:
+
+<pre>
+<code>
+$ rbdbgr eval.rb
+-- (eval.rb:1)
+x = <<EOF
+(rbdbgr): step
+-- (eval.rb:6)
+eval(x) 
+(rbdbgr): step
+CFUNC Kernel#eval("a = 2\nb"...)
+C> (eval.rb:6)
+eval(x) 
+(rbdbgr): 
+</code>
+</pre>
+
+Here we see that I am in Kerne#eval. 
+
+And what's cool here is that the string that is going to be eval'd next is a parameter. So this is where tracing into C calls now comes into play. The debugger can now look at that string and use that. So I do a "step":
+
+<pre>
+<code>
+CFUNC Kernel#eval("a = 2\nb"...)
+C> (eval.rb:6)
+eval(x) 
+(rbdbgr): step
+-- (/tmp/eval-20100712-7273-1qk0iqp.rb:1)
+a = 2
+</code>
+</pre>
+
+and there we are. The astute and (and those that know emacs) may notice that the debugger created a temporary file /tmp/eval-20100429-12737-1qk0iqp.rb) and both debuggers have a mechanism for remapping filenames or line ranges.
+
+[21:08]
+That actually is the easier case to handle. The harder case....
 
 __to be continued...__
