@@ -79,7 +79,7 @@ Above we've seen a only one 2-character icons for the event type. The first was 
 5
 </pre>
 
-Breakpoints are a bit new and experimental. The main difference in they way breakpoints are handled in 1.9 is that they are associated with a particular VM instruction offset. The upside of this is that there one can be very precise in specifying where to stop or where you are stopped. The downside is that the code you want to stop at needs to exist beforehand as Ruby VM instructions. Later on, I'll probably have to add a symbolic breakpoint which is more or less how it is done in ruby-debug.
+Breakpoints are a bit new and experimental. The main difference in they way breakpoints are handled in 1.9 is that they are associated with a particular VM instruction offset. The upside of this is that one can be very precise in specifying where to stop or where you are stopped. The downside is that the code you want to stop at needs to exist beforehand as Ruby VM instructions. Later on, I'll probably have to add a symbolic breakpoint which is more or less how it is done in ruby-debug.
 
 <pre>
 (rbdbgr): break 10
