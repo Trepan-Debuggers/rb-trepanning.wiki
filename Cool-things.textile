@@ -4,6 +4,7 @@ See also
 <li>"Step until and Step to":http://wiki.github.com/rocky/rbdbgr/step-until-and-step-to
 <li>"Debug from irb":http://wiki.github.com/rocky/rbdbgr/debug-from-irb
 <li>"Tracing Events --- What Did I Miss?":http://wiki.github.com/rocky/rbdbgr/tracing-events-what-did-i-miss
+<li> "Nested Debugging":http://wiki.github.com/rocky/rbdbgr/nested-debugging
 </ol>
 
 h2. Stopping on an exception _before_ it gets raised.
