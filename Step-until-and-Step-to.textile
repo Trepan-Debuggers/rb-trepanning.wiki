@@ -11,7 +11,7 @@ C> (argv.rb:1)
 a, b = ARGV[0..1].map {|arg| arg.to_i}
 (rbdbgr): where
 --> #0 CFUNC Array#[]() in file argv.rb at line 1
-    #1 TOP Array#<top (required)> in file argv.rb at line 1
+    #1 TOP Array#<top argv.rb)> in file argv.rb at line 1
 (rbdbgr): step until '5' == arg
 -- (argv.rb:1)
 a, b = ARGV[0..1].map {|arg| arg.to_i}
