@@ -1,10 +1,8 @@
 The below is a sample __rbdbgr__ session (which bugs and misfeatures included) to show what's available at this early stage.
 
 <pre>
-$ cat tmp/gcd.rb
-</pre>
-<pre>
 <code>
+$ cat tmp/gcd.rb
 def gcd(a, b)
   # Make: a <= b
   if a > b
@@ -21,11 +19,10 @@ end
 
 a, b = ARGV[0..1].map {|arg| arg.to_i}  # line 18
 puts "The GCD of %d and %d is %d" % [a, b, gcd(a, b)]
-</code>
-</pre>
-<pre>
+
 $ /bin/rbdbgr tmp/gcd.rb 3 5
 C> (./bin/rbdbgr:61)
+</code>
 </pre>
 
 A slight misfeature. I am inside stopped inside the debugger in a C frame before loading the program to be debugged. Other instructions in __rbdbgr__ were automatically ignored.
@@ -46,14 +43,15 @@ Program stop event: c-return
 .. (/src/external-vcs/rbdbgr/tmp/gcd.rb:18)
 </pre>
 There is extensive on-line help. (Alas some of it culled from <a href="http://code.google.com/p/pydbgr/">pydbgr</a> so it is more extensive than what's there. Below we just show the available commands and subcommands for __show__
+
 <pre>
+<code>
 (rbdbgr): help *
   continue       down    frame    info    restart    show    up   
   disassemble    exit    help     kill    set        step    where_
 (rbdbgr): help show *
 List of subcommands for command 'show':
   autoeval  different  events  width
-
 (rbdbgr): info program
 Program stop event: vm-insn
 (rbdbgr): where
@@ -65,6 +63,7 @@ Program stop event: vm-insn
     #5 METHOD Debugger#debugger() in file ./rbdbgr.rb at line 56
 
     ...  
+</code>
 </pre>
 
 I may add a setting to hide the top-level parts of the stack trace in debugger when appropriate. Also I will probably have a setting to go up from 0 which in fact will allow debugging part of the debugger.
