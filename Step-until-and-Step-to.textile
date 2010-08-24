@@ -32,14 +32,15 @@ def gcd(a, b)
 Trace events we may stop on:
 	brkpt, c_call, call, class, end, insn, line, raise, return
 (rbdbgr): step to puts
+CFUNC Object#puts("The GCD "...)
 C> (gcd.rb:19)
 puts "The GCD of %d and %d is %d" % [a, b, gcd(a, b)]
 (rbdbgr): where
 --> #0 CFUNC Kernel#puts(-1 args) in file gcd.rb at line 19
     #1 TOP Object#<top gcd.rb> in file gcd.rb at line 19
-(rbdbgr): info reg sp 1
-VM sp(1) = "The GCD of 3 and 6 is 3"
+(rbdbgr): info args
+1: "The GCD of 3 and 6 is 3"
 (rbdbgr): 
 </pre>
 
-Note that since "puts" is a C call, I had to turn on "c_call" event handling. There is currently a bug which causes a SEGV in handling all C calls and returns by default. When that bug is fixed those events will probably be enabled by default and you won't have to issue the "set events" command. Also notice the kind of low-level way for listing the C parameter to puts.
+Note that since "puts" is a C call, I had to turn on "c_call" event handling. This off by default but may change in the future so you won't have to issue the "set events" command. Also notice that we can get the parameter values of C calls. The name of the parameter is not recorded, but is just listed as "1" or the first parameter.
