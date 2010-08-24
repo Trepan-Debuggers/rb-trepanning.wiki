@@ -43,21 +43,21 @@ File.basename('a/b.c')
 (rbdbgr): set events c_call, c_return  # make sure we catch the right events
 Trace events we may stop on:
 	c_call, c_return
-(rbdbgr): s- # we want to step staying on the same line
+(rbdbgr): s-                          # we want to step staying on the same line
 CFUNC File#basename("a/b.c")
 C> (eval File.basename('...:1 via /tmp/eval-20100331-15170-5js2i5.rb:1)
 File.basename('a/b.c')
   1    	File.basename('a/b.c')
 (rbdbgr): s- # we want to step staying on the same line   
 <C (eval File.basename('...:1 via /tmp/eval-20100331-15170-5js2i5.rb:1)
-r=> "b.c"
+r=> "b.c"                             # return value from the function
 File.basename('a/b.c')
   1    	File.basename('a/b.c')
 (rbdbgr): set return 'Hello, world!'
 Return value was: "b.c"
 New value is: "Hello, world!"
 (rbdbgr): c
-=> "Hello, world!"
+=> "Hello, world!"                     # return value from irb reflecting above modification
 >> 
 </pre>
 
