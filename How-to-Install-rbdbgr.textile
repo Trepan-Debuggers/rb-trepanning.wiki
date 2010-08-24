@@ -37,6 +37,8 @@ h3. Check out latest revision of Ruby.
     URL: http://svn.ruby-lang.org/repos/ruby/trunk
     ...
     Revision: 27441
+                   ^^^^^^
+    Last Changed Date: 2010 ...
     $ rev=2741  # see above
     $ rubyrev=ruby-1.9-$rev
     $ cd $build_parent_dir && svn co http://svn.ruby-lang.org/repos/ruby/trunk $rubyrev
@@ -69,7 +71,7 @@ h3. Patch Ruby
 <code>
     $ ../365046/ruby-patchit.sh
     $ CFLAGS='-g3 -Wall' ./configure && make main # see also "make help"
-    $ make check 
+    $ make check # fails in test_io on cygwin
     $ sudo make install-nodoc  # possibly 'sudo' is optional 
 </code>
 </pre>
@@ -129,7 +131,7 @@ h2. Try it!
     $ rbdbgr irb
     -- (/usr/local/bin/irb:9)
     require "irb"
-    (rbdbgr):     # quit or EOF to leave
+    (rbdbgr):     # try help. type quit or EOF to leave
 </code>
 </pre>
 
