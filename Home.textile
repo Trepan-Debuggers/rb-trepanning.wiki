@@ -6,6 +6,12 @@ Running if rbdbgr is installed:
 
 bc.  rbdbgr ruby-program [program args]
 
+Running from inside irb:
+
+bc.  require 'rbdbgr'
+ Debugger.debug { your code }
+
+
 To call from inside a Ruby program, there is one-time setup that  needs to be done first:
 
 bc.   require 'rbdbgr'
