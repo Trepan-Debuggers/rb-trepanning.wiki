@@ -1,4 +1,4 @@
-One problem often remarked on with _ruby-debug_ is that is that if you have _debugger_ as the last statement of a methon, the debugger call occurs in the next statement which occurs after the method returns. This problem is a result of line-event orientation that _ruby_debug_ has.
+One problem often remarked on with _ruby-debug_ is that is that if you have _debugger_ as the last statement of a methon, the debugger call occurs in the next statement which occurs after the method returns. This problem is a result of line-event orientation that _ruby-debug_ has.
 
 _rbdbgr_ stops on events other than line events, and in particular _return_ events which is relevant here.
 
