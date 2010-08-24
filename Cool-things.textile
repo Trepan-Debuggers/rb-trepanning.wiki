@@ -1,57 +1,60 @@
-.h2 set string substitute
-<pre>
-$ ./bin/rbdbgr tmp/ev.rb
--- (/src/external-vcs/rbdbgr/tmp/ev.rb:1)
-x = '
-(rbdbgr): *list*
-  1  ->    x = '
-  2        class Foo
-  3          def bar
-  4             5
-  5          end
-  6        end
-  7        '
-  8        eval(x)
-  9        f = Foo.new
- 10        f.bar
-(rbdbgr): c 10
-xx (/src/external-vcs/rbdbgr/tmp/ev.rb:10)
-f.bar
-(rbdbgr): set substitute string (eval) x
-(rbdbgr): s
--- (/src/external-vcs/rbdbgr/tmp/ev.rb:10)
-f.bar
-(rbdbgr): s
-.. (/tmp/(eval)-x-20091023-7525-tqcd7l:3)
-def bar
-(rbdbgr): list
-  3          def bar
-  4             5
-  5          end
-  6        end
-(rbdbgr): where
---> #0 METHOD Foo#bar() in string (eval)
-    #1 TOP Object#<top (required)> in file /src/external-vcs/rbdbgr/tmp/ev.rb at line 10
-</pre>
-
 .h2 internal prelude (via an implicit set substitute file)
 
-$ ./bin/rbdbgr tmp/rr.rb
--- (/src/external-vcs/rbdbgr/tmp/rr.rb:1)
-require_relative 'ev'
-(rbdbgr): s
--> (<internal:prelude>:28 remapped /src/external-vcs/rbdbgr/data/prelude.rb:28)
-def require_relative(relative_feature)
-(rbdbgr): list
- 28  ->	  def require_relative(relative_feature)
- 29    	    c = caller.first
- 30    	    e = c.rindex(/:\d+:in /)
- 31    	    file = $`
- 32    	    if /\A\((.*)\)/ =~ file # eval, etc.
- 33    	      raise LoadError, "require_relative is called in #{$1}"
- 34    	    end
- 35    	    absolute_feature = File.expand_path(File.join(File.dirname(file), relative_feature))
- 36    	    require absolute_feature
- 37    	  end
- 38    	end
-(rbdbgr): 
+<pre>
+  $ ./bin/rbdbgr tmp/rr.rb
+  -- (/src/external-vcs/rbdbgr/tmp/rr.rb:1)
+  require_relative 'ev'
+  (rbdbgr): s
+  -> (<internal:prelude>:28 remapped /src/external-vcs/rbdbgr/data/prelude.rb:2)
+  def require_relative(relative_feature)
+  (rbdbgr): list
+   28  ->	  def require_relative(relative_feature)
+   29    	    c = caller.first
+   30    	    e = c.rindex(/:\d+:in /)
+   31    	    file = $`
+   32    	    if /\A\((.*)\)/ =~ file # eval, etc.
+   33    	      raise LoadError, "require_relative is called in #{$1}"
+   34    	    end
+   35    	    absolute_feature = File.expand_path(File.join(File.dirname(file), relative_feature))
+   36    	    require absolute_feature
+   37    	  end
+   38    	end
+  (rbdbgr): 
+</pre>
+
+.h2 set string substitute
+
+<pre>
+  $ ./bin/rbdbgr tmp/ev.rb
+  -- (/src/external-vcs/rbdbgr/tmp/ev.rb:1)
+  x = '
+  (rbdbgr): *list*
+    1  ->    x = '
+    2        class Foo
+    3          def bar
+    4             5
+    5          end
+    6        end
+    7        '
+    8        eval(x)
+    9        f = Foo.new
+   10        f.bar
+  (rbdbgr): c 10
+  xx (/src/external-vcs/rbdbgr/tmp/ev.rb:10)
+  f.bar
+  (rbdbgr): set substitute string (eval) x
+  (rbdbgr): s
+  -- (/src/external-vcs/rbdbgr/tmp/ev.rb:10)
+  f.bar
+  (rbdbgr): s
+  .. (/tmp/(eval)-x-20091023-7525-tqcd7l.rb:3)
+  def bar
+  (rbdbgr): list
+    3          def bar
+    4             5
+    5          end
+    6        end
+  (rbdbgr): where
+  --> #0 METHOD Foo#bar() in string (eval)
+      #1 TOP Object#<top (required)> in file /src/external-vcs/rbdbgr/tmp/ev.rb     at line 10
+</pre>
