@@ -50,8 +50,8 @@ There is my Rails 2 application. It was created right from one for the scaffold 
 If you look at the log or console for that, the log says "Rendering posts/index". If you know a little bit about Ruby, the file for that would be "app/views/posts/index.rhtml.erb"
 
 So I guess I need to understand the "post" index action
-
 [slide for app/views/posts/index.rhtml.erb:]
+
 <pre>
 <code>
 <h1>Listing posts</h1>
@@ -84,15 +84,17 @@ elete %></td>
 This code is created right from the [rails] generator. I've worked with two Ruby on Rails programmers and in fact neither of them know what a debugger was before I worked with them and this is in fact what they would do.
 
 
-The would run __script/console__ the see __@posts__ in the file, you might look at the controller and you find a model called __Posts__. So here we go. 
+They would run __script/console__ the see __@posts__ in the file, you might look at the controller and you find a model called __Posts__. So here we go. 
 
 [Microphone stand delivered. Technology is improves all the time!]
 
 I want to find out what's going on in this code so I write
 
 <pre>
-<code>
-  @posts = Post.find(:all)
+<code> 
+   $ ./script/console
+   Loading development mode
+   >> @posts = Post.find(:all)
 </code>
 </pre>
 
@@ -100,7 +102,7 @@ And I want to see what "post.title" is so I type
 
 <pre>
 <code>
-  post = @posts[0]
+   >> post = @posts[0]
 </code>
 </pre>
 
@@ -108,7 +110,7 @@ Now I have the first element of that array:
 
 <pre>
 <code>
-  post.title # works
+  >> post.title # works
 </code>
 </pre>
 
