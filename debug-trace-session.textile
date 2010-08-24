@@ -55,6 +55,5 @@ end
 <- (/src/external-vcs/rbdbgr/tmp/gcd.rb:16)
 end
 The GCD of 3 and 5 is 1
-11:02:44 rocky@sanchez:/src/external-vcs/rbdbgr [2,0 b] 0
 $ 
 </pre>
