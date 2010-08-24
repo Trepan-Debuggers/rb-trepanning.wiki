@@ -9,7 +9,7 @@ First, here is a list of the software you'll need to have installed:
 * GNU _make_
 * POSIX shell, e.g. _bash_. Some common Unix commands: _cp_ and _mv_.
 
-??Note: I've tested this only on Ubuntu, OSX, and cygwin.??
+??Note: I've tested this only on Ubuntu, OSX, Solaris, and cygwin.??
 
 Many people use "rvm":http://rvm.beginrescueend.com/ to allow multiple versions of Ruby and gems to coexist.
 
