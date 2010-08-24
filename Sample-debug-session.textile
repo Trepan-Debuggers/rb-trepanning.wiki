@@ -35,7 +35,7 @@ A slight misfeature. I am inside stopped inside the debugger in a C frame before
 Program stop event: c-call
 </pre>
 
-__step__ steps the next event set via __set__ __events__  __step+__ steps to a different line. __step__ will step to the next __call__ (or __c-call__ if that is in the event set)</p>
+__step__ steps the next event set via __set__ __events__  __step+__ steps to a different line. __step__ will step to the next __call__ (or __c-call__ if that is in the event set)
 
 <pre>
 (rbdbgr): step
@@ -46,8 +46,7 @@ Program stop event: c-return
 .. (/src/external-vcs/rbdbgr/tmp/gcd.rb:18)
 </pre>
 
-<p>There is extensive on-line help. (Alas some of it culled from
-<a href="http://code.google.com/p/pydbgr/">pydbgr</a> so it is more extensive than what's there. Below we just show the available commands and subcommands for __show__
+<p>There is extensive on-line help. (Alas some of it culled from <a href="http://code.google.com/p/pydbgr/">pydbgr</a> so it is more extensive than what's there. Below we just show the available commands and subcommands for __show__
 <pre>
 (rbdbgr): help *
   continue       down    frame    info    restart    show    up   
@@ -72,15 +71,15 @@ Program stop event: vm-insn
 I may add a setting to hide the top-level parts of the stack trace in debugger when appropriate. Also I will probably have a setting to go up from 0 which in fact will allow debugging part of the debugger.
 
 <pre>    ...
-    #10 TOP Object#<main> in file ./bin/rbdbgr_
+    #10 TOP Object#<main> in file ./bin/rbdbgr
 (rbdbgr): show events
 Trace events we may stop on:
-	c_call, c_return, call, class, end, insn, line, raise, return_
+	c_call, c_return, call, class, end, insn, line, raise, return
 (rbdbgr): set events call return line raise
 .. (./tmp/gcd.rb:18)
 </pre>
 
-Above we've seen a number of 2-character icons for the event type. The first was __C>__ which is a __c-call__ event. The next one was __C<__ for a __c-return event__.  bove we have __..__  for a vm-instruction event and below we will see __->__ for a call__ event.
+Above we've seen a number of 2-character icons for the event type. The first was __C>__ which is a __c-call__ event. The next one was __C<__ for a __c-return event__.  Above we have __..__  for a vm-instruction event and below we will see __->__ for a call__ event.
 
 <pre>
 (rbdbgr): s
