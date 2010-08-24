@@ -31,8 +31,7 @@ Program stop event: line; PC offset 2 of instruction sequence <top (required)>
 <em>Begin digression:
 Possibly a slight misfeature of the way Ruby 1.9 gives names to instruction sequences. This instruction sequence has name "<top (required)>", which is not very helpful. Furthermore, this name is not required to be unique.
 
-Down the line what I need to do is create a unique object-id-like name for the instruction sequence so that it can be referred to where
-needed.
+Down the line what I need to do is create a unique object-id-like name for the instruction sequence so that it can be referred to where needed.
 </em>
 
 <strong>step</strong> steps the next event set via __set__ __events__  __step+__ steps to a different line. __step__ will step to the next __call__ (or __c-call__ if that is in the event set)
