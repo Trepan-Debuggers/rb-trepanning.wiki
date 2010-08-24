@@ -129,7 +129,7 @@ So now instead let's try it with the debugger I am working on.
 
 Above is the boilerplate code for now. In the ruby-debug, the existing debugger, it's a little bit simpler. I need to require the rbdbgr gem inside development.rb for Rails 2. For Rails 3 configuration is a little bit different. But the gem [rbdbgr] has been required.
 
-And if you are familiar with Rails if you change the file and refresh, boom, automatically stuff happens. [Nope. I didn't save the file.] "This time for sure", a[n important life-lesson] line from "The Adventures for Rocky and Bullwinkle":http://www.youtube.com/watch?v=e7mmrF-4rUE&NR=1 .
+And if you are familiar with Rails if you change the file and refresh, boom, automatically stuff happens. [Nope. I didn't save the file.] "This time for sure":http://bullwinkle.toonzone.net/heyrock2.wav (a line from "The Adventures for Rocky and Bullwinkle":http://en.wikipedia.org/wiki/Rocky_and_Bullwinkle).
 
 What has happened is that I am stopped inside the middle of the program and now when I type @posts, I see the same thing as I saw before. I see that variable __post__ and lets look at __link_to__. Boom. that works. If I want to know __edit_posts__ is, that works.
 
