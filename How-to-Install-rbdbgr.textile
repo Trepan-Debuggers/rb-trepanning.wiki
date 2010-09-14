@@ -1,56 +1,24 @@
-h1. How to build and install rbdbgr and support packages
+h1. How install rbdbgr
 
 h2. 1. Install rb-threadframe
 
 Alas there are a number of steps involved in this, the most difficult part is installing a patched Ruby. See "the instructions for installing rb-threadframe":http://wiki.github.com/rocky/rb-threadframe/how-to-install-2 for what to do.
 
-h2(#4). 2. Install more Packages
+h2. 2. Install rbdbgr
 
-h3. 2a. _columnize_
 
-<pre>
-<code>
-    $ gem install columnize  # From gemcutter/rubyforge. May need "sudo" if no rvm
-</code>
-</pre>
-
-h3. 2b. Check out and install more packages: _linecache-tf_, _rb-trace_
-
-<pre>
-<code>
-    $ cd $build_parent_dir
-    $ svn co svn://rubyforge.org/var/svn/rocky-hacks/linecache/branches/ruby-1.9 linecache-tf
-    $ cd linecache-tf
-    $ rake test && rake install # Add 'sudo' to install if no rvm and needed
-
-    $ cd $build_parent_dir
-    $ git clone http://github.com/rocky/rb-trace.git
-    $ cd rb-trace
-    $ rake test && rake install # Add "sudo" if no rvm and needed
-</code>
-</pre>
-
-h3. 2c. And just when you forgot about the actual debugger... 
-
-<pre>
-<code>
-    $ cd $build_parent_dir
-    $ git clone http://github.com/rocky/rbdbgr.git
-    $ cd rbdbgr
-    $ gem install diff-lcs  # Used in testing. Add sudo if needed
-    $ rake test && rake install # Add "sudo" to install if needed.
-</code>
-</pre>
+```console
+    gem install rbdbgr  # From gemcutter/rubyforge. 
+    # May need to add 'sudo' if no rvm.
+```
 
 h2. 3. Try it!
 
-<pre>
-<code>
+```console
     $ rbdbgr irb
     -- (/usr/local/bin/irb:9)
     require "irb"
     (rbdbgr):     # try: "help" or "quit" or EOF to leave
-</code>
-</pre>
+```
 
 Wasn't that easy?
