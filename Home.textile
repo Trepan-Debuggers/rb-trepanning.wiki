@@ -2,7 +2,7 @@ A modular, testable debugger for Ruby 1.9, you say?
 
 Well at some point I'll probably have to elaborate on that. But no doubt what you probably want here are examples on how to use this.
 
-Running if rbdbgr is installed:
+After [[installing rbdbgr|How-to-Install-rbdbgr]]:
 
 bc.  rbdbgr ruby-program [program]
 
