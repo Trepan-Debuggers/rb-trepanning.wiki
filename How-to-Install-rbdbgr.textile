@@ -1,5 +1,16 @@
 h1. How install rbdbgr
 
+Many people use "rvm":http://rvm.beginrescueend.com/ to allow multiple versions of Ruby and gems to coexist.
+
+If you have _rvm_ installed and want to try several steps in one shot, then run:
+```console
+    $ bash < <( curl http://github.com/rocky/rb-threadframe/raw/master/script/rvm-install-tf )
+    $ rvm use ruby-1.9.2-head-nframe
+    $ gem install rbdbgr
+```
+
+??If the above works, skip to  step : Try it! Otherwise proceed below...??
+
 h2. 1. Install rb-threadframe
 
 Alas there are a number of steps involved in this, the most difficult part is installing a patched Ruby. See "the instructions for installing rb-threadframe":http://wiki.github.com/rocky/rb-threadframe/how-to-install-2 for what to do.
