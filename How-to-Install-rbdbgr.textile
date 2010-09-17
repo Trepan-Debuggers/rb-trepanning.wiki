@@ -9,7 +9,7 @@ If you have _rvm_ installed and want to try several steps in one shot, then run:
     $ gem install rbdbgr
 ```
 
-??If the above works, skip to  step : Try it! Otherwise proceed below...??
+??If the above works, skip to  step 3: Try it! Otherwise proceed below...??
 
 h2. 1. Install rb-threadframe
 
