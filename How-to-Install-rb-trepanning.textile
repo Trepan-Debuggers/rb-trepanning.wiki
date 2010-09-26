@@ -1,4 +1,4 @@
-h1. How install rbdbgr
+h1. How install rb-trepanning
 
 Many people use "rvm":http://rvm.beginrescueend.com/ to allow multiple versions of Ruby and gems to coexist.
 
@@ -6,7 +6,7 @@ If you have _rvm_ installed and want to try several steps in one shot, then run:
 ```console
     $ bash < <( curl http://github.com/rocky/rb-threadframe/raw/master/script/rvm-install-tf )
     $ rvm use ruby-1.9.2-head-nframe
-    $ gem install rbdbgr
+    $ gem install rb-trepanning
 ```
 
 ??If the above works, skip to  step 3: Try it! Otherwise proceed below...??
@@ -19,17 +19,17 @@ h2. 2. Install rbdbgr
 
 
 ```console
-    gem install rbdbgr  # From gemcutter/rubyforge. 
+    gem install rb-trepanning  # From gemcutter/rubyforge. 
     # May need to add 'sudo' if no rvm.
 ```
 
 h2. 3. Try it!
 
 ```console
-    $ rbdbgr irb
+    $ trepan irb
     -- (/usr/local/bin/irb:9)
     require "irb"
-    (rbdbgr):     # try: "help" or "quit" or EOF to leave
+    (trepan):     # try: "help" or "quit" or EOF to leave
 ```
 
 Wasn't that easy?

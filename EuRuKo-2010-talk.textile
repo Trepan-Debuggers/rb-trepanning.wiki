@@ -118,7 +118,7 @@ So now instead let's try it with the debugger I am working on.
 <code>
    [Adds line of code:]
 <% @posts.each do |post| 
-   $rbdbgr ||= Debugger.new; $rbdbgr.debugger
+   $rbdbgr ||= Trepan.new; $rbdbgr.debugger
 %>
 ...
 </code>
