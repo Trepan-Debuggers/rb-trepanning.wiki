@@ -1,12 +1,12 @@
-The simplest form of macro, an "alias" is a debugger command. You can use it to define a short command name to an existing command. There are a number of built-in aliases such as "s" for "step" or "c" for "continue". [But beware there are  some hard-coded hacked suffixes to stepping commands like '>', and '+'.] Use "unalias" to remove any alias, even the built-in ones that come with _rbdbgr_.
+The simplest form of macro, an "alias" is a debugger command. You can use it to define a short command name to an existing command. There are a number of built-in aliases such as "s" for "step" or "c" for "continue". [But beware there are  some hard-coded hacked suffixes to stepping commands like '>', and '+'.] Use "unalias" to remove any alias, even the built-in ones that come with _trepan_.
 
 gdb has a more more complicated and general "macro" command for making new debugger commands. But  Ruby is already a nice programming language, so why invent another? So instead in _rbdgr_ we let you create your own expansion command in Ruby. The expansion occurs via a Proc which you create. 
 
-I'll write more about this later. Also more needs to be done in terms of simplifying things. However to give you a feel, here is a macro that I use to debug individual _rbdbgr_  debugger commands. Note the following assumes the setting "set debug dbgr on":
+I'll write more about this later. Also more needs to be done in terms of simplifying things. However to give you a feel, here is a macro that I use to debug individual _trepan_  debugger commands. Note the following assumes the setting "set debug dbgr on":
 
 <pre>
 <code>
-   macro dbgcmd Proc.new{|*args| "debug $rbdbgr_cmdproc.commands['#{args[0]}'].run(#{args.inspect})"}
+   macro dbgcmd Proc.new{|*args| "debug $trepan_cmdproc.commands['#{args[0]}'].run(#{args.inspect})"}
 </code>
 </pre>
 

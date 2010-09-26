@@ -1,31 +1,31 @@
 See also 
 <ol>
 <li>"Method returns: stopping, setting, and showing the return value":http://wiki.github.com/rocky/rbdbgr/method-returns-stopping-showing-and-setting-the-return-value
-<li>"Step until and Step to":http://wiki.github.com/rocky/rbdbgr/step-until-and-step-to
-<li>"Debug from irb":http://wiki.github.com/rocky/rbdbgr/debug-from-irb
-<li>"Tracing Events --- What Did I Miss?":http://wiki.github.com/rocky/rbdbgr/tracing-events-what-did-i-miss
-<li> "Nested Debugging":http://wiki.github.com/rocky/rbdbgr/nested-debugging
-<li>"Debugger Aliases and Macros":http://wiki.github.com/rocky/rbdbgr/aliases-and-debugger-macros-written-in-via-ruby-procs
+<li>"Step until and Step to":http://wiki.github.com/rocky/rb-trepanning/step-until-and-step-to
+<li>"Debug from irb":http://wiki.github.com/rocky/rb-trepanning/debug-from-irb
+<li>"Tracing Events --- What Did I Miss?":http://wiki.github.com/rocky/rb-trepanning/tracing-events-what-did-i-miss
+<li> "Nested Debugging":http://wiki.github.com/rocky/rb-trepanning/nested-debugging
+<li>"Debugger Aliases and Macros":http://wiki.github.com/rocky/rb-trepanning/aliases-and-debugger-macros-written-in-via-ruby-procs
 </ol>
 
 h2. Stopping on an exception _before_ it gets raised.
 
-Ruby provides for a "raise" event and _rbdbgr_ can stop on that kind of event. ("set events" determines which events to stop at). To force an exception to be raised in the program use the debugger "raise" command.
+Ruby provides for a "raise" event and _trepan_ can stop on that kind of event. ("set events" determines which events to stop at). To force an exception to be raised in the program use the debugger "raise" command.
 
-_rbdbgr_ will also show you the exception object that will passed back on a raise event. No, I don't have a way to clear the exception. For that, come back later.
+_trepan_ will also show you the exception object that will passed back on a raise event. No, I don't have a way to clear the exception. For that, come back later.
 
 <pre>
   rbdbgr /tmp/ex1.rb 
   -- (/tmp/ex1.rb:1)
   1/0
-  (rbdbgr): step!   # step until the next "exception" event
+  (trepan): step!   # step until the next "exception" event
   #<ZeroDivisionError: divided by 0>
   !! (/tmp/ex1.rb:1)
   1/0
-  (rbdbgr): where
+  (trepan): where
   --> #0 CFUNC Fixnum#/(0) in file /tmp/ex1.rb at line 1
       #1 TOP Object#<top /tmp/ex1.rb> in file /tmp/ex1.rb at line 1
-  (rbdbgr): 
+  (trepan): 
 </pre>
 
 In fact if you step along at a low-enough level of granularity, you can even see the exception object as it gets created:
@@ -34,9 +34,9 @@ In fact if you step along at a low-enough level of granularity, you can even see
   rbdbgr /tmp/ex1.rb 
   -- (/tmp/ex1.rb:1)
   1/0
-  (rbdbgr): set trace on
+  (trepan): set trace on
   trace is on.
-  (rbdbgr): step until false
+  (trepan): step until false
   CFUNC Fixnum#/(0)
   C> (/tmp/ex1.rb:1)
   1/0
@@ -73,7 +73,7 @@ In fact if you step along at a low-enough level of granularity, you can even see
 
 Above, "trace on" shows events without stopping. "step until false" is just one way of making sure the debugger sees events. "finish" would also work. But "continue" causes the debugger to get out of the way and full-speed execution to continue until there is a previously-set VM breakpoint.
 
-ruby-debug can also stop at an exception event, but the exception has to be mentioned beforehand using the "catch" command. In _rbdbgr_ all exceptions are handled by default. To disable, this use "set events" and omit the "raise" event.
+ruby-debug can also stop at an exception event, but the exception has to be mentioned beforehand using the "catch" command. In _trepan_ all exceptions are handled by default. To disable, this use "set events" and omit the "raise" event.
 
 h2. internal prelude (via an implicit set substitute file)
 
@@ -83,10 +83,10 @@ In Ruby, "require_relative" is a method which is defined in a C string which is 
   $ rbdbgr /tmp/rr.rb
   -- (/tmp/rr.rb:1)
   require_relative 'ev'
-  (rbdbgr): step
+  (trepan): step
   -> (<internal:prelude>:28 remapped /src/external-vcs/rbdbgr/data/prelude.rb:2)
   def require_relative(relative_feature)
-  (rbdbgr): list
+  (trepan): list
    23    	  end
    24    	end
    25    	
@@ -97,7 +97,7 @@ In Ruby, "require_relative" is a method which is defined in a C string which is 
    30    	    e = c.rindex(/:\d+:in /)
    31    	    file = $`
    32    	    if /\A\((.*)\)/ =~ file # eval, etc.
-  (rbdbgr): 
+  (trepan): 
 </pre>
 
 h2. set string substitute
@@ -108,7 +108,7 @@ More generally, if you have a variable that gets eval'd, there is a way to tell 
   $ rbdbgr /tmp/ev.rb
   -- (/tmp/ev.rb:1)
   x = '
-  (rbdbgr): list
+  (trepan): list
     1  ->    x = '
     2        class Foo
     3          def bar
@@ -119,24 +119,24 @@ More generally, if you have a variable that gets eval'd, there is a way to tell 
     8        eval(x)
     9        f = Foo.new
    10        f.bar
-  (rbdbgr): c 10
+  (trepan): c 10
   xx (/tmp/ev.rb:10)
   f.bar
-  (rbdbgr): set substitute string (eval) x
-  (rbdbgr): s
+  (trepan): set substitute string (eval) x
+  (trepan): s
   -- (/tmp/ev.rb:10)
   f.bar
-  (rbdbgr): s
+  (trepan): s
   .. (/tmp/(eval)-x-20091023-7525-tqcd7l.rb:3)
   def bar
-  (rbdbgr): list
+  (trepan): list
     1    	
     2    	class Foo
     3    	  def bar
     4    	     5
     5    	  end
     6    	end
-  (rbdbgr): where
+  (trepan): where
   --> #0 METHOD Foo#bar() in string (eval)
       #1 TOP Object#<top /tmp/ev.rb> file /tmp/ev.rb at line 10
 </pre>
@@ -151,21 +151,21 @@ In cases where the debugger the evaluated string is still on the call stack, the
  $ rbdbgr /tmp/ev.rb
   -- (/tmp/ev.rb:1)
   x = '
-  (rbdbgr): step to eval
+  (trepan): step to eval
   CFUNC Kernel#eval("\nclass "...)
   C> (/tmp/ev.rb:8)   
   eval(x)
-  (rbdbgr): s+
+  (trepan): s+
   -- (/tmp/eval-20100331-17221-12r49n9.rb:2)  # sees eval string on call stack here.
   class Foo
-  (rbdbgr): list
+  (trepan): list
     1    	
     2  	class Foo
     3  	  def bar
     4  	    5
     5  	  end
     6  	end
-  (rbdbgr): 
+  (trepan): 
 </pre>
 
 h2. VM hacking
@@ -178,7 +178,7 @@ When a breakpoint is set, we report _exactly_ where in the VM instruction sequen
   $ rbdbgr /tmp/gcd.rb 3 5
   -- (/tmp/gcd.rb:4)
   def gcd(a, b)
-  (rbdbgr): list
+  (trepan): list
     1    	#!/usr/bin/env ruby
     2    	
     3    	# GCD. We assume positive numbers
@@ -189,19 +189,19 @@ When a breakpoint is set, we report _exactly_ where in the VM instruction sequen
     8    	  end
     9    	
    10    	  return nil if a <= 0
-  (rbdbgr): b 6
+  (trepan): b 6
   Breakpoint 1 set in file /tmp/gcd.rb,
 	VM offset 4 of instruction sequence gcd.
-  (rbdbgr): c
+  (trepan): c
   xx (/tmp/gcd.rb:6)
   if a > b
-  (rbdbgr): s+
+  (trepan): s+
   -- (/tmp/gcd.rb:6)
   if a > b
-  (rbdbgr): s+
+  (trepan): s+
   .. (/tmp/gcd.rb:6)
   if a > b
-(rbdbgr): disassemble
+(trepan): disassemble
   == disasm: <RubyVM::InstructionSequence:gcd@/tmp/gcd.rb>
   local table (size: 3, argc: 2 [opts: 0, rest: -1, post: 0, block: -1] s1)
   [ 3] a<Arg>     [ 2] b<Arg>     
@@ -241,17 +241,17 @@ B     0004 getlocal         a
 One can inspect VM stack locations and registers:
 
 <pre>
-  (rbdbgr): info reg sp 1
+  (trepan): info reg sp 1
   VM sp(1) = 5
-  (rbdbgr): info reg sp 2
+  (trepan): info reg sp 2
   VM sp(2) = 3
-  (rbdbgr): info reg lfp 0
+  (trepan): info reg lfp 0
   VM lfp(0) = 3
   local_name(0)=a
-  (rbdbgr): info reg lfp 1
+  (trepan): info reg lfp 1
   VM lfp(1) = 5
   local_name(0)=b
-  (rbdbgr): info reg pc
+  (trepan): info reg pc
   VM pc = 8
 
 </pre>
@@ -259,12 +259,12 @@ One can inspect VM stack locations and registers:
 Finally, we allow you to specify a VM instruction to stop at. Below we will "continue" to offset 52. Offset are represented by prefacing a number with 'o';
 
 <pre>
-  (rbdbgr): c o52
+  (trepan): c o52
   xx (/tmp/gcd.rb:12)
   if a == 1 or b-a == 0
-  (rbdbgr): info reg pc
+  (trepan): info reg pc
   VM pc = 52
-  (rbdbgr): 
+  (trepan): 
 </pre>
 
 h2. Debugger hacking
@@ -279,16 +279,16 @@ Below I show fixing a bug in the "set event" command:
   $ rbdbgr /tmp/gcd.rb 3 5
   -- (/tmp/gcd.rb:4)
   def gcd(a, b)
-  (rbdbgr): where
+  (trepan): where
   --> #0 TOP Object#<top /tmp/ev.rb> in file /tmp/gcd.rb at line 4
 </pre>
 
-A little bit of a digression here. The above stack listing is a bit of a fake. Recall I issued _rbdbgr_ from the outset. The debugger is in fact hiding the upper levels from causal perusal. However if you really want the down-and-dirty details, that's available:
+A little bit of a digression here. The above stack listing is a bit of a fake. Recall I issued _trepan_ from the outset. The debugger is in fact hiding the upper levels from causal perusal. However if you really want the down-and-dirty details, that's available:
 
 <pre>
-  (rbdbgr): set debug stack on
+  (trepan): set debug stack on
    debugstack is on.
-  (rbdbgr): where
+  (trepan): where
 --> #0 TOP Object#<top /tmp/ev.rb> in file /tmp/gcd.rb at line 4
     #1 CFUNC Module#load() in file /src/external-vcs/rbdbgr/lib/run.rb at line 39
     #2 BLOCK Object#block in debug_program in file /src/external-vcs/rbdbgr/lib/run.rb at line 39
@@ -299,7 +299,7 @@ A little bit of a digression here. The above stack listing is a bit of a fake. R
 Okay now to the little bug I had. The bug is that in the "set events" command the word "events" was treated as an event name like "c_call" rather than a word that needed to be skipped over.
 
 <pre>
-  (rbdbgr): set events c_call, c_return
+  (trepan): set events c_call, c_return
   *** Event names unrecognized/ignored: events
 
 </pre>
@@ -307,8 +307,8 @@ Okay now to the little bug I had. The bug is that in the "set events" command th
 Magic happens now while I fix the code in file "set_subcmd/events.rb". I then reload that file, and presto!
 
 <pre>
-  (rbdbgr): load '/src/external-vcs/rbdbgr/processor/command/set_subcmd/events.rb'
-  (rbdbgr): set event c_call, c_return
+  (trepan): load '/src/external-vcs/rbdbgr/processor/command/set_subcmd/events.rb'
+  (trepan): set event c_call, c_return
   Trace events we may stop on:
 	c_call, c_return
 
@@ -317,7 +317,7 @@ Magic happens now while I fix the code in file "set_subcmd/events.rb". I then re
 Finally, there is complete access to the debugger innerds. The "-d" option on irb has a global variable _$rbdbgr_frame_ set to a _RubyVM::ThreadFrame_ for the point where the debugged program has stopped.
 
 <pre>
-  (rbdbgr): irb -d
+  (trepan): irb -d
   You are in a rbdbgr session. You should have access to program scope.
   'dbgr', 'step', 'n', 'q', 'cont' commands have been added.
   You should have access to debugger state via global variable $rbdbgr
@@ -328,7 +328,7 @@ Finally, there is complete access to the debugger innerds. The "-d" option on ir
   rbdbgr >> $rbdbgr.core.settings
   => {:cmdproc_opts=>{}, :hook_name=>:event_processor, :step_count=>0, :async_events=>196736, :step_events=>927}
   rbdbgr >> $rbdbgr.core.processor.settings
-  => {:autoeval=>true, :autoirb=>false, :autolist=>false, :basename=>false, :different=>true, :debugexcept=>true, :debugskip=>false, :debugstack=>true, :listsize=>10, :maxstring=>150, :prompt=>"(rbdbgr): ", :width=>80}
+  => {:autoeval=>true, :autoirb=>false, :autolist=>false, :basename=>false, :different=>true, :debugexcept=>true, :debugskip=>false, :debugstack=>true, :listsize=>10, :maxstring=>150, :prompt=>"(trepan): ", :width=>80}
   rbdbgr >> fr = $rbdbgr.core.processor.frame
   => #<RubyVM::ThreadFrame:0x00000001e008e8>
 </pre>

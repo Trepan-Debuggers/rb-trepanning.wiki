@@ -2,43 +2,43 @@ A modular, testable debugger for Ruby 1.9, you say?
 
 Well at some point I'll probably have to elaborate on that. But no doubt what you probably want here are examples on how to use this.
 
-After [[installing rbdbgr|How-to-Install-rbdbgr]]:
+After [[installing rb-trepanning|How-to-Install-rbdbgr]]:
 
-bc.  rbdbgr ruby-program [program]
+bc.  trepan ruby-program [program]
 
 If your program needs options of its own:
 
-bc.  rbdbgr -- ruby-program [program args...]
+bc.  trepan -- ruby-program [program args...]
 
 Running from inside irb:
 
-bc.  require 'rbdbgr'
- Debugger.debug { your code }
+bc.  require 'trepanning'
+ Trepan.debug { your code }
 
 The return value from _Debugger.debug_ is the last value from inside the block.
 
 You can do the same thing inside your Ruby program, but probably you don't want to give a block. Instead, you may want to have debugging start on the next statement in the code: 
 
-bc.  require 'rbdbgr'
- Debugger.debug # Don't stop here...  
+bc.  require 'trepanning'
+ Trepan.debug # Don't stop here...  
  work           # but stop here.
 
 or if you haven't mucked around with _$0_ and _ARGV_, you might try:
 
-bc.  Debugger.debug(:set_restart=>true)
+bc.  Trepan.debug(:set_restart=>true)
 
 which informs the debugger on how to restart the program (via the _restart_ command) using the values of _ARGV_ and _$0_ at the time _Debugger.debug_ was called.
 
 The above is really shorthand for something like:
 
-bc.  $rbdbgr = Debugger.new(:set_restart=>true)
- $rbdbgr.debugger
+bc.  $trepan = Debugger.new(:set_restart=>true)
+ $trepan.debugger
 
-_Debugger.debug_ returns a debugger object which can then be used over again. Although in the above we explicitly assigned this newly created object to $rbdbgr,  _Debugger.debug_ does this. The debugger object holds debugger state including debugger settings.
+_Trepan.debug_ returns a debugger object which can then be used over again. Although in the above we explicitly assigned this newly created object to $trepan,  _Debugger.debug_ does this. The debugger object holds debugger state including debugger settings.
 
 If for some reason you want a synchronous stop in your program call to the debugger at the point of the call, set _opts[:immediate]_ to _true_. Example:
 
 
 bc.  #    ... work, work, work
- $rbdbgr.debugger(:immediate=>true)   # enter debugger here
+ $trepan.debugger(:immediate=>true)   # enter debugger here
  #    ... work, work, work
