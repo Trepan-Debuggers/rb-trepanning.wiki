@@ -15,7 +15,7 @@ h2. 1. Install rb-threadframe
 
 Alas there are a number of steps involved in this, the most difficult part is installing a patched Ruby. See "the instructions for installing rb-threadframe":http://wiki.github.com/rocky/rb-threadframe/how-to-install-2 for what to do.
 
-h2. 2. Install rbdbgr
+h2. 2. Install rb-trepanning
 
 
 ```console
