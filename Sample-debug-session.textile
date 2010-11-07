@@ -30,15 +30,13 @@ def gcd(a, b)
 Program stop event: line; PC offset 2 of instruction sequence <top (tmp/gcd.rb)>
 </pre>
 
-<em>Begin digression:
-In an unmodified Ruby 1.9.2 the instruction name is the less helpful name <strong>top (required)</strong>
-
-Down the line I need to create a unique object-id-like name for the instruction sequence so that it can be referred to where needed.
+<em>Note: 
+In an unmodified Ruby 1.9.2 the instruction name is the less helpful name <strong>top (required)</strong>. Down the line I need to create a unique object-id-like name for the instruction sequence so that it can be referred to where needed.
 </em>
 
-<strong>step</strong> steps the next event set via the debugger command __set__ __events__ .  __step+__ steps to a different line. __step<__ will step to the next __call__ (or __c-call__ if that is in the event set)
+The debugger command _step_ ("step into") goes to next event set via the debugger command __set__ __events__ .  __step+__ steps to a different line. __step<__ will step to the next __call__ (or __c-call__ if that is in the event set)
 
-The __--__ in __-- (temp/gcd.rb 3 5)__ above indicates we are stopped at a line event which is also shown in more detail when I run "info program". 
+The  "<code>--</code>" in  "<code>-- (temp/gcd.rb 3 5)</code>" above, indicates we are stopped at a line event which is also shown in more detail when I run _info program_. 
 
 <pre>
 (trepan): step
@@ -75,9 +73,7 @@ Trace events we may stop on:
 	call, line, raise, return
 </pre>
 
-Above we've seen a only one 2-character icons, __--__ for the event type. The first was __--__ which is a __line__ event. You an find a list of event names and icons in [[Event Icons]].
-
-Below we will see __->__ for a __call__ event.
+Above we encountered the 2-character icons, <code>--</code> which indicates a __line__ event. You an find a list of event names and icons in [[Event Icons]]. Below we will see new one, <code>-></code> for a __call__ event.
 
 <pre>
 (trepan): s
@@ -173,3 +169,5 @@ def gcd(a, b)
 Really quit? (N/y) Y
 $
 </pre>
+
+Use <code>q!</code>  to quit without prompting.
