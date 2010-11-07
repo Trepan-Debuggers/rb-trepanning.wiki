@@ -2,22 +2,22 @@ Sometimes you are inside the debugger and want to debug start debugging another 
 
 <pre>
 <code>
-  (rbdbgr): gdb(3,5)  # This evaluates without debugging into
+  (trepan): gdb(3,5)  # This evaluates without debugging into
   D=> 1
-  (rbdbgr): debug gcd(3,5)  # This debugs into gcd
+  (trepan): debug gcd(3,5)  # This debugs into gcd
   ENTERING NESTED DEBUGGER
   METHOD Object#gcd(a, b)
   -> (gcd.rb:4)
   def gcd(a, b)
-  ((rbdbgr)):  step  
+  ((trepan)):  step  
   -- (gcd.rb:6)
   if a > b
-  ((rbdbgr)): continue
+  ((trepan)): continue
   LEAVING NESTED DEBUGGER
   R=> 1
   (gcd.rb:18) a, b = ARGV[0..1].map {|arg| arg.to_i}
-  (rbdbgr): 
+  (trepan): 
 </code>
 </pre>
 
-Every time you nest debugging a new level of parenthesis is added. So _((rbdbgr))_ indicates you are nested once in the debugger.
+Every time you nest debugging a new level of parenthesis is added. So _((trepan))_ indicates you are nested once in the debugger.

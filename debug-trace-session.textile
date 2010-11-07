@@ -1,15 +1,15 @@
-The below is a sample __rbdbgr__ session showing event tracing
+The below is a sample __trepan__ session showing event tracing
 
 <pre>
-rbdbgr gcd.rb 3 5
+trepan gcd.rb 3 5
 -- (gcd.rb:4)
 def gcd(a, b)
-(rbdbgr): set events call return line
+(trepan): set events call return line
 Trace events we may stop on:
 	call, line, return
-(rbdbgr): set trace
+(trepan): set trace
 trace is on.
-(rbdbgr): finish
+(trepan): finish
 -- (gcd.rb:18)
 a, b = ARGV[0..1].map {|arg| arg.to_i}
 -- (gcd.rb:18)

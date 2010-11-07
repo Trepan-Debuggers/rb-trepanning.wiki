@@ -1,23 +1,23 @@
-A common criticism among programmers who don't generally use debuggers is that stepping through the program is extremely tedious. Therefore in _rbdbgr_ a concerted effort has been made to allow a vast variety of ways to set the granularity of stepping (e.g. "set events", "set different", and the various forms of "step" and "next", "finish".  _rbdbgr_ also includes a number of mechanisms to try to make it easy to get to some point in the program quickly, e.g. "step until", "step to", "continue" with a target, temporary and permanent breakpoints, "trace var". 
+A common criticism among programmers who don't generally use debuggers is that stepping through the program is extremely tedious. Therefore in _trepan_ a concerted effort has been made to allow a vast variety of ways to set the granularity of stepping (e.g. "set events", "set different", and the various forms of "step" and "next", "finish".  _trepan_ also includes a number of mechanisms to try to make it easy to get to some point in the program quickly, e.g. "step until", "step to", "continue" with a target, temporary and permanent breakpoints, "trace var". 
 
-But this acerbates another common problem noticed in debugging: in stepping one realizes that one has "stepped" too far and would like to back up a bit. There are experimental or research debuggers use persistent data structures to allow going backwards in the program. However a much more practical and less ambitious approach is to either print or save in a buffer events as seen during the execution of the program. And this is what is done in _rbdbgr_. 
+But this acerbates another common problem noticed in debugging: in stepping one realizes that one has "stepped" too far and would like to back up a bit. There are experimental or research debuggers use persistent data structures to allow going backwards in the program. However a much more practical and less ambitious approach is to either print or save in a buffer events as seen during the execution of the program. And this is what is done in _trepan_. 
 
-The _rbdbgr_ command "set trace print on" is similar to "set -x" of POSIX shells. Here is an example:
+The _trepan_ command "set trace print on" is similar to "set -x" of POSIX shells. Here is an example:
 
 <pre>
-   $ rbdbgr /tmp/square.rb
+   $ trepan /tmp/square.rb
   -- (/tmp/square.rb:1)
   odd, square = 1, 1
-  (rbdbgr): set auto list on  # Show source listing automatically
+  (trepan): set auto list on  # Show source listing automatically
   Running a 'list' command each time we enter the debugger is on.
-  (rbdbgr): set basename on   # Just the basename of file names
+  (trepan): set basename on   # Just the basename of file names
   basename is on.
-  (rbdbgr): set events line 
+  (trepan): set events line 
   Trace events we may stop on:
   	line
-  (rbdbgr): set trace print on
+  (trepan): set trace print on
   Print trace events is on.
-  (rbdbgr): step until i == 3 # Note all the output below
+  (trepan): step until i == 3 # Note all the output below
   -- (square.rb:2)
   1.upto(5) do |i|
   -- (square.rb:3)
@@ -43,20 +43,20 @@ The _rbdbgr_ command "set trace print on" is similar to "set -x" of POSIX shells
     5    	  square += odd
     6    	end
     7    	  
-  (rbdbgr): 
+  (trepan): 
 </pre>
 
 But getting back to a problem previously posed, what if you've just stepped too far because you've asked for the wrong kind of stepping and want to see what you missed? For this, one can save the results in a buffer and see the event history on demand using "set trace buffer on". Here is an example:
 
 <pre>
-  (rbdbgr): set events c_call c_return line
+  (trepan): set events c_call c_return line
   Trace events we may stop on:
   	c_call, c_return, line
-  (rbdbgr): set trace print off
+  (trepan): set trace print off
   Print trace events is off.
-  (rbdbgr): set trace buffer on
+  (trepan): set trace buffer on
   Saving trace events in a buffer is on.
-  (rbdbgr): next
+  (trepan): next
   square of 3 is 9
   -- (square.rb:4)
   odd += 2
@@ -67,7 +67,7 @@ But getting back to a problem previously posed, what if you've just stepped too 
     5        square += odd
     6      end
     7    	  
-  (rbdbgr): step until i==4
+  (trepan): step until i==4
   -- (square.rb:3)
   puts "square of #{i} is #{square}"
     1      odd, square = 1, 1
@@ -77,7 +77,7 @@ But getting back to a problem previously posed, what if you've just stepped too 
     5        square += odd
     6      end
     7    	  
-  (rbdbgr): show trace buffer 0  # what did I miss? 
+  (trepan): show trace buffer 0  # what did I miss? 
   c-call CFUNC to_s /tmp/square.rb at line 3:
       puts "square of #{i} is #{square}"
   c-return CFUNC to_s 
@@ -102,7 +102,7 @@ But getting back to a problem previously posed, what if you've just stepped too 
   line BLOCK block in <top /tmp/square.rb> /tmp/square.rb at line 3
   	VM offset 2:
       puts "square of #{i} is #{square}"
-  (rbdbgr): 
+  (trepan): 
 </pre>
 
 To make the output more interesting above, I've included the C calls and returns that occur in "puts". The separator lines with the minuses with -2, and -1 are there to relate what happened in between each stopping point which brought you to the debugger. "show trace buffer 0" starts printing from the first recorded entry. 
@@ -112,7 +112,7 @@ Before showing the buffer, I issued two debugger stepping commands: "next" produ
 But if you use a negative number in "show trace buffer", printing starts from what happened starting from that many stops in the debugger previously. For example:
 
 <pre>
-  (rbdbgr): show trace buffer -2 # What happened bewteen last 2 stops?
+  (trepan): show trace buffer -2 # What happened bewteen last 2 stops?
   ------------------------------------    -2 ------------------------------------
   line BLOCK block in <top /tmp/square.rb> /tmp/square.rb at line 4
   	VM offset 26:
@@ -124,5 +124,5 @@ But if you use a negative number in "show trace buffer", printing starts from wh
   line BLOCK block in <top /tmp/square.rb> /tmp/square.rb at line 3
   	VM offset 2:
       puts "square of #{i} is #{square}"
-  (rbdbgr): 
+  (trepan): 
 </pre>

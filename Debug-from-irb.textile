@@ -1,32 +1,32 @@
-Things are simpler in rbdbgr. To debug a loaded function inside irb:
+Things are simpler in trepan. To debug a loaded function inside irb:
 
 <pre>
-Debugger.debug{ Columnize.columnize(%w(1 2 2) }
+Trepan.debug{ Columnize.columnize(%w(1 2 2) }
 </pre>
 
 Compare this with _ruby-debug_, to debug a loaded you might use:
 
 <pre>
-Debugger.start{  debugger; Columnize.columnize(%w(1 2 2)) }
+Trepan.start{  debugger; Columnize.columnize(%w(1 2 2)) }
 </pre>
 
-The _start_ method causes extra overhead in stack tracking to start inside the block and this is turned off when the block finishes. In _rbdbgr_ there is no _start_ or _stop_. To cause a block to be debugged use the _Debugger::debug_ singleton method. An initial call to _debugger_ is not needed, so the above becomes:
+The _start_ method causes extra overhead in stack tracking to start inside the block and this is turned off when the block finishes. In _trepan_ there is no _start_ or _stop_. To cause a block to be debugged use the _Debugger::debug_ singleton method. An initial call to _debugger_ is not needed, so the above becomes:
 
 An entire session:
 
 <pre>
   $ irb
-  >> require 'rbdbgr'
+  >> require 'trepanning'
   => true
-  >> Debugger.debug{Columnize.columnize(%w(1 2 3))}
+  >> Trepan.debug{Columnize.columnize(%w(1 2 3))}
   -> (/usr/local/lib/ruby/gems/1.9.1/gems/columnize-0.3.1/lib/columnize.rb:56)
   def columnize(list, displaywidth=80, colsep = '  ', 
-  (rbdbgr): finish
+  (trepan): finish
   <- (/usr/local/lib/ruby/gems/1.9.1/gems/columnize-0.3.1/lib/columnize.rb:213)
   end
-  (rbdbgr): info return
+  (trepan): info return
   Return value: "1  2  3\n"
-  (rbdbgr): c
+  (trepan): c
   => "1  2  3\n"
 </pre>
 
@@ -47,15 +47,15 @@ To issue a debugger command, inside irb nested inside a debugger use 'dbgr'. For
 Here is an entire session:
 
 <pre>
-  $ rbdbgr /tmp/foo.rb
+  $ trepan /tmp/foo.rb
   -- (/tmp/foo.rb:1)
   x = 1
-  (rbdbgr): irb
-  You are in a rbdbgr session. You should have access to program scope.
+  (trepan): irb
+  You are in a trepan session. You should have access to program scope.
   'dbgr', 'step', 'n', 'q', 'cont' commands have been added.
-  You should have access to debugger state via global variable $rbdbgr
-  rbdbgr >> dbgr 'info program'
+  You should have access to debugger state via global variable $trepan
+  trepan >> dbgr 'info program'
   Program stop event: line; PC offset 2 of instruction sequence: <top /tmp/foo.rb>
   => false
-  rbdbgr >> 
+  trepan >> 
 </pre>

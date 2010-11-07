@@ -15,7 +15,7 @@ Running from inside irb:
 bc.  require 'trepanning'
  Trepan.debug { your code }
 
-The return value from _Debugger.debug_ is the last value from inside the block.
+The return value from _Trepan.debug_ is the last value from inside the block.
 
 You can do the same thing inside your Ruby program, but probably you don't want to give a block. Instead, you may want to have debugging start on the next statement in the code: 
 
@@ -27,14 +27,14 @@ or if you haven't mucked around with _$0_ and _ARGV_, you might try:
 
 bc.  Trepan.debug(:set_restart=>true)
 
-which informs the debugger on how to restart the program (via the _restart_ command) using the values of _ARGV_ and _$0_ at the time _Debugger.debug_ was called.
+which informs the debugger on how to restart the program (via the _restart_ command) using the values of _ARGV_ and _$0_ at the time _Trepan.debug_ was called.
 
 The above is really shorthand for something like:
 
 bc.  $trepan = Trepan.new(:set_restart=>true)
  $trepan.debugger
 
-_Trepan.debug_ returns a debugger object which can then be used over again. Although in the above we explicitly assigned this newly created object to $trepan,  _Debugger.debug_ does this. The debugger object holds debugger state including debugger settings.
+_Trepan.debug_ returns a debugger object which can then be used over again. Although in the above we explicitly assigned this newly created object to $trepan,  _Trepan.debug_ does this. The debugger object holds debugger state including debugger settings.
 
 If for some reason you want a synchronous stop in your program call to the debugger at the point of the call, set _opts[:immediate]_ to _true_. Example:
 
