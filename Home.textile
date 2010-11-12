@@ -23,15 +23,9 @@ bc.  require 'trepanning'
  Trepan.debug # Don't stop here...  
  work           # but stop here.
 
-or if you haven't mucked around with _$0_ and _ARGV_, you might try:
-
-bc.  Trepan.debug(:set_restart=>true)
-
-which informs the debugger on how to restart the program (via the _restart_ command) using the values of _ARGV_ and _$0_ at the time _Debugger.debug_ was called.
-
 The above is really shorthand for something like:
 
-bc.  $trepan = Trepan.new(:set_restart=>true)
+bc.  $trepan = Trepan.new
  $trepan.debugger
 
 _Trepan.debug_ returns a debugger object which can then be used over again. Although in the above we explicitly assigned this newly created object to $trepan,  _Debugger.debug_ does this. The debugger object holds debugger state including debugger settings.
