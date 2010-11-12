@@ -1,7 +1,7 @@
-The below is a sample __rbdbgr__ session (with bugs and misfeatures included) to show what's available at this early stage.
+The below is a sample __trepan__ session (with bugs and misfeatures included) to show what's available at this early stage.
 
-<pre>
-$ cat tmp/gcd.rb
+First here's the program _/tmp/gcd.rb_:
+```ruby
 def gcd(a, b)
   # Make: a <= b
   if a > b
@@ -18,82 +18,91 @@ end
 
 a, b = ARGV[0..1].map {|arg| arg.to_i}  # line 18
 puts "The GCD of %d and %d is %d" % [a, b, gcd(a, b)]
+```
 
-$ ./bin/rbdbgr tmp/gcd.rb 3 5
--- (/src/external-vcs/rbdbgr/tmp/gcd.rb:4)
+Now let us run that...
+
+<pre>
+$ ./bin/trepan tmp/gcd.rb 3 5
+-- (/tmp/gcd.rb:4)
 def gcd(a, b)
-(rbdbgr): info program
-Program stop event: line; PC offset 2 of instruction sequence <top (required)>
+(trepan): info program
+Program stop event: line; PC offset 2 of instruction sequence <top (tmp/gcd.rb)>
 </pre>
 
-<em>Begin digression:
-Possibly a slight misfeature of the way Ruby 1.9 gives names to instruction sequences. This instruction sequence has name "<top (required)>", which is not very helpful. Furthermore, this name is not required to be unique.
-
-Down the line what I need to do is create a unique object-id-like name for the instruction sequence so that it can be referred to where needed.
+<em>Note: 
+In an unmodified Ruby 1.9.2 the instruction name is the less helpful name <strong>top (required)</strong>. Down the line I need to create a unique object-id-like name for the instruction sequence so that it can be referred to where needed.
 </em>
 
-<strong>step</strong> steps the next event set via the debugger command __set__ __events__ .  __step+__ steps to a different line. __step<__ will step to the next __call__ (or __c-call__ if that is in the event set)
+The debugger command _step_ ("step into") goes to next event set via the debugger command __set__ __events__ .  __step+__ steps to a different line. __step<__ will step to the next __call__ (or __c-call__ if that is in the event set)
+
+The  "<code>--</code>" in  "<code>-- (temp/gcd.rb 3 5)</code>" above, indicates we are stopped at a line event which is also shown in more detail when I run _info program_. 
 
 <pre>
-(rbdbgr): step
--- (/src/external-vcs/rbdbgr/tmp/gcd.rb:18)
+(trepan): step
+-- (/tmp/gcd.rb:18)
 a, b = ARGV[0..1].map {|arg| arg.to_i}
-(rbdbgr): step
--- (/src/external-vcs/rbdbgr/tmp/gcd.rb:19)
+(trepan): step
+-- (/tmp/gcd.rb:19)
 puts "The GCD of %d and %d is %d" % [a, b, gcd(a, b)]
 </pre>
-There is extensive on-line help. (Alas some of it culled from <a href="http://code.google.com/p/pydbgr/">pydbgr</a> so it is more extensive than what's there. Below we just show the available commands and subcommands for __show__
+There is extensive on-line help. Below we just show the available commands and subcommands for __show__
 
 <pre>
-(rbdbgr): help *
+(trepan): help *
 All command names:
-  break          down      frame    kill       quit       source
-  continue       enable    help     list       restart    step  
-  disable        exit      info     next       set        up    
-  disassemble    finish    irb      nocache    show       where 
-(rbdbgr): help d.*
+  alias        directory      finish    macro      reload     stepi    
+  backtrace    disable        frame     next       restart    unalias  
+  break        disassemble    help      nocache    save       undisplay
+  condition    display        info      pr         set        up       
+  continue     down           irb       ps         show   
+  debug        enable         kill      quit       source 
+  delete       exit           list      raise      step   
+(trepan): help d.*
 Command names matching /^d.*/:
-  disable    disassemble    down
-(rbdbgr): help show *
+  debug    delete    directory    disable    disassemble    display    down
+(trepan): help show *
 List of subcommands for command 'show':
-  auto    basename    debug    different    events    maxstring    width
-(rbdbgr): show events
+  alias    auto        debug        events       macro    trace
+  args     basename    different    hidelevel    max  
+(trepan): show events
 Trace events we may stop on:
 	brkpt, call, class, end, insn, line, raise, return
-(rbdbgr): set events call return line raise
+(trepan): set events call return line raise
 Trace events we may stop on:
 	call, line, raise, return
 </pre>
 
-Above we've seen a only one 2-character icons for the event type. The first was __--__ which is a __line__ event. Some others are __>__ for a method call, __<__ for a method return, __!!__ for an exception event, __..__ for a stop at a VM instruction, __::__ for a class creation event, __C>__ for a __c_call__ event, and __C<__ for a __c_return__ event.  Above we have __..__ for a __vm-instruction__ event and below we will see __->__ for a __call__ event.
+Above we encountered the 2-character icons, <code>--</code> which indicates a __line__ event. You an find a list of event names and icons in [[Event Icons]]. Below we will see new one, <code>-></code> for a __call__ event.
 
 <pre>
-(rbdbgr): s
+(trepan): s
 -> (./tmp/gcd.rb:4)
-(rbdbgr): where 
+(trepan): where 
 --> #0 METHOD Object#gcd(a, b) in file ./tmp/gcd.rb at line 4
     #1 TOP Object#<top (required)> in file ./tmp/gcd.rb at line 19
-(rbdbgr): [a, b]
+(trepan): [a, b]
 [a, b]
 3
 5
 </pre>
 
-Breakpoints are a bit new and experimental. The main difference in they way breakpoints are handled in 1.9 is that they are associated with a particular VM instruction offset. The upside of this is that one can be very precise in specifying where to stop or where you are stopped. The downside is that the code you want to stop at needs to exist beforehand as Ruby VM instructions. Later on, I'll probably have to add a symbolic breakpoint which is more or less how it is done in ruby-debug.
+Breakpoints are a bit different than _ruby-debug_. The main difference is that a breakpoint is associated with a particular VM instruction offset. The upside of this is that one can be very precise in specifying where to stop or where you are stopped. The downside is that the code you want to stop at needs to exist beforehand as Ruby VM instructions. Later on, I'll probably have to add a symbolic breakpoint which is more or less how it is done in ruby-debug.
 
 <pre>
-(rbdbgr): break 10
+(trepan): break 10
 Breakpoint 1 set at line 10
-	in file /src/external-vcs/rbdbgr/tmp/gcd.rb,
+	in file /tmp/gcd.rb,
 	VM offset 24 of instruction sequence gcd.
 </pre>
-Again, note that we tell you where the breakpoint has been set. If you know the VM-instruction offset you can use that instead of instead of a line number by prefacing the number with an 'O'; For example instead of 'break 10' above, 'break O24'.
 
-Note that when I ran _help *_ , there was a __disassemble__ command shown. I'll use that. And note that I am __just__ disassembling the function I'm currently in.
+We tell you where the breakpoint has been set, VM offset 24 here. If you know the VM-instruction offset you can use that instead of instead of a line number by prefacing the number with an 'O'; For example instead of 'break 10' above, 'break O24'.
+
+Recall that when I ran _help *_ , there was a __disassemble__ command shown. I'll use that. And note that I am __just__ disassembling the function I'm currently in.
 
 <pre>
-(rbdbgr): disassemble
-== disasm: <RubyVM::InstructionSequence:gcd@/src/external-vcs/rbdbgr/tmp/gcd.rb>
+(trepan): disassemble
+== disasm: <RubyVM::InstructionSequence:gcd@/tmp/gcd.rb>
 local table (size: 3, argc: 2 [opts: 0, rest: -1, post: 0, block: -1] s1)
 [ 3] a<Arg>     [ 2] b<Arg>     
      0000 trace            8                                               (   4)
@@ -118,7 +127,7 @@ Above the __-->__ indicates VM offset the VM program counter will run next. A 'B
 However in source listings via the _list_ command, breakpoint status is shown:
 
 <pre>
-(rbdbgr): list
+(trepan): list
   4  ->	def gcd(a, b)
   5    	  # Make: a <= b
   6    	  if a > b
@@ -130,8 +139,8 @@ However in source listings via the _list_ command, breakpoint status is shown:
  12    	  if a == 1 or b-a == 0
  13    	    return a
  14    	  end
-(rbdbgr): disable 1
-(rbdbgr): list 4
+(trepan): disable 1
+(trepan): list 4
   1    	#!/usr/bin/env ruby
   2    	
   3    	# GCD. We assume positive numbers
@@ -143,20 +152,22 @@ However in source listings via the _list_ command, breakpoint status is shown:
   9    	
  10 b01	  return nil if a <= 0
  11    
-(rbdbgr)
+(trepan)
 </pre>
 
 And finally we show restarting execution and quitting.
 
 <pre>
-(rbdbgr): R
+(trepan): R
 Restart args:
-	["/usr/local/bin/ruby", "./bin/rbdbgr", "tmp/gcd.rb", "3", "5" ] 
+	["/usr/local/bin/ruby", "./bin/trepan", "tmp/gcd.rb", "3", "5" ] 
 Restart (exec)? (N/y) 
 Restarting...
 -- (/tmp/gcd.rb:4)
 def gcd(a, b)
-(rbdbgr): exit
+(trepan): exit
 Really quit? (N/y) Y
 $
 </pre>
+
+Use <code>q!</code>  to quit without prompting.
