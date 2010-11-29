@@ -11,6 +11,25 @@ If you have _rvm_ installed and want to try several steps in one shot, then run:
 
 ??If the above works, skip to  step 3: Try it! Otherwise proceed below...??
 
+??Note:?? Until I get rvm issues fixed, if you want to switch from 1.9.2-head-nframe to another Ruby unset rvm_ruby-name first. For example:
+
+```
+  $ rvm use 1.9.2-head-nframe
+  Using /home/rocky-rvm/.rvm/gems/ruby-1.9.2-head-nframe
+  $ unset rvm_ruby_name  
+  # ^^^^^^^^^^^^^^^^^^^
+  $ rvm use rbx-head
+  $ 
+```
+
+If you don't unset rvm_ruby_name, you'll get a message like this: 
+
+```
+  $ rvm use rbx-head
+  warn: rbx rbx-head-nframe is not installed.
+  To install do: 'rvm install rbx-head-nframe'
+```
+
 h2. 1. Install rb-threadframe gem
 
 Alas there are a number of steps involved in this, the most difficult part is installing a patched Ruby. See "the instructions for installing rb-threadframe":http://wiki.github.com/rocky/rb-threadframe/how-to-install-2 for what to do.
