@@ -11,7 +11,8 @@ If you have _rvm_ installed and want to try several steps in one shot, then run:
 
 ??If the above works, skip to  step 3: Try it! Otherwise proceed below...??
 
-??Note:?? Until I get rvm issues fixed, if you want to switch from _1.9.2-head-nframe_ to another Ruby unset _rvm_ruby-name_ first. For example:
+??Note:?? There was a small problem with rvm before Dec 1st 2010. So it is advisable to use version after Dec 1, 2010. 
+If you have an older version and you want to switch from _1.9.2-head-nframe_ to another Ruby, make sure _rvm_ruby-name_ is unset first. For example:
 ```console
   $ rvm use 1.9.2-head-nframe
   Using /home/rocky-rvm/.rvm/gems/ruby-1.9.2-head-nframe
