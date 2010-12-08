@@ -4,12 +4,30 @@ Many people use "rvm":http://rvm.beginrescueend.com/ to allow multiple versions 
 
 If you have _rvm_ installed and want to try several steps in one shot, then run:
 ```console
-    $ bash < <( curl http://github.com/rocky/rb-threadframe/raw/master/script/rvm-install-tf )
+    $ bash < <( curl https://github.com/rocky/rb-threadframe/raw/master/script/rvm-install-tf )
     $ rvm use ruby-1.9.2-head-nframe
     $ gem install rb-trepanning
 ```
 
 ??If the above works, skip to  step 3: Try it! Otherwise proceed below...??
+
+??Note:?? There was a small problem with rvm before Dec 1st 2010. So it is advisable to use version after Dec 1, 2010. 
+If you have an older version and you want to switch from _1.9.2-head-nframe_ to another Ruby, make sure _rvm_ruby-name_ is unset first. For example:
+```console
+  $ rvm use 1.9.2-head-nframe
+  Using /home/rocky-rvm/.rvm/gems/ruby-1.9.2-head-nframe
+  $ unset rvm_ruby_name  
+  # ^^^^^^^^^^^^^^^^^^^
+  $ rvm use rbx-head
+  $ 
+```
+
+If you don't ??unset rvm_ruby_name??, you'll get a message like this: 
+```console
+  $ rvm use rbx-head
+  warn: rbx rbx-head-nframe is not installed.
+  To install do: 'rvm install rbx-head-nframe'
+```
 
 h2. 1. Install rb-threadframe gem
 
