@@ -11,5 +11,5 @@ Here's what we got so far...
 * [[Method returns: stopping, showing and setting the return value]] 
 * [[Tracing Events:  What did I Miss?]] 
 * [[Rails 3]] 
-* [[Step, Step, Step]] 
+* [[https://github.com/rocky/rbx-trepanning/wiki/Step,-Step,-Step]] 
 * [[TODO-- how you can help]]
