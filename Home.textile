@@ -4,7 +4,7 @@ The trepanning debugger is a rewrite of ruby-debug. However it requires a patche
 
 Here's what we got so far...
 * [[How to Use]]
-* [[How to Install rb-treppanning]]
+* [[How to Install rb-trepanning]]
 * [[EuRuKo 2010 talk]]
 * [[Cool things]] 
 * [[Event Icons]]
