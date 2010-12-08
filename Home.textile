@@ -9,7 +9,7 @@ Here's what we got so far...
 * [[Cool things]] 
 * [[Event Icons]]
 * [[Method returns: stopping, showing and setting the return value]] 
-* [[Tracing Events -- What Did I Miss?]] 
+* [[Tracing Events:  What did I Miss?]] 
 * [[Rails 3]] 
 * [[Step, Step, Step]] 
 * [[TODO-- how you can help]]
