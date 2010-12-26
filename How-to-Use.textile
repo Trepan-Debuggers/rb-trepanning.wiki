@@ -20,8 +20,8 @@ The return value from _Trepan.debug_ is the last value from inside the block.
 You can do the same thing inside your Ruby program, but probably you don't want to give a block. Instead, you may want to have debugging start on the next statement in the code: 
 
 bc.  require 'trepanning'
- Trepan.debug # Don't stop here...  
- work           # but stop here.
+ debugger # Don't stop here...  
+ work     # but stop here.
 
 The above is really shorthand for something like:
 
