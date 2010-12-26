@@ -553,8 +553,7 @@ Same thing as before. A temporary file was created and remapping done.
 
 There are alot of things I haven't mentioned. "http://wiki.github.com/rocky/rbdbgr/cool-things":http://wiki.github.com/rocky/rbdbgr/cool-things has what is different between the new version (rbdbgr) and the old one (ruby-debug).
 
-And there instructions on how to install: "http://wiki.github.com/rocky/trepan/how-to-install-trepan":http://wiki.github.com/rocky/trepan/how-to-install-trepan
-
+And there instructions on how to install: "https://github.com/rocky/rb-trepanning/wiki/How-to-Install-rb-trepanning":https://github.com/rocky/rb-trepanning/wiki/How-to-Install-rb-trepanning
 What's more important to me is getting feedback from you all. dziękuję
 [23:46]
 
