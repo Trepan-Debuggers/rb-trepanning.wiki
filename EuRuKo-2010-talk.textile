@@ -149,7 +149,7 @@ So when tracking is turned on there is additional code gets run. And then that m
 
 Over time, due to suggestions of folks like you, I added more features and more workarounds. I got to a stage where I realized that if I rewrote some of the fundamental aspects of the debugger and of Ruby itself, some of the problems I encountering would be fixed more simply and better. So that is what I want to give examples of next. I am just going to give two examples.
 
-This [changing the runtime] was very reminiscent of a situation I had IBM Research. I worked at IBM research a while ago, and something like that went on there in architecture. For the RISC architecture, the fundamental question we were interested there is what should be done in a high-level language and what should be done in hardware as opposed to adding microcode to make mainframes all look the same or Intel architectures look all the same. So this was also in the back of my mind. 
+This [changing the runtime] was very reminiscent of a situation I had IBM Research. I worked at IBM research a while ago, and something like that went on there in architecture. For the RISC architecture, a fundamental question we were interested in is what should be done in a high-level language and what should be done in hardware, as opposed to adding microcode to make mainframes or Intel architectures look all the same. So this was also in the back of my mind. 
 
 I am trying to figure out what is too slow to be outside of the runtime system and what has to be in the runtime system.
 
