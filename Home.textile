@@ -12,4 +12,5 @@ Here's what we got so far...
 * [[Tracing Events:  What did I Miss?]] 
 * [[Rails 3]] 
 * [[https://github.com/rocky/rbx-trepanning/wiki/Step,-Step,-Step]] 
+* [[Terminal Colors]]
 * [[TODO-- how you can help]]

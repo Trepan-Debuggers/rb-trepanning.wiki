@@ -1,0 +1,53 @@
+An often-requested feature is to be able to display code with syntax highlighting.
+
+If you have [[CodeRay|http://coderay.rubychan.de/]] and the [[Term::ANSIColor|http://rubygems.org/gems/term-ansicolor]] gem installed, _trepan_ can be instructed to highlight syntax in a window that supports ANSI terminal commands. 
+
+Here is how to use. 
+
+First, make sure the syntax-highlighting gems are installed:
+
+bc.  $ gem install coderay term-ansicolor  # use sudo if not rvm
+
+Next, tell the debugger to use syntax highlighting. Do one of these three things:
+
+* add _--highlight_ as a _trepan_ flag: 
+
+bc.  $ trepan --highlight your-ruby-program.rb
+
+* set  _higlight_ option on the start command:
+
+bc.  # your code   
+  Trepan.debugger(:highlight => :term)
+
+* use the debugger "set highlight" command:
+
+bc. (trepan): set highlight on
+  highlight is on.
+
+One thing I found I needed to do was customize the colors. In the distribution is Ruby program _sample/list-terminal-colors.rb_. Running that should list the names, default values and colors found in Term::ANSIColor. To change a color, basically you need to change a value in constant _CodeRay::Encoders::Term::TOKEN_COLORS_. 
+
+The code I use is is in _sample/rocky-trepan-colors.rb_ and it is as follows:
+
+bc.  require 'coderay/encoders/term'
+  TERM_TOKEN_COLORS = {
+    :comment => '36',    # yellow brownish
+    :global_variable => '36',  # yellow brownish 
+    :integer => '34',
+    :label => '4',       # black underline
+    :regexp => {
+      :content => '33',  # light turquoise (from red)
+      :delimiter => '1;29',
+      :modifier => '35',
+      :function => '1;29'
+      }
+    :reserved => '1;32',  # green (from red)
+    :symbol   => '35',    # purple
+    }
+   module CodeRay::Encoders
+    class Term < Encoder
+      TERM_TOKEN_COLORS.each_pair do |key, value|
+        TOKEN_COLORS[key] = value
+      end
+    end
+  end
+
