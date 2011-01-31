@@ -14,7 +14,7 @@ Next, tell the debugger to use syntax highlighting. Do one of these three things
 
 bc.  $ trepan --highlight your-ruby-program.rb
 
-* set  _higlight_ option on the start command:
+* set  _highlight_ option on the start command:
 
 bc.  # your code   
   Trepan.debugger(:highlight => :term)
