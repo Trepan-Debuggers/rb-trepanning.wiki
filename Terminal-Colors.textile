@@ -8,18 +8,18 @@ First, make sure the syntax-highlighting gems are installed:
 
 bc.  $ gem install coderay term-ansicolor  # use sudo if not rvm
 
-Next, tell the debugger to use syntax highlighting. Do one of these three things:
+Next, tell the debugger to use syntax highlighting. Do _one_ of these three things:
 
 * add _--highlight_ as a _trepan_ flag: 
 
 bc.  $ trepan --highlight your-ruby-program.rb
 
-* set  _highlight_ option on the start command:
+* or set the _highlight_ option on the start command:
 
 bc.  # your code   
   Trepan.debugger(:highlight => :term)
 
-* use the debugger "set highlight" command:
+* or use the debugger "set highlight" command:
 
 bc. (trepan): set highlight on
   highlight is on.
@@ -31,25 +31,26 @@ The code I use is is in _sample/rocky-trepan-colors.rb_ and it is as follows:
 ```ruby
 require 'coderay/encoders/term'
   TERM_TOKEN_COLORS = {
-    :comment => '36',    # yellow brownish
+    :comment => '1;36',        # italic yellow brownish
+    :constant => '1;34',       # bold blue
     :global_variable => '36',  # yellow brownish 
-    :integer => '34',
-    :label => '4',       # black underline
+    :integer => '34',          # blue
+    :label => '4',             # black underline
     :regexp => {
-      :content => '33',  # light turquoise (from red)
+      :content => '33',        # light turquoise (from red)
       :delimiter => '1;29',
       :modifier => '35',
       :function => '1;29'
-      }
-    :reserved => '1;32',  # green (from red)
-    :symbol   => '35',    # purple
-    }
-   module CodeRay::Encoders
-    class Term < Encoder
-      TERM_TOKEN_COLORS.each_pair do |key, value|
-        TOKEN_COLORS[key] = value
-      end
-    end
+    },
+    :reserved => '1;32',       # bold green (from red)
+    :symbol   => '35',         # purple
+  }
+  module CodeRay::Encoders
+   class Term < Encoder
+     TERM_TOKEN_COLORS.each_pair do |key, value|
+       TOKEN_COLORS[key] = value
+     end
+   end
   end
 ```
 
