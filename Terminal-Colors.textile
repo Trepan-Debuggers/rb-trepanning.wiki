@@ -54,4 +54,6 @@ require 'coderay/encoders/term'
 ```
 
 Here is what my terminal colors look like:
+
 [[Trepan-Highlight.png]]
+
