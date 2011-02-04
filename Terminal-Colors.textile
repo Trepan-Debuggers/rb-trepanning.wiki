@@ -28,7 +28,8 @@ One thing I found I needed to do was customize the colors. In the distribution i
 
 The code I use is is in _sample/rocky-trepan-colors.rb_ and it is as follows:
 
-bc.  require 'coderay/encoders/term'
+```ruby
+require 'coderay/encoders/term'
   TERM_TOKEN_COLORS = {
     :comment => '36',    # yellow brownish
     :global_variable => '36',  # yellow brownish 
@@ -50,4 +51,7 @@ bc.  require 'coderay/encoders/term'
       end
     end
   end
+```
 
+Here is what my terminal colors look like:
+[[Trepan-Highlight.png]]
