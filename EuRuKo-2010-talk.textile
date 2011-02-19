@@ -15,7 +15,7 @@ I am just doing this talk as an advertisement for code I have been working on fo
 
 The code I am going to talk about is located at
 
-  * "http://github.com/rocky/rbdbgr":http://github.com/rocky/rbdbgr
+  * "http://github.com/rocky/rbdbgr":http://github.com/rocky/trepanning
 
 It requires support from these two things:
 
