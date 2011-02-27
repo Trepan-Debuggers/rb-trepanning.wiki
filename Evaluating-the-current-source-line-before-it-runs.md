@@ -43,7 +43,7 @@ if @CONF[:SCRIPT]
 
 Suppose I want to know which branch I'm going to take before taking the branch. That way I might even be able to change which way to go by changing the test before it runs in the debugged program. (In the above example, I could set _@CONF[:SCRIPT]_. 
 
-So for this, if you alias eval with a name that ends in ? it will strip off any leading _if_, _until_, _while_, or _elsif_.
+So for this, if you alias eval with a name that ends in ? it will strip off any leading _if_, _until_, _while_, _elsif_, or _return_.
 
 ```ruby
 (trepan): ev?
