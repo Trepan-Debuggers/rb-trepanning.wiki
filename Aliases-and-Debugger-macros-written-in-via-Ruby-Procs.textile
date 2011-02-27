@@ -1,13 +1,40 @@
-The simplest form of macro, an "alias" is a debugger command. You can use it to define a short command name to an existing command. There are a number of built-in aliases such as "s" for "step" or "c" for "continue". [But beware there are  some hard-coded hacked suffixes to stepping commands like '>', and '+'.] Use "unalias" to remove any alias, even the built-in ones that come with _trepan_.
+The simplest form of macro, an "alias" is a debugger command. You can use it to define a short command name to an existing command. There are a number of built-in aliases such as "s" for _step_ or "c" for _continue_. But beware: there are  some hard-coded hacked suffixes to stepping commands like '>', and '+'.] Use _unalias_ to remove any alias, even the built-in ones that come with _trepan_.
 
-gdb has a more more complicated and general "macro" command for making new debugger commands. But  Ruby is already a nice programming language, so why invent another? So instead in _rbdgr_ we let you create your own expansion command in Ruby. The expansion occurs via a Proc which you create. 
+_gdb_ has a more more complicated and general _macro_ command for making new debugger commands. But  Ruby is already a nice programming language, so why invent another? So instead in _rbdgr_ we let you create your own expansion command in Ruby. The expansion occurs via a Proc which you create. 
 
-I'll write more about this later. Also more needs to be done in terms of simplifying things. However to give you a feel, here is a macro that I use to debug individual _trepan_  debugger commands. Note the following assumes the setting "set debug dbgr on":
+Here is an example of a macro. The below creates a macro called
+_finish+_ which issues two debugger commands _finish_ followed by _step_:
 
-<pre>
-<code>
-   macro dbgcmd Proc.new{|*args| "debug $trepan_cmdproc.commands['#{args[0]}'].run(#{args.inspect})"}
-</code>
-</pre>
+```ruby
+  macro fin+ Proc.new{|*args| %w(finish step)}
+```
 
-After this is done if say I want to debug a command such as "up", I would enter <code>dbgcmd up</code>.
+Macros should return either a _String_ or an _Array_ of
+_Strings_. These is substituted for the original command string.  If
+the return value is a _String_, that gets tokenized by a simple
+_String#split_ .  But ote that macro processing is done right after
+splitting on ";;" so if the macro returns a string containing ";;"
+this will not be handled on the string returned.
+
+If instead of a _String_ an _Array_ of _Strings_ is returned, the
+first string is unshifted from the array and executed. The remaning
+strings are pushed onto the command queue. In contrast to the first
+string, subsequent strings can contain other macros, and ";;" in those
+strings will be split into separate commands.
+
+Here is another example using arguments. I use the following to debug
+a debugger command:
+
+```ruby
+  macro dbgcmd Proc.new{|*args| ["set debug dbgr", "debug $trepan_cmdproc.commands['\#{args[0]}'].run(\#{args.inspect})"]}
+```
+
+With the above, 'dbgcmd list 5' will ultimately expand to: 
+
+```ruby
+  set debug dbgr
+  debug $trepan_cmdproc.commands['list'].run(['5'])
+```
+
+and will debug the debugger's _list_ command on as though command
+__list 5__ were entered.
