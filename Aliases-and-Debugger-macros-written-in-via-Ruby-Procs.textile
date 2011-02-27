@@ -9,21 +9,11 @@ _finish+_ which issues two debugger commands _finish_ followed by _step_:
   macro fin+ Proc.new{|*args| %w(finish step)}
 ```
 
-Macros should return either a _String_ or an _Array_ of
-_Strings_. These is substituted for the original command string.  If
-the return value is a _String_, that gets tokenized by a simple
-_String#split_ .  But ote that macro processing is done right after
-splitting on ";;" so if the macro returns a string containing ";;"
-this will not be handled on the string returned.
+Macros should return either a _String_ or an _Array_ of _Strings_. These is substituted for the original command string.  If the return value is a _String_, that gets tokenized by a simple _String#split_ .  But ote that macro processing is done right after splitting on ";;" so if the macro returns a string containing ";;" this will not be handled on the string returned.
 
-If instead of a _String_ an _Array_ of _Strings_ is returned, the
-first string is unshifted from the array and executed. The remaning
-strings are pushed onto the command queue. In contrast to the first
-string, subsequent strings can contain other macros, and ";;" in those
-strings will be split into separate commands.
+If instead of a _String_ an _Array_ of _Strings_ is returned, the first string is unshifted from the array and executed. The remaning strings are pushed onto the command queue. In contrast to the first string, subsequent strings can contain other macros, and ";;" in those strings will be split into separate commands.
 
-Here is another example using arguments. I use the following to debug
-a debugger command:
+Here is another example using arguments. I use the following to debug a debugger command:
 
 ```ruby
   macro dbgcmd Proc.new{|*args| ["set debug dbgr", "debug $trepan_cmdproc.commands['\#{args[0]}'].run(\#{args.inspect})"]}
