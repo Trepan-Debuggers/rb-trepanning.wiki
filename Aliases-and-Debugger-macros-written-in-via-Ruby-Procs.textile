@@ -1,6 +1,6 @@
-The simplest form of macro, an "alias" is a debugger command. You can use it to define a short command name to an existing command. There are a number of built-in aliases such as "s" for _step_ or "c" for _continue_. But beware: there are  some hard-coded hacked suffixes to stepping commands like '>', and '+'.] Use _unalias_ to remove any alias, even the built-in ones that come with _trepan_.
+The simplest form of macro, an "alias" is a debugger command. You can use it to define a short command name to an existing command. There are a number of built-in aliases such as "s" for _step_ or "c" for _continue_. But beware: there are  some hard-coded hacked suffixes to stepping commands like '>', and '+'. Use _unalias_ to remove any alias, even the built-in ones that come with _trepan_.
 
-_gdb_ has a more more complicated and general _macro_ command for making new debugger commands. But  Ruby is already a nice programming language, so why invent another? So instead in _rbdgr_ we let you create your own expansion command in Ruby. The expansion occurs via a Proc which you create. 
+_gdb_ has a more more complicated and general _macro_ command for making new debugger commands. But  Ruby is already a nice programming language, so why invent another? So instead in _trepan_ we let you create your own expansion command in Ruby. The expansion occurs via a Proc which you create. 
 
 Here is an example of a macro. The below creates a macro called
 _finish+_ which issues two debugger commands _finish_ followed by _step_:
