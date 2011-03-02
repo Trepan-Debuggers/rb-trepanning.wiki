@@ -1,5 +1,4 @@
-I often find that what I want to do inside a debugger is evaluate the
-statement that is about to be run to check it.
+I often find that what I want to do inside a debugger is evaluate the statement that is about to be run to check it.
 
 The debugger command to evaluate some code is called @eval@. This command tends not to be used that much for two reasons.  First, if the command you want to run can't be confused with a debugger command and "autoeval" is set on, you can do the same thing by omitting, the word "eval". Second if the debugger command line starts with '!' that is hard-wired to evaluate the line. (However it is not an alias for @eval@. For example:
 ```erb
@@ -7,7 +6,7 @@ The debugger command to evaluate some code is called @eval@. This command tends 
   (trepan): !!f(x) # same as Ruby !f(x), not !!f(x)
 ```
 
-So now we get to the new stuff. If you give the debugger command @eval@ with no addition string, the current line of code is evaluated.
+So now we get to the new stuff. If you give the debugger command @eval@ with no additional string, the current line of code is evaluated.
 
 Here's an example:
 
@@ -41,8 +40,7 @@ unless ap_path and @CONF[:AP_NAME]
 
 What I  would like to do here is to strip off the leading reserved word (_until_ here) and run the rest.
 
-If you alias a command ending in "?" to
-@eval@, then those various reserved words are strip off the current source line and various common suffixes words like @then@ or @do@ may also be stripped. By default, @eval?@ and @ev?@ are aliased to @eval@.
+If you alias a command ending in "?" to @eval@, then those various reserved words are strip off the current source line and various common suffixes words like @then@ or @do@ may also be stripped. By default, @eval?@ and @ev?@ are aliased to @eval@.
 
 Here is an example:
 ```ruby
@@ -54,4 +52,4 @@ nil
 (trepan): 
 ```
 
-More generally, I think of these things as a work-around for a more general  desire that one would like  be able to handle reverse execution. This is a  harder and adding it would add much more overhead.  So I should also here one mention related command in the trepanning  debuggers which look backwards: @set trace buffer@ and @show trace buffer _n_@. 
+More generally, I think of these things as a work-around for a more general  desire that one would like  be able to handle reverse execution. This is a  harder and adding it would add much more overhead.  So I should also here one mention related command in the trepanning  debuggers which look backwards: @set trace buffer@ and @show trace buffer *n*@. 
