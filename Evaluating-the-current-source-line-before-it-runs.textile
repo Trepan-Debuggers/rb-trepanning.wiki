@@ -1,55 +1,57 @@
-I find I sometimes want to run the line that's about to be executed to see if I want to step into methods that are called.
+I often find that what I want to do inside a debugger is evaluate the
+statement that is about to be run to check it.
 
-For example:
-
-```ruby
-xx (/usr/local/lib/ruby/1.9.1/irb.rb:99 @13)
-@context = Context.new(self, workspace, input_method, output_method)
-(trepan): 
+The debugger command to evaluate some code is called @eval@. This command tends not to be used that much for two reasons.  First, if the command you want to run can't be confused with a debugger command and "autoeval" is set on, you can do the same thing by omitting, the word "eval". Second if the debugger command line starts with '!' that is hard-wired to evaluate the line. (However it is not an alias for @eval@. For example:
+```erb
+  (trepan): ! s 5  # is not a step command but is the same as s(5)
+  (trepan): !!f(x) # same as Ruby !f(x), not !!f(x)
 ```
 
-I had been cutting and pasting the command as shown, but realized I could do better if I made a command for this. So that's what I've done.
+So now we get to the new stuff. If you give the debugger command @eval@ with no addition string, the current line of code is evaluated.
 
-If you run the _eval_ command without any arguments, it will run the command that is about to be run. 
+Here's an example:
 
-```ruby
+```ruby 
+-- (/usr/local/lib/ruby/1.9.1/irb/init.rb:30 @4)
+@TRACER_INITIALIZED = false
 (trepan): eval
-eval: @context = Context.new(self, workspace, input_method, output_method)
-conf.ap_name="irb"
-conf.auto_indent_mode=false
-...
-conf.verbose=nil
-conf.workspace=#<IRB::WorkSpace:0xb9bfacc @binding=#<Binding:0xb9befc8>, @main=main>
+eval: @TRACER_INITIALIZED = false
+false
 (trepan): 
 ```
 
 This was working fine, until I started coming across tests inside _if_, _elsif_, and _until_ blocks. For example: 
 
 ```ruby
-if @CONF[:SCRIPT]
+-- (/usr/local/lib/ruby/1.9.1/irb/init.rb:33 @11)
+unless ap_path and @CONF[:AP_NAME]
 (trepan): list
- 50    	  def IRB.start(ap_path = nil)
- 51    	    $0 = File::basename(ap_path, ".rb") if ap_path
- 52    	
- 53    	    IRB.setup(ap_path)
- 54    	
- 55  ->	    if @CONF[:SCRIPT]
- 56    	      irb = Irb.new(nil, @CONF[:SCRIPT])
- 57    	    else
- 58    	      irb = Irb.new
- 59    	    end
+ 28    	  def IRB.init_config(ap_path)
+ 29    	    # class instance variables
+ 30    	    @TRACER_INITIALIZED = false
+ 31    	
+ 32    	    # default configurations
+ 33  ->	    unless ap_path and @CONF[:AP_NAME]
+ 34    	      ap_path = File.join(File.dirname(File.dirname(__FILE__)), "irb.rb")
+ 35    	    end
+ 36    	    @CONF[:AP_NAME] = File::basename(ap_path, ".rb")
+ 37    	
 (trepan): 
 ```
 
-Suppose I want to know which branch I'm going to take before taking the branch. That way I might even be able to change which way to go by changing the test before it runs in the debugged program. (In the above example, I could evaluate @@CONF[:SCRIPT]@. 
+What I  would like to do here is to strip off the leading reserved word (_until_ here) and run the rest.
 
-So for this, if you alias eval with a name that ends in ? it will strip off any leading _if_, _until_, _while_, _elsif_, or _return_.
+If you alias a command ending in "?" to
+@eval@, then those various reserved words are strip off the current source line and various common suffixes words like @then@ or @do@ may also be stripped. By default, @eval?@ and @ev?@ are aliased to @eval@.
 
+Here is an example:
 ```ruby
-(trepan): ev?
-eval: @CONF[:SCRIPT]
-
-(trepan):
+-- (/usr/local/lib/ruby/1.9.1/irb/init.rb:33 @11)
+unless ap_path and @CONF[:AP_NAME]
+(trepan): eval?
+eval: ap_path and @CONF[:AP_NAME]
+nil
+(trepan): 
 ```
 
-Above, the blank line indicates that the values was in fact _nil_. 
+More generally, I think of these things as a work-around for a more general  desire that one would like  be able to handle reverse execution. This is a  harder and adding it would add much more overhead.  So I should also here one mention related command in the trepanning  debuggers which look backwards: @set trace buffer@ and @show trace buffer _n_@. 
