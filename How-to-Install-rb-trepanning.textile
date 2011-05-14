@@ -31,7 +31,7 @@ If you don't ??unset rvm_ruby_name??, you'll get a message like this:
 
 h2. 1. Install rb-threadframe gem
 
-Alas there are a number of steps involved in this, the most difficult part is installing a patched Ruby. See "the instructions for installing rb-threadframe":http://wiki.github.com/rocky/rb-threadframe/how-to-install-2 for what to do.
+Alas there are a number of steps involved in this, the most difficult part is installing a patched Ruby. See "the instructions for installing rb-threadframe":http://wiki.github.com/rocky/rb-threadframe/how-to-install for what to do.
 
 h2. 2. Install rb-trepanning gem
 
