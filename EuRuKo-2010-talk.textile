@@ -101,7 +101,7 @@ Now I have the first element of that array:
   >> post.title # works
 ```
 
-Now I get down to this code here this __link_to__ code. Can I run that? So far I've been pretty successful. No. 
+Now I get down to this code here this __link_to__ code. Can I run that? So far I've been pretty successful. No. [ __link_to__ isn't defined in this the __script/console__ context]
 
 So this is what my comment is. You've seen I had to set up some context. I had to set up __@posts__, I had to set up __post__. And it looks like I need more context for __link_to__. 
 
