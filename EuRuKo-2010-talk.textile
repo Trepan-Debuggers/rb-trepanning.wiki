@@ -43,7 +43,7 @@ Sometimes it may happen that you need to fix bugs in code that others have writt
 
 In some respects, a debugger isn't all that different from going into _irb_ or _script/console_ in [Ruby on] Rails. So I want to elaborate on that comment. I am going to do that with a Ruby on Rails program. And if you don't know Ruby on Rails, that's even better because it will give you a feeling of bewilderment that a system administrator often experiences.
 
-My boss says to me, "Here is a rails application that was written by a guy, we fired him, he doesn work here. Now you to go change this code".
+My boss says to me, "Here is a rails application that was written by a guy, we fired him, he doesn't work here. Now you to go change this code".
 
 [add browser screen shot for http://localhost:3000/posts]
 
