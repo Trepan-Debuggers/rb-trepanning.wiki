@@ -4,7 +4,7 @@ Many people use "rvm":http://rvm.beginrescueend.com/ to allow multiple versions 
 
 If you have _rvm_ installed and want to try several steps in one shot, then run:
 ```console
-    $ bash < <( curl https://github.com/rocky/rb-threadframe/raw/master/script/rvm-install-tf )
+    $ bash < <( curl https://raw.github.com/rocky/rb-threadframe/master/script/rvm-install-tf )
     $ rvm use ruby-1.9.2-head-nframe
     $ gem install rb-trepanning
 ```
