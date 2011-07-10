@@ -2,7 +2,7 @@ h2. Preamble
 
 I gave a talk at "EuRuKo 2010":http://euruko2010.org/ on rbdbgr and there is a "video":http://vimeo.com/12614364 of that. I don't give presentations well and it is hard to understand. 
 
-Below here is a somewhat heavily edited transcript. Since this talk, the debugger name has changed. (It's really humbling while Polish people tell you that you have an unpronounceable name for your debugger.)  As a result of the debugger change, links have changed as well. I've taken the opportunity here to use the current names. 
+Below here is a somewhat heavily edited transcript. Since this talk, the debugger name has changed. (It's Polish people tell you that you have an unpronounceable name for your debugger, you know it must be true.)  As a result of the debugger change, links have changed as well. I've taken the opportunity here to use the current names. 
 
 Previously Piotr Szotkowski had given an excellent talk about improving the performance of a prime sieve program written in Ruby. I make mention of that various place in the talk.  Piotr also showed pictures of Dennis Ritchie, John McCarthy, and Matz mentioning that all had "Unix beards":http://www.s5h.net/wiki/Unix_beards. So before the video started I made some off-hand comments mentioning that I was the first person to talk with a beard (and was of a similar age and hairline).
 
@@ -43,7 +43,7 @@ Sometimes it may happen that you need to fix bugs in code that others have writt
 
 In some respects, a debugger isn't all that different from going into _irb_ or _script/console_ in [Ruby on] Rails. So I want to elaborate on that comment. I am going to do that with a Ruby on Rails program. And if you don't know Ruby on Rails, that's even better because it will give you a feeling of bewilderment that a system administrator often experiences.
 
-My boss says to me, "Here is a rails application that was written by a guy, we fired him, he doesn work here. Now you to go change this code".
+My boss says to me, "Here is a rails application that was written by a guy, we fired him, he doesn't work here. Now you to go change this code".
 
 [add browser screen shot for http://localhost:3000/posts]
 
@@ -101,7 +101,7 @@ Now I have the first element of that array:
   >> post.title # works
 ```
 
-Now I get down to this code here this __link_to__ code. Can I run that? So far I've been pretty successful. No. 
+Now I get down to this code here this __link_to__ code. Can I run that? So far I've been pretty successful. No. [ __link_to__ isn't defined in this the __script/console__ context]
 
 So this is what my comment is. You've seen I had to set up some context. I had to set up __@posts__, I had to set up __post__. And it looks like I need more context for __link_to__. 
 
