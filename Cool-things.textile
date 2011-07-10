@@ -1,6 +1,6 @@
 See also 
 <ol>
-<li>"Method returns: stopping, setting, and showing the return value":http://wiki.github.com/rocky/trepan/method-returns-stopping-showing-and-setting-the-return-value
+<li>"Method returns: stopping, setting, and showing the return value":http://wiki.github.com/rocky/rb-trepannning/method-returns-stopping-showing-and-setting-the-return-value
 <li>"Step until and Step to":http://wiki.github.com/rocky/rb-trepanning/step-until-and-step-to
 <li>"Debug from irb":http://wiki.github.com/rocky/rb-trepanning/debug-from-irb
 <li>"Tracing Events --- What Did I Miss?":http://wiki.github.com/rocky/rb-trepanning/tracing-events-what-did-i-miss
