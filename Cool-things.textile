@@ -3,7 +3,7 @@ See also
 <li>"Method returns: stopping, setting, and showing the return value":http://wiki.github.com/rocky/rb-trepanning/Method-returns:-stopping,-showing-and-setting-the-return-value
 <li>"Step until and Step to":http://wiki.github.com/rocky/rb-trepanning/step-until-and-step-to
 <li>"Debug from irb":http://wiki.github.com/rocky/rb-trepanning/debug-from-irb
-<li>"Tracing Events --- What Did I Miss?":http://wiki.github.com/rocky/rb-trepanning/Tracing-Events:-what-did-I-miss?-
+<li>"Tracing Events --- What Did I Miss?":http://wiki.github.com/rocky/rb-trepanning/Tracing-Events:-what-did-I-miss?
 <li> "Nested Debugging":http://wiki.github.com/rocky/rb-trepanning/nested-debugging
 <li>"Debugger Aliases and Macros":http://wiki.github.com/rocky/rb-trepanning/aliases-and-debugger-macros-written-in-via-ruby-procs
 </ol>
