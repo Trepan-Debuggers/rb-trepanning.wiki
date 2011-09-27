@@ -2,7 +2,7 @@ h2. Preamble
 
 I gave a talk at "EuRuKo 2010":http://euruko2010.org/ on rbdbgr and there is a "video":http://vimeo.com/12614364 of that. I don't give presentations well and it is hard to understand. 
 
-Below here is a somewhat heavily edited transcript. Since this talk, the debugger name has changed. (It's Polish people tell you that you have an unpronounceable name for your debugger, you know it must be true.)  As a result of the debugger change, links have changed as well. I've taken the opportunity here to use the current names. 
+Below here is a somewhat heavily edited transcript. Since this talk, the debugger name has changed. (When Polish people tell you that you have an unpronounceable name for your debugger, you know it must be true.)  As a result of the debugger change, links have changed as well. I've taken the opportunity here to use the current names. 
 
 Previously Piotr Szotkowski had given an excellent talk about improving the performance of a prime sieve program written in Ruby. I make mention of that various place in the talk.  Piotr also showed pictures of Dennis Ritchie, John McCarthy, and Matz mentioning that all had "Unix beards":http://www.s5h.net/wiki/Unix_beards. So before the video started I made some off-hand comments mentioning that I was the first person to talk with a beard (and was of a similar age and hairline).
 
