@@ -1,4 +1,4 @@
-h1. How install rb-trepanning
+h1. How to install rb-trepanning
 
 Many people use "rvm":http://rvm.beginrescueend.com/ to allow multiple versions of Ruby and gems to coexist.
 
