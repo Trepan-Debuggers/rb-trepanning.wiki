@@ -18,15 +18,15 @@ If you have an older version and you want to switch from _1.9.2-head-nframe_ to 
   Using /home/rocky-rvm/.rvm/gems/ruby-1.9.2-head-nframe
   $ unset rvm_ruby_name  
   # ^^^^^^^^^^^^^^^^^^^
-  $ rvm use rbx-head
+  $ rvm use 1.9.2-head-nframe
   $ 
 ```
 
 If you don't ??unset rvm_ruby_name??, you'll get a message like this: 
 ```console
-  $ rvm use rbx-head
-  warn: rbx rbx-head-nframe is not installed.
-  To install do: 'rvm install rbx-head-nframe'
+  $ rvm use 1.9.2-head-nframe
+  warn: ruby-1.9.2-head-nframe is not installed.
+  To install do: 'rvm install ruby-1.9.2-head-nframe'
 ```
 
 h2. 1. Install rb-threadframe gem
