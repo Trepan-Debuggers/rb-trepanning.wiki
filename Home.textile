@@ -1,4 +1,4 @@
-The trepanning debugger is a rewrite of [[ruby-debug|http://bashdb.sourceforge.net/ruby-debug.html]]. However it requires a patched version of Ruby 1.9.2 YARV.
+The trepanning debugger is a rewrite of [[ruby-debug|http://bashdb.sourceforge.net/ruby-debug.html]]. However it requires a patched version of MRI Ruby 1.9.3 or 1.9.2.
 
 [[Trepanning.png]]
 
