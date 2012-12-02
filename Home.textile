@@ -3,7 +3,7 @@ The trepanning debugger gdb-like debugger; as such, it is both a high-level and 
 [[Trepanning.png]]
 
 Here's what we got so far...
-* [[How to Use]]
+* [[How to Use|README]]
 * [[How to Install rb-trepanning]]
 * [[EuRuKo 2010 talk]]
 * [[Cool things]] 
