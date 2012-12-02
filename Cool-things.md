@@ -14,7 +14,7 @@ Ruby provides for a "raise" event and *trepan* can stop on that kind of event. (
 
 _trepan_ will also show you the exception object that will passed back on a raise event. No, I don't have a way to clear the exception. For that, come back later.
 
-```
+```console
   trepan /tmp/ex1.rb 
   -- (/tmp/ex1.rb:1)
   1/0
@@ -30,7 +30,7 @@ _trepan_ will also show you the exception object that will passed back on a rais
 
 In fact if you step along at a low-enough level of granularity, you can even see the exception object as it gets created:
 
-```
+```console
   trepan /tmp/ex1.rb 
   -- (/tmp/ex1.rb:1)
   1/0
@@ -79,7 +79,7 @@ ruby-debug can also stop at an exception event, but the exception has to be ment
 
 In Ruby, "require_relative" is a method which is defined in a C string which is essentially passed to "eval". In the debugger though, we  put the lines of that string into a file, and then tell the debugger to use that whenever it wants to list the source for that method.
 
-```
+```console
   $ trepan /tmp/rr.rb
   -- (/tmp/rr.rb:1)
   require_relative 'ev'
@@ -104,7 +104,7 @@ In Ruby, "require_relative" is a method which is defined in a C string which is 
 
 More generally, if you have a variable that gets eval'd, there is a way to tell the debugger to create a file from that string and use this temporary file for reference for listing:
 
-```
+```console
   $ trepan /tmp/ev.rb
   -- (/tmp/ev.rb:1)
   x = '
@@ -147,7 +147,7 @@ The instruction sequence name "<top /tmp/ev.rb>" is due to a patch to Ruby 1.9. 
 
 In cases where the debugger the evaluated string is still on the call stack, the debugger will detect that and automatically do a string-to-file substition:
 
-```
+```console
  $ trepan /tmp/ev.rb
   -- (/tmp/ev.rb:1)
   x = '
@@ -175,7 +175,7 @@ You can use the debugger to understand more at the VM-level what's going on. The
 
 When a breakpoint is set, we report _exactly_ where in the VM instruction sequence you are stopping at:
 
-```
+```console
   $ trepan /tmp/gcd.rb 3 5
   -- (/tmp/gcd.rb:4)
   def gcd(a, b)
@@ -241,7 +241,7 @@ B     0004 getlocal         a
 
 One can inspect VM stack locations and registers:
 
-```
+```console
   (trepan): info reg sp 1
   VM sp(1) = 5
   (trepan): info reg sp 2
@@ -259,7 +259,7 @@ One can inspect VM stack locations and registers:
 
 Finally, we allow you to specify a VM instruction to stop at. Below we will "continue" to offset 52. Offset are represented by prefacing a number with 'o';
 
-```
+```console
   (trepan): c o52
   xx (/tmp/gcd.rb:12)
   if a == 1 or b-a == 0
