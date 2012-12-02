@@ -7,7 +7,7 @@ Here's what we got so far...
 * [[How to Install rb-trepanning]]
 * [[EuRuKo 2010 talk]]
 * [[Cool things]] 
-* [[Aliases and Debugger macros written in via Ruby Procs]]
+* [[Debugger Aliases and Macros]]
 * [[Evaluating the current source line before it runs]]
 * [[Event Icons]]
 * [[Method returns: stopping, setting, and showing the return value]]
