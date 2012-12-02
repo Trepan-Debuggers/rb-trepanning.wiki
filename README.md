@@ -2,7 +2,7 @@ The trepanning debugger gdb-like debugger. As such, it is both a high-level and 
 
 See the [installation instructions](https://github.com/rocky/rb-trepanning/wiki/How-to-Install-rb-trepanning).
 
-There is a ["google group mailing list](http://groups.google.com/group/ruby-debugger for Ruby debuggers.)
+There is a [google group mailing list](http://groups.google.com/group/ruby-debugger for Ruby debuggers.)
 
 If *trepanning* is installed, here is how to run:
 
