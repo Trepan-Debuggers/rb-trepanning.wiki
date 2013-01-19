@@ -8,7 +8,7 @@ If you have _rvm_ installed and want to try several steps in one shot, then run:
     $ rvm use ruby-1.9.3-p374-ndebugger
     $ gem install trepanning
 ```
-If you want ansi-terminal colorized source code output, also install gems `term-ansicolor` and `coderay`. When invoking the debugger add option `--highlight`.
+If you want ansi-terminal colorized source code output, also install gems @term-ansicolor@ and @coderay@. When invoking the debugger add option @--highlight@.
 
 h2. 3. Try it!
 
