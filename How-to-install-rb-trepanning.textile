@@ -11,10 +11,6 @@ If you have _rvm_ installed and want to try several steps in one shot, then run:
 
 ??If the above works, skip to  step 3: Try it! Otherwise proceed below...??
 
-h2. 1. Install rb-threadframe gem
-
-Alas there are a number of steps involved in this, the most difficult part is installing a patched Ruby. See "the instructions for installing rb-threadframe":http://wiki.github.com/rocky/rb-threadframe/how-to-install for what to do.
-
 h2. 2. Install rb-trepanning gem
 
 
