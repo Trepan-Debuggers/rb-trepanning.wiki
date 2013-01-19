@@ -1,5 +1,7 @@
 h1. How to install rb-trepanning
 
+Check http://code.google.com/p/ruby-19-debugger/downloads/list to see if there is already a package made for your OS. 
+
 Many people use "rvm":http://rvm.beginrescueend.com/ to allow multiple versions of Ruby and gems to coexist.
 
 If you have _rvm_ installed and want to try several steps in one shot, then run:
