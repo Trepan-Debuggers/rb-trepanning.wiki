@@ -8,17 +8,6 @@ If you have _rvm_ installed and want to try several steps in one shot, then run:
     $ rvm use ruby-1.9.3-p374-ndebugger
     $ gem install trepanning
 ```
-
-??If the above works, skip to  step 3: Try it! Otherwise proceed below...??
-
-h2. 2. Install rb-trepanning gem
-
-
-```console
-    gem install rb-trepanning  # From gemcutter/rubyforge. 
-    # May need to add 'sudo' if no rvm.
-```
-
 If you want ansi-terminal colorized source code output, also install gems `term-ansicolor` and `coderay`. When invoking the debugger add option `--highlight`.
 
 h2. 3. Try it!
