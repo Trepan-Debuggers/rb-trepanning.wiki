@@ -37,7 +37,7 @@ With the above, 'dbgcmd list 5' will ultimately expand to:
 
 ```ruby
   set debug dbgr
-  debug $trepan_cmdproc.commands['list'].run(['5'])
+  debug $trepan_cmdproc.commands['list'].run(['list', '5'])
 ```
 
 and will debug the debugger's _list_ command on as though command
