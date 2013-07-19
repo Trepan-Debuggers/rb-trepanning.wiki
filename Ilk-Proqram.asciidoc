@@ -1,0 +1,58 @@
+package com.main;
+import java.util.*;
+import javax.swing.JOptionPane;
+public class Uni{
+public static void main(String[] args){
+
+int z1=555;
+int z2=605;
+int z3=660;
+int z4=710;
+int z5=765;
+int z6=815;
+int z7=875;
+int z8=925;
+int z9=980;
+int z10=1030;
+int z11=1085;
+int z12=1135;
+Calendar calendar = new GregorianCalendar();
+int vaxt; 
+int saat =calendar.get(Calendar.HOUR);
+int deqiqe = calendar.get(Calendar.MINUTE);
+int hefte=calendar.get(Calendar.WEEK_OF_YEAR);
+if(calendar.get(Calendar.AM_PM) == 0 ) vaxt = ( saat * 60 ) + deqiqe;
+else vaxt = 720 + (saat * 60 ) + deqiqe;
+int ferq = 0;
+double a = Math.pow(-1 , hefte);
+if (a==1 ) System.out.println("Ust heftedir.");
+else JOptionPane.showMessageDialog(null, "Alt heftedir.");
+if (vaxt<=z1) ferq=z1-vaxt;
+else {if (vaxt<=z2) ferq=z2-vaxt;
+else {if (vaxt<=z3) ferq=z3-vaxt;
+else {if (vaxt<=z4) ferq=z4-vaxt;
+else {if (vaxt<=z5) ferq=z5-vaxt;
+else {if (vaxt<=z6) ferq=z6-vaxt;
+else {if (vaxt<=z7) ferq=z7-vaxt;
+else {if (vaxt<=z8) ferq=z8-vaxt;
+else {if (vaxt<=z9) ferq=z9-vaxt;
+else {if (vaxt<=z10) ferq=z10-vaxt;
+else {if (vaxt<=z11) ferq=z11-vaxt;
+else {if (vaxt<z12){ ferq=z12-vaxt;
+else {JOptionPane.showMessageDialog
+(null,"Ders bitib, eve getmek vaxtidir!");} }
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+if (ferq>45) JOptionPane.showMessageDialog
+(null,"Teneffuz vaxtidir. Teneffuzun bitmesine "+(ferq-45)+" deqiqe qalib.");
+else JOptionPane.showMessageDialog (null, "Dersin bitmesine "+ferq+" deqiqe qalib.");
+}
+}
