@@ -1,7 +1,7 @@
 How to install rb-trepanning
 ============================
 
-Check [Patches to Ruby 2.x and 1.9 to support beautiful debugging](https://sourceforge.net/projects/ruby-debugger-runtime/) project to see if
+Check out the [Patches to Ruby 2.x and 1.9 to support beautiful debugging](https://sourceforge.net/projects/ruby-debugger-runtime/) project to see if
 there is already a package made for your OS.
 
 Many people use [rvm](http://rvm.io/) to allow multiple versions of Ruby
