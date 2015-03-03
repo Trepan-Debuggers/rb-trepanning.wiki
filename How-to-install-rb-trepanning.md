@@ -11,7 +11,7 @@ If you have *rvm* installed and want to try several steps in one shot,
 then run:
 
 ```console
-$ bash <<( curl https://sourceforge.net/p/ruby-debugger-runtime/code/ci/master/tree/patches/scripts/patch-ruby.sh?format=raw-tf)
+$ bash <<( curl 'https://sourceforge.net/p/ruby-debugger-runtime/code/ci/master/tree/patches/scripts/patch-ruby.sh?format=raw-tf')
 $ rvm use ruby-2.1.5-debugger
 $ gem install trepanning
 ```
