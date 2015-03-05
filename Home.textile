@@ -1,4 +1,4 @@
-The trepanning debugger gdb-like debugger; as such, it is both a high-level and low-level debugger. It is a also a rewrite of [[ruby-debug|http://bashdb.sourceforge.net/ruby-debug.html]]. However in order provide all of the functionality that it has, it requires a patched version of MRI Ruby 1.9.3 or 1.9.2 found the "rb-threadframe project":http://github.com/rocky/rb-threadframe . 
+The trepanning debugger gdb-like debugger; as such, it is both a high-level and low-level debugger. It is a also a rewrite of [[ruby-debug|http://bashdb.sourceforge.net/ruby-debug.html]]. However in order provide all of the functionality that it has, it requires a patched version of MRI Ruby 2.1.5 1.9.3 or 1.9.2 found the "Ruby Debugger Runtime project":https://sourceforge.net/projects/ruby-debugger-runtime . 
 
 [[Trepanning.png]]
 
