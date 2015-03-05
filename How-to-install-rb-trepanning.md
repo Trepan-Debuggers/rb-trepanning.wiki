@@ -4,6 +4,9 @@ How to install rb-trepanning
 Check out the [Patches to Ruby 2.x and 1.9 to support beautiful debugging](https://sourceforge.net/projects/ruby-debugger-runtime/) project to see if
 there is already a package made for your OS.
 
+Install from RVM
+----------------
+
 Many people use [rvm](http://rvm.io/) to allow multiple versions of Ruby
 and gems to coexist.
 
@@ -18,6 +21,20 @@ $ gem install trepanning
 
 If you want ansi-terminal colorized source code output, also install
 gems `term-ansicolor` and `coderay`.
+
+Install from tarball
+--------------------
+
+Look at the Ruby Debugger Runtime Project's [Files](https://sourceforge.net/projects/ruby-debugger-runtime/files) section and download a tarball. Let's say you chose *ruby-2.1.5-p273-debugger-1.0.tar.gz*:
+
+```console
+$ tar -xzpf ruby-2.1.5-p273-debugger-1.0.tar.gz
+$ cd ruby-2.1.5-p273-debugger-1.0
+$ ./configure && make
+$ sudo make install-nodoc  # installs under ruby215d, gem215d...
+$ gem215d rb-trepanning
+```
+
 
 Try it!
 -------
