@@ -25,14 +25,14 @@ gems `term-ansicolor` and `coderay`.
 Install from tarball
 --------------------
 
-Look at the Ruby Debugger Runtime Project's [Files](https://sourceforge.net/projects/ruby-debugger-runtime/files) section and download a tarball. Let's say you chose *ruby-2.1.5-p273-debugger-1.0.tar.gz*:
+Look at the Ruby Debugger Runtime Project's [Files](https://sourceforge.net/projects/ruby-debugger-runtime/files) section and download a tarball. Let's say you chose *ruby-2.1.5-p273-debugger-1.2.tar.gz*:
 
 ```console
-$ tar -xzpf ruby-2.1.5-p273-debugger-1.0.tar.gz
-$ cd ruby-2.1.5-p273-debugger-1.0
+$ tar -xzpf ruby-2.1.5-p273-debugger-1.2.tar.gz
+$ cd ruby-2.1.5-p273-debugger-1.2
 $ ./configure && make
 $ sudo make install-nodoc  # installs under ruby215d, gem215d...
-$ gem215d rb-trepanning
+$ gem215d install rb-trepanning
 ```
 
 
