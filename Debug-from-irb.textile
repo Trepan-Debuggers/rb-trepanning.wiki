@@ -1,7 +1,7 @@
 Things are simpler in trepan. To debug a loaded function inside irb:
 
 <pre>
-Trepan.debug{ Columnize.columnize(%w(1 2 2) }
+Trepan.debug{ Columnize.columnize(%w(1 2 2)) }
 </pre>
 
 Compare this with _ruby-debug_, to debug a loaded you might use:
