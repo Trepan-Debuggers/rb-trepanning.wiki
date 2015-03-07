@@ -21,4 +21,4 @@ Here’s what we got so far...
 * [Step, Step, Step](https://github.com/rocky/rbx-trepanning/wiki/Step,~~Step,~~Step)
 * [[Terminal Colors]]
 * [[EuRuKo 2010 talk]]
-* [[TODO— how you can help]]
+* [[TODO---how-you-can-help]]
