@@ -32,8 +32,31 @@ $ tar -xzpf ruby-2.1.5-p273-debugger-1.2.tar.gz
 $ cd ruby-2.1.5-p273-debugger-1.2
 $ ./configure && make
 $ sudo make install-nodoc  # installs under ruby215d, gem215d...
-$ gem215d install rb-trepanning
+$ gem215d install trepanning
 ```
+
+For Ruby 1.9.3 you need to specify a version number in the 1.93 range. For example:
+
+```console
+   $ tar -xzpf ruby-1.9.3-p551-debugger-1.2.tar.gz
+$ cd ruby-1.9.3-p551-debugger-1.2
+$ ./configure && make
+$ sudo make install-nodoc  # installs under ruby193d, gem193d...
+$ gem193d install trepanning --version 1.93.30
+#                            ^^^^^^^^^^^^^^^^^^
+```
+
+By default binaries have a suffix added so they don't conflict with the non-enhanced versions. Specifically, for Ruby 2.1.5 we add suffix `215d` and for Ruby 1.9.3 we add suffix `193d` to the following binaries:
+
+* gem (gem215d, gem193d)
+* ruby (ruby215d, ruby193d)
+* irb (irb215d, irb193d)
+* rake (rake215d, rake193d)
+* ri (ri215d, ri193d)
+
+If you don't want the suffix, run configure with the `--program-prefix=''`. For example:
+
+    ./configure --program-prefix=''
 
 
 Try it!
