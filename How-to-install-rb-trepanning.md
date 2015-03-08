@@ -68,4 +68,3 @@ $ trepan irb
 require “irb” (trepan): # try: “help” or “quit” or EOF to leave
 ```
 
-Wasn’t that easy?
