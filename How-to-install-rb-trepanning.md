@@ -19,9 +19,6 @@ $ rvm use ruby-2.1.5-debugger
 $ gem install trepanning
 ```
 
-If you want ansi-terminal colorized source code output, also install
-gems `term-ansicolor` and `coderay`.
-
 Install from tarball
 --------------------
 
