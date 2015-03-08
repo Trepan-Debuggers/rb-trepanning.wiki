@@ -39,7 +39,7 @@ For Ruby 1.9.3 you need to specify a version number in the 1.93 range. For examp
 $ cd ruby-1.9.3-p551-debugger-1.2
 $ ./configure && make
 $ sudo make install-nodoc  # installs under ruby193d, gem193d...
-$ gem193d install trepanning --version 1.93.30
+$ gem193d install trepanning --version 1.93.31
 #                            ^^^^^^^^^^^^^^^^^^
 ```
 
