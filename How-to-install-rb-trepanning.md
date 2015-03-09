@@ -39,8 +39,8 @@ For Ruby 1.9.3 you need to specify a version number in the 1.93 range. For examp
 $ cd ruby-1.9.3-p551-debugger-1.2
 $ ./configure && make
 $ sudo make install-nodoc  # installs under ruby193d, gem193d...
-$ gem193d install trepanning --version 1.93.31
-#                            ^^^^^^^^^^^^^^^^^^
+$ gem193d install trepanning --version 1.93.32
+#                            ^^^^^^^^^^^^^^^^^
 ```
 
 By default binaries have a suffix added so they don't conflict with the non-enhanced versions. Specifically, for Ruby 2.1.5 we add suffix `215d` and for Ruby 1.9.3 we add suffix `193d` to the following binaries:
