@@ -10,6 +10,7 @@ project](https://sourceforge.net/projects/ruby-debugger-runtime).
 
 Here’s what we got so far...
 
+* [[Features]]
 * [[How to Install rb-trepanning]]
 * [[Evaluating the current source line before it runs]]
 * [[Method returns: stopping, setting, and showing the return value]]
