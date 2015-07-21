@@ -10,13 +10,10 @@ Install from RVM
 Many people use [rvm](http://rvm.io/) to allow multiple versions of Ruby
 and gems to coexist.
 
-If you have *rvm* installed and want to try several steps in one shot,
-then run:
+If you have *rvm* installed, download `ruby-2.1.5-rvm-combined.patch` from https://sourceforge.net/projects/ruby-debugger-runtime and then run: 
 
 ```console
-$ bash <<( curl 'https://sourceforge.net/p/ruby-debugger-runtime/code/ci/master/tree/patches/scripts/patch-ruby.sh?format=raw-tf')
-$ rvm use ruby-2.1.5-debugger
-$ gem install trepanning
+    $  rvm install 2.1.5 -n 2.1.5-trepan --patch ./ruby-2.1.5-rvm-combined.patch
 ```
 
 Install from tarball
