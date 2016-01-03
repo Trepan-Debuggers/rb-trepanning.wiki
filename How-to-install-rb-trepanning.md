@@ -16,6 +16,13 @@ If you have *rvm* installed, download `ruby-2.1.5-rvm-combined.patch` from https
     $ rvm install 2.1.5 -n 2.1.5-trepan --patch ./ruby-2.1.5-rvm-combined.patch
 ```
 
+To match up the exact patchlevel with one of the combined patches you can specify the patch number in 
+the rvm install. For example:
+
+```console
+ $ rvm install 1.9.3-p392 -n 1.9.3-p392-trepan --patch ./patches/ruby-1.9.3-combined-p392.patch
+```
+
 Install from tarball
 --------------------
 
