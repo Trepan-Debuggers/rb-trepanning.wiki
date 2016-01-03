@@ -20,7 +20,7 @@ To match up the exact patchlevel with one of the combined patches you can specif
 the rvm install. For example:
 
 ```console
- $ rvm install 1.9.3-p392 -n 1.9.3-p392-trepan --patch ./patches/ruby-1.9.3-combined-p392-rvm.patch
+ $ rvm install 1.9.3-p392 -n 1.9.3-p392-trepan --patch ./patches/ruby-1.9.3-p392-combined-rvm.patch
 ```
 
 After this is done you should be able to run gem install:
