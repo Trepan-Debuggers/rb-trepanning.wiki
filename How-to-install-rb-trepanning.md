@@ -29,7 +29,7 @@ After this is done you should be able to run gem install:
   $ gem install trepanning
 ```
 
-If you are still on version 1.9 you need to specify an older version for example:
+If you are still on version 1.9 you need to specify an older version of trepanning. For example:
 
 ```
   $ gem install trepanning -v 1.93.35
