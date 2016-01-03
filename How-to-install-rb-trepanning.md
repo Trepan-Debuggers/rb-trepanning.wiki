@@ -13,7 +13,7 @@ and gems to coexist.
 If you have *rvm* installed, download `ruby-2.1.5-rvm-combined.patch` from https://sourceforge.net/projects/ruby-debugger-runtime and then run: 
 
 ```console
-    $ rvm install 2.1.5 -n 2.1.5-trepan --patch ./ruby-2.1.5-rvm-combined.patch
+ $ rvm install 2.1.5 -n 2.1.5-trepan --patch ./ruby-2.1.5-rvm-combined.patch
 ```
 
 To match up the exact patchlevel with one of the combined patches you can specify the patch number in 
