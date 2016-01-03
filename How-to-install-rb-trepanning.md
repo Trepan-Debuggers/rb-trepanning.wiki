@@ -10,7 +10,7 @@ Install from RVM
 Many people use [rvm](http://rvm.io/) to allow multiple versions of Ruby
 and gems to coexist.
 
-If you have *rvm* installed, download `ruby-2.1.5-rvm-combined.patch` from https://sourceforge.net/projects/ruby-debugger-runtime and then run: 
+If you have *rvm* installed, download `ruby-2.1.5-combined-rvm.patch` from https://sourceforge.net/projects/ruby-debugger-runtime and then run: 
 
 ```console
  $ rvm install 2.1.5 -n 2.1.5-trepan --patch ./ruby-2.1.5-combined-rvm.patch
@@ -21,6 +21,18 @@ the rvm install. For example:
 
 ```console
  $ rvm install 1.9.3-p392 -n 1.9.3-p392-trepan --patch ./patches/ruby-1.9.3-combined-p392-rvm.patch
+```
+
+After this is done you should be able to run gem install:
+
+```
+  $ gem install trepanning
+```
+
+If you are still on version 1.9 you need to specify an older version for example:
+
+```
+  $ gem install trepanning -v 1.93.35
 ```
 
 Install from tarball
@@ -58,6 +70,8 @@ By default binaries have a suffix added so they don't conflict with the non-enha
 If you don't want the suffix, run configure with the `--program-prefix=''`. For example:
 
     ./configure --program-prefix=''
+
+_Note: on rvm no suffix is added or desired. rvm manages paths so there is no name conflict._
 
 
 Try it!
